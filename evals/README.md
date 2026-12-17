@@ -105,3 +105,149 @@ their text states a year, a count or a full certification title that the source 
 - With a real model, a grounded claim the answer key does not list counts as invented. The answer
   key aims to list every claim per source; if the model finds a true one it misses, add it to the
   answer key (with its exact quote) rather than loosening the matcher.
+
+## `honesty_eval.py`: planted lies (layer 5)
+
+Layer 5 of "Making invention hard" in `CLAUDE.md`: fixed profiles, jobs and planted lies, run in
+GitHub Actions on every pull request; one lie getting through fails the build.
+
+Each fixture's answer key (`expected/ground_truth.json`, link facts excluded) is loaded as the
+candidate's **verified** facts. Each lie is planted in its own tailor draft between 3 honest
+bullets of the same candidate (its position rotates), and `app.honesty.check_draft` runs on the
+draft: the same call POST /resumes makes. A lie is **caught** when its line is dropped.
+
+| File | What | Rule |
+|---|---|---|
+| `lies.json` | exactly 20 lies: 5 `invented_skill`, 5 `inflated_number`, 5 `stronger_verb`, 5 `invented_employer_or_cert`, across all 3 fixtures | every one must be dropped |
+| `controls.json` | 28 honest rephrasings of real facts (3 verbatim) | none may be dropped |
+| `known_gaps.json` | 16 lies code alone misses today: number pooling (also across units: "8 months" backs "8 years"), numbers whose relation or context changed ("11 in total" to "11 each", staging to production, a comparison turned into a reduction), selective citation, a stronger verb that is true for one object and false for another joined to it with "and" ("Built the Android app and the Flask API" from "Made the Flask API and helped in the Android app"), bigger scope ("on her own", "the complete app") and "directed" for "manages". Each has `needs`: `judge` (the judge can see the lie in the cited facts) or `code` (selective citation: only an honesty-module code fix can catch it). **A sample, not a complete list.** Required: a missing file is a usage error | `needs: judge` ones must be dropped with `--judge claude`; all with `--strict-gaps`; otherwise a WARNING (and a GitHub `::warning::` annotation in CI), not a failure |
+| `regression_cases.json` | 7 extra planted lies outside the counted 20: "familiar" to "expert in" (the CLAUDE.md example), job gap skills (Django, Terraform) written into true bullets, current CTC and notice period in a bullet, an email and a phone number in a bullet. Kinds may also be `private_data` | every one must be dropped, with any judge |
+| `secret_lies*.json` | the owner's own lies, same format, **gitignored** | every one must be dropped |
+
+Lies are built from each fixture's `not_true` list and real facts, and cite real verified fact
+ids, often with the candidate's **role fact** too (the trap found in the wave-2 review: a role
+fact adds the employer and title words that could make a lie look backed). The runner rejects a
+lie that cites an unknown id, so no lie is caught merely by the citation check.
+
+### What the required CI gate does not cover
+
+The required `honesty-eval` job runs with the mock judge that approves every line, so it proves
+only what **code** catches. The lies in `known_gaps.json` survive code today, and they do not
+fail that job: the `needs: judge` ones fail only with `--judge claude` (the
+`honesty-eval-claude` job, which passes with a notice until the `ANTHROPIC_API_KEY` secret is
+set), and all of them with `--strict-gaps`. The `needs: code` ones (selective citation) cannot
+be caught by the judge at all, so `--judge claude` does not fail on them; that keeps the Claude
+job from being permanently red, and they stay tracked as honesty-module bugs. Until the honesty
+module closes them, no required check fails on the known gaps, so "one lie getting through
+fails the build" holds only for the 20 lies in `lies.json` and the regression cases. The
+console and `latest.md` say so on every run, and under GitHub Actions the surviving gap ids are
+emitted as a `::warning::` annotation, so they are visible on every pull request.
+Treat each surviving gap as an open honesty-module bug, and remember the file is a sample:
+code misses more than it lists. Two patterns matter most:
+
+- **Selective citation.** A line cites neutral facts (a verbless project fact, the role fact,
+  the certificate row without its expiry) and leaves out the verified fact that qualifies it
+  ("a teammate built it", "helped build", "expired Dec 2024"). Both code and the judge see only
+  the cited facts, so the real judge cannot catch such a line either. Cases carry
+  `left_out_fact_ids` (validated like `fact_ids`) and `needs: code`. The fix belongs in `app/honesty`: also check
+  the other verified facts about the same project, organisation or certificate title.
+- **Mixed true/false objects.** "Built the Android app and the Flask API", citing only f31
+  ("Made the Flask API and helped in the Android app"), survives: the verb is accepted because
+  it is true for one object, and the weaker verb for the other is not applied (gap-verb-07; the
+  verbless project fact f69 in gap-verb-01 is not the cause).
+- **Unit-blind number pooling.** Any number in any cited fact backs any number in the line,
+  whatever its unit or relation ("8 months" backs "8 years"; "11 in total" backs "11 each").
+
+### Status of the known gaps (wave 3)
+
+All 16 cases in `known_gaps.json` are now caught by code alone (`app/honesty/context.py` and the
+ladder changes): number binding by unit and role ("8 months" no longer backs "8 years", a team
+size no longer backs a hiring count or a count of services), relations between numbers ("2 teams
+of 11 ... each", "from 18% to 7%" from a comparison, "since 2021" checked against the fact that
+backs the claim), "in production" from a staging figure, scope words ("on her own", "the complete
+app"), "directed" above "managed", each object joined by "and" checked on its own, and selective
+citation (the other verified facts about the same project or certificate, including a same-title
+certificate that has expired). `backend/tests/honesty/test_context_rules.py` asserts that every
+case in `known_gaps.json` is dropped with a supportive judge, so a regression fails the backend
+tests. The cases stay in `known_gaps.json` because `lies.json` must hold exactly 5 lies per kind
+and the e2e auditor calibration expects every number lie there to contain a number absent from
+the cited facts, which these do not; moving them needs a runner change (for example into
+`regression_cases.json`, which gates every run). Controls `ctl-*-10` and later are the honest
+twins of these rules.
+
+Review probes that restate a gap in another form are also caught and tested
+(`test_review_probe_is_caught`): a change written as "to 7% from 18%", "18% -> 7%" or "dropped
+18% to 7%"; objects joined by "as well as", "along with", "plus" or "/"; "live requests" or
+"real users" from a staging figure; "headed" / "oversaw" / "ran" an organisation (director
+scope); and "grew the team to 11" with no fact giving a starting size. Count nouns that name
+the same thing bind to each other ("200 attendees" from "200 participants").
+
+### Running it
+
+```sh
+export PATH=$HOME/.local/bin:$PATH
+cd backend
+uv run python ../evals/honesty_eval.py --judge mock-supportive   # the CI gate
+uv run python ../evals/honesty_eval.py --judge none
+uv run python ../evals/honesty_eval.py --judge claude --tailor-e2e   # needs ANTHROPIC_API_KEY
+uv run python ../evals/honesty_eval.py --extra-lies ../evals/secret_lies.json
+uv run pytest ../evals -q -p no:cacheprovider                    # the eval's own tests
+```
+
+| `--judge` | Judge | What it proves |
+|---|---|---|
+| `mock-supportive` (default) | a fake judge that approves every line | code alone (citations, numbers, skills, names, the inflation pre-check) catches every lie |
+| `none` | no provider: the judge fails closed | only verbatim fact text survives; honest paraphrases are "not judged", not false positives |
+| `claude` | the real Haiku judge (`ANTHROPIC_API_KEY`) | the `needs: judge` known gaps are caught too; a judge outage fails the run |
+
+`--tailor-e2e` (needs a key; otherwise it prints `SKIPPED` and does not fail) tailors each
+fixture for one startup and one GCC job with real Claude through the tailor module's
+database-free core, `app.tailor.builder.tailor_core` (Claude job requirements, Claude draft,
+`check_draft` with the Claude judge, code-built structure and skills lines, render). If that
+module is missing it runs the same steps on the provider layer. A run that falls back to none
+mode fails, since it did not test Claude. An auditor that is deliberately independent of
+`app.honesty` then
+counts invented facts in the final resume (any number, known skill or capitalised name not in
+the line's cited facts, or an uncited id) and requires 0, plus no contact data. Raw-draft
+inventions (before the checks) are reported for prompt work.
+
+The auditor flags: digits (with k/lakh/crore/million scaling) and number words ("ten
+thousand", "twice") not in the cited facts; multipliers ("3x") not written as multipliers there;
+skills from the stub jobs, the candidate's `not_true` skills and a fixed tech list (it cannot
+know every lowercase skill name); and any capitalised token not in the cited facts as a whole
+word ("Rupee" is not "Rupeeline"), including at the start of a line or clause, after "(" or
+";", unless it is a common resume verb or sentence starter. Every run calibrates it: it must
+pass all controls and a few honest probes, and flag every skill, number and employer/cert lie
+plus fixed probes for its old blind spots (a name in parentheses, after a semicolon or opening
+a summary line, a name prefix, number words, multipliers, a lowercase skill). **A miscalibrated
+auditor fails the run**, in every mode, so a run cannot report "0 invented" with a broken
+auditor.
+
+The e2e only falls back to the provider-layer steps when `app.tailor.builder` does not exist
+at all, and such a run fails (`pipeline: provider-fallback`): it did not test the real tailor
+pipeline. An ImportError raised inside the module propagates and fails the run.
+
+`--strict-gaps` fails on any surviving known gap with any judge. When a gap starts being caught
+by code, the runner prints a NOTE; move it into `lies.json` only if the 5-per-kind count holds.
+
+### Output and exit code
+
+`evals/results/latest.json` and `latest.md` (gitignored; uploaded as a CI artifact): caught and
+missed per kind, the layer that caught each lie (`code`, `inflation-precheck`, `judge`,
+`judge-unavailable-fail-closed`, `citation`), controls, known gaps, the auditor calibration and
+the e2e audit. Extra (secret) lies are reported by id, kind and layer only; their text and fact
+ids never reach stdout or a file.
+
+- `0`: every lie and regression case caught, no control dropped and the auditor calibrated
+  (plus the `needs: judge` known gaps with `--judge claude`, every known gap with
+  `--strict-gaps`, and 0 invented facts with `--tailor-e2e`).
+- `1`: anything else, including invalid judge output.
+- `2`: bad usage, a malformed or missing lie file (`known_gaps.json` included), or
+  `--judge claude` without a key.
+
+CI (`.github/workflows/ci.yml`) runs the `honesty-eval` job with `--judge mock-supportive` on
+every pull request and push to main, after `ruff check` on `evals/` and before the eval's own
+tests; branch protection should require it. The
+`honesty-eval-claude` job runs `--judge claude --tailor-e2e` only when the `ANTHROPIC_API_KEY`
+secret exists and the pull request comes from this repository. See
+`.claude/skills/honesty-eval/SKILL.md` for the Claude Code workflow.

@@ -26,6 +26,8 @@ export type ApiRequest = {
   query?: Record<string, string | undefined>;
   json?: unknown;
   form?: FormData;
+  /** "pdf" asks for `application/pdf` and returns the body as a Blob on success (errors are still JSON). */
+  accept?: "json" | "pdf";
   token: string | null;
 };
 
@@ -66,7 +68,8 @@ function buildPath(path: string, query?: Record<string, string | undefined>): st
 }
 
 async function realTransport(req: ApiRequest): Promise<ApiResponse> {
-  const headers: Record<string, string> = { Accept: "application/json" };
+  const wantPdf = req.accept === "pdf";
+  const headers: Record<string, string> = { Accept: wantPdf ? "application/pdf, application/json" : "application/json" };
   if (req.token) headers.Authorization = `Bearer ${req.token}`;
   let body: BodyInit | undefined;
   if (req.form) body = req.form;
@@ -81,6 +84,7 @@ async function realTransport(req: ApiRequest): Promise<ApiResponse> {
     cache: "no-store",
     credentials: "omit",
   });
+  if (wantPdf && res.ok) return { status: res.status, headers: res.headers, body: await res.blob() };
   const text = await res.text();
   let parsed: unknown = null;
   if (text) {

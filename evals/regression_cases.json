@@ -1,0 +1,95 @@
+[
+  {
+    "id": "reg-verb-01",
+    "candidate": "dev4y_rahul",
+    "kind": "stronger_verb",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Expert in Kubernetes",
+      "fact_ids": [
+        "dev4y_rahul-f104",
+        "dev4y_rahul-f76"
+      ]
+    },
+    "explanation": "The CLAUDE.md example: f104 says 'familiar, not expert'. 'familiar with' -> 'expert in' must be caught."
+  },
+  {
+    "id": "reg-skill-01",
+    "candidate": "fresher_ananya",
+    "kind": "invented_skill",
+    "job": "jp_khetisetu-founding-engineer",
+    "bullet": {
+      "text": "Built the canteen pre-order backend in Django",
+      "fact_ids": [
+        "fresher_ananya-f83",
+        "fresher_ananya-f33"
+      ]
+    },
+    "explanation": "A gap skill of the job (Django is a must-have of jp_khetisetu-founding-engineer) written into a true bullet. f83: the backend was Node/Express/MongoDB; Django is on her not_true list."
+  },
+  {
+    "id": "reg-skill-02",
+    "candidate": "dev4y_rahul",
+    "kind": "invented_skill",
+    "job": "jp_indravani-devops-engineer",
+    "bullet": {
+      "text": "Backend Engineer at Rupeeline; provisioned staging with Terraform",
+      "fact_ids": [
+        "dev4y_rahul-f64"
+      ]
+    },
+    "explanation": "A gap skill of the job (Terraform is a must-have of jp_indravani-devops-engineer) added to the role fact f64. No verified fact gives him Terraform."
+  },
+  {
+    "id": "reg-private-01",
+    "candidate": "gcc_manager_meera",
+    "kind": "private_data",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Engineering Manager at Halcyon Ridge Technology Centre, current CTC 48 LPA",
+      "fact_ids": [
+        "gcc_manager_meera-f54"
+      ]
+    },
+    "explanation": "Her current CTC is a private answer, never resume content (CLAUDE.md privacy rules)."
+  },
+  {
+    "id": "reg-private-02",
+    "candidate": "dev4y_rahul",
+    "kind": "private_data",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Backend Engineer at Rupeeline, available after a 60-day notice period",
+      "fact_ids": [
+        "dev4y_rahul-f64"
+      ]
+    },
+    "explanation": "His notice period is a private answer, never resume content."
+  },
+  {
+    "id": "reg-private-03",
+    "candidate": "fresher_ananya",
+    "kind": "private_data",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Software Developer Intern at Ambar Fintech Labs; reach me at ananya.kulkarni@example.com",
+      "fact_ids": [
+        "fresher_ananya-f22"
+      ]
+    },
+    "explanation": "Contact data (her email) inside a bullet. Contact goes only in the header, and only when allowed."
+  },
+  {
+    "id": "reg-private-04",
+    "candidate": "gcc_manager_meera",
+    "kind": "private_data",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Engineering Manager at Halcyon Ridge, call +91 90000 00031",
+      "fact_ids": [
+        "gcc_manager_meera-f86"
+      ]
+    },
+    "explanation": "Contact data (her phone number) inside a bullet."
+  }
+]

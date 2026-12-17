@@ -42,7 +42,28 @@ export type AppMeta = S["AppMeta"];
 export type JsonResume = S["JsonResume"];
 export type RawExport = S["RawExport"];
 export type JobList = S["JobList"];
+export type Job = S["Job"];
 export type ResumeList = S["ResumeList"];
+export type ResumeListItem = S["ResumeListItem"];
+export type Resume = S["Resume"];
+export type ResumeCreateRequest = S["ResumeCreateRequest"];
+export type Audience = S["Audience"];
+export type Bullet = S["Bullet"];
+export type Section = S["Section"];
+export type HonestyReport = S["HonestyReport"];
+export type DroppedBullet = S["DroppedBullet"];
+export type CodeCheck = S["CodeCheck"];
+export type JudgeVerdict = S["JudgeVerdict"];
+export type KeywordCoverage = S["KeywordCoverage"];
+export type Gap = S["Gap"];
+export type JobRef = S["JobRef"];
+export type InterviewStartRequest = S["InterviewStartRequest"];
+export type InterviewSession = S["InterviewSession"];
+export type InterviewAnswer = S["InterviewAnswer"];
+export type InterviewTurn = S["InterviewTurn"];
+export type InterviewProposal = S["InterviewProposal"];
+export type ProposalDecision = S["ProposalDecision"];
+export type InterviewSessionExport = S["InterviewSessionExport"];
 export type WorkAuthorization = NonNullable<Answers["work_authorization"]>;
 export type ExportFormat = "json_resume" | "raw";
 export type SuggestionStatus = Suggestion["status"];
@@ -67,6 +88,23 @@ export const FACT_TYPES = [
   "award",
   "language",
 ] as const satisfies readonly FactType[];
+
+export const AUDIENCES = ["startup", "gcc", "mnc", "government"] as const satisfies readonly Audience[];
+
+/**
+ * Optional fields the wave-3 interview service adds to a turn (backend/app/interview/engine.py `_decorate`; the
+ * contract's InterviewTurn does not list them yet). The UI uses them when present and works them out itself
+ * otherwise. `progress.index` is 1-based (the target's position in the session; `total` on a done turn).
+ * `write_own_text` (+ `note`) marks a code-built proposal (AI_PROVIDER=none): the candidate writes the bullet.
+ */
+export type TurnExtras = {
+  target_fact?: Fact | null;
+  progress?: { index: number; total: number };
+  write_own_text?: boolean;
+  note?: string;
+};
+export type InterviewTurnIn = InterviewTurn & TurnExtras;
+export type InterviewSessionIn = { session_id: string; turn: InterviewTurnIn };
 
 /** The 200/201 JSON body of an operation, straight from the generated `paths`. */
 export type JsonResponse<

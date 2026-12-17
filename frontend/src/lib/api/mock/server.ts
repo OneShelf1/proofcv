@@ -10,6 +10,10 @@
  * - "Sign up" opens an empty account with no consent, so the consent notice and imports can be tried.
  *
  * Imports do not read the uploaded file: they return the fixture candidate's facts for that kind of source.
+ *
+ * Wave 3: the interview (mock/interview.ts), JobPulse jobs (mock/jobs.json, from the fictional jobpulse-stub
+ * data) and tailoring (mock/tailor.ts, with one planted inflated line that the honesty checks drop). The demo
+ * candidate starts with one earlier resume so the version list is not empty.
  */
 import type { ApiRequest, ApiResponse } from "../http";
 import type {
@@ -24,11 +28,19 @@ import type {
   FactCreate,
   FactUpdate,
   ImportResult,
+  InterviewAnswer,
+  Job,
   Me,
+  Resume,
   Source,
   Suggestion,
 } from "../types";
+import { answerTurn, chooseQueue, exportSession, firstTurn, publicProposal, startInterview, type MockInterview } from "./interview";
+import jobsSeed from "./jobs.json";
+import { buildPdf, resumeLinesForPdf } from "./pdf";
 import seed from "./rahul.json";
+import { sha256Hex } from "./sha256";
+import { jobKeywords, keywordsIn, tailor } from "./tailor";
 
 const CONSENT_VERSION = "2026-12-01";
 /** NEXT_PUBLIC_MOCK_AI_PROVIDER=none|ollama|claude picks the AI mode the mock reports (default claude). */
@@ -58,7 +70,14 @@ type Db = {
   suggestions: Suggestion[];
   profileVersion: number;
   updatedAt: string;
+  resumes: Resume[];
+  interviews: Record<string, MockInterview>;
+  resumesToday: { day: string; n: number };
 };
+
+const JOBS = jobsSeed.jobs as Job[];
+const JOBS_PAGE = 4;
+const RESUMES_PER_DAY = 20;
 
 const SEED_FACTS = seed.facts as Fact[];
 const SEED_SOURCES = seed.sources as Source[];
@@ -180,7 +199,31 @@ function demoDb(): Db {
     ],
     profileVersion: 7,
     updatedAt: "2026-12-17T06:00:00Z",
+    resumes: [],
+    interviews: {},
+    resumesToday: { day: "", n: 0 },
   };
+}
+
+/** The demo candidate's earlier resume: a pasted job, made before the latest profile change. */
+function seedResume(db: Db): void {
+  const text =
+    "Backend Developer, Payments (startup, Bengaluru). 3-6 years. Must have: Java, Spring Boot, PostgreSQL, REST APIs. Good to have: Redis, Docker, AWS.";
+  const out = tailor({
+    id: "res_" + "5e3d7a1c9b2f4e6d8a0c1b3d5f7e9a2c",
+    at: "2026-12-16T10:05:00Z",
+    profileVersion: 6,
+    provider: "none",
+    facts: db.facts,
+    audience: "startup",
+    maxPages: 1,
+    job: {
+      ref: { source: "pasted", job_id: null, title: "Backend Developer, Payments", company_name: null, description_sha256: sha256Hex(text) },
+      text,
+      keywords: keywordsIn(text, []),
+    },
+  });
+  if (out.ok) db.resumes.push(out.resume);
 }
 
 function freshDb(): Db {
@@ -196,6 +239,9 @@ function freshDb(): Db {
     suggestions: [],
     profileVersion: 0,
     updatedAt: at,
+    resumes: [],
+    interviews: {},
+    resumesToday: { day: "", n: 0 },
   };
 }
 
@@ -203,6 +249,7 @@ function getDb(kind: AccountKind): Db {
   let db = dbs[kind];
   if (!db) {
     db = kind === "demo" ? demoDb() : freshDb();
+    if (kind === "demo") seedResume(db);
     dbs[kind] = db;
   }
   return db;
@@ -467,10 +514,10 @@ function exportRaw(db: Db) {
     answers: db.answers,
     sources: db.sources.map((s) => ({ ...s, extracted_text: null })),
     facts: db.facts,
-    resumes: [],
+    resumes: db.resumes,
     suggestions: db.suggestions,
     api_keys: db.keys,
-    interview_sessions: [],
+    interview_sessions: Object.values(db.interviews).map(exportSession),
   };
 }
 
@@ -657,6 +704,12 @@ function handle(req: ApiRequest): ApiResponse {
           fact.status = "verified";
           fact.verified_at = now();
           bump(db);
+          // An interview rewrite replaces the old fact only once the candidate verifies it.
+          const old = fact.replaces_fact_id ? db.facts.find((f) => f.id === fact.replaces_fact_id) : undefined;
+          if (old && old.status !== "rejected") {
+            old.status = "rejected";
+            old.verified_at = null;
+          }
         }
         return json(200, fact);
       }
@@ -842,17 +895,242 @@ function handle(req: ApiRequest): ApiResponse {
     return noContent();
   }
 
-  // ---- read-only lists for wave-3 pages
-  if (path === "/app/jobs" && method === "GET") return json(200, { data: [], next_cursor: null });
-  if (path === "/app/resumes" && method === "GET") return json(200, { data: [] }, PRIVATE);
+  // ---- interview
+  const wave3 = interviewRoutes(req, db) ?? jobAndResumeRoutes(req, db);
+  if (wave3) return wave3;
 
   return fail(404, "not_found", "This is not available in demo mode yet.");
 }
 
+// ---------------------------------------------------------------- wave 3: interview
+
+function interviewRoutes(req: ApiRequest, db: Db): ApiResponse | null {
+  const { method, path } = req;
+  const body = req.json;
+  if (path === "/app/interview/sessions" && method === "POST") {
+    let requested: string[] | undefined;
+    if (body !== undefined && body !== null) {
+      if (!isObject(body)) return validation("body", "Send an object, or no body.");
+      const extra = unknownKey(body, new Set(["fact_ids"]));
+      if (extra) return extra;
+      const ids = body.fact_ids;
+      if (ids !== undefined) {
+        if (!Array.isArray(ids) || ids.length < 1 || ids.length > 5 || ids.some((x) => typeof x !== "string") || new Set(ids).size !== ids.length) {
+          return validation("fact_ids", "Choose 1 to 5 different bullets.");
+        }
+        requested = ids as string[];
+      }
+    }
+    const pick = chooseQueue(db.facts, requested);
+    if (!pick.ok) return fail(404, "not_found", `No verified fact with id ${pick.missing}.`);
+    const id = rid("ivs");
+    const s = startInterview(id, now(), AI_PROVIDER, pick.ids);
+    db.interviews[id] = s;
+    return json(201, { session_id: id, turn: firstTurn(s) });
+  }
+  const m = /^\/app\/interview\/sessions\/([^/]+)\/(answer|proposals\/([^/]+)\/(accept|reject))$/.exec(path);
+  if (!m || method !== "POST") return null;
+  const s = db.interviews[decodeURIComponent(m[1])];
+  if (!s) return fail(404, "not_found", "No interview with that id.");
+  if (m[2] === "answer") {
+    if (s.finished) return fail(409, "session_finished", "This interview is finished; start a new one.");
+    if (!isObject(body)) return validation("body", "Send text, dont_know or skip.");
+    const keys = Object.keys(body);
+    if (keys.length !== 1) return validation("body", "Send exactly one of text, dont_know or skip.");
+    if (keys[0] === "text") {
+      if (typeof body.text !== "string" || body.text.length < 1 || body.text.length > 5000) {
+        return validation("text", "Write between 1 and 5,000 characters.");
+      }
+      if (!body.text.trim()) return validation("text", "Write an answer, or choose I don't know.");
+    } else if (!((keys[0] === "dont_know" || keys[0] === "skip") && body[keys[0]] === true)) {
+      return validation("body", "Send exactly one of text, dont_know or skip.");
+    }
+    return json(200, answerTurn(s, body as InterviewAnswer, db.facts));
+  }
+  const n = Number(m[3]);
+  const p = Number.isInteger(n) ? s.proposals.find((x) => x.n === n) : undefined;
+  if (!p) return fail(404, "not_found", "No proposal with that number.");
+  if (p.status !== "pending") return fail(409, "already_decided", "This proposal was already decided.");
+  if (m[4] === "reject") {
+    p.status = "rejected";
+    return json(200, { proposal: publicProposal(p), fact: null });
+  }
+  const base = db.facts.find((f) => f.id === (p.replaces_fact_id ?? p.target));
+  const at = now();
+  const fact: Fact = {
+    id: rid("fact"),
+    type: base?.type ?? "bullet",
+    text: p.text,
+    organization: base?.organization ?? null,
+    title: base?.title ?? null,
+    start_date: base?.start_date ?? null,
+    end_date: base?.end_date ?? null,
+    metrics: clone(p.metrics),
+    skills: [...p.skills],
+    evidence: { source: "interview", quote: `stated in interview on ${at.slice(0, 10)}`, stated_on: at.slice(0, 10) },
+    status: "unverified",
+    confidence: 1,
+    visibility: "resume",
+    source_id: null,
+    replaces_fact_id: p.replaces_fact_id,
+    created_at: at,
+    verified_at: null,
+  };
+  db.facts.push(fact);
+  p.status = "accepted";
+  return json(201, { proposal: publicProposal(p), fact });
+}
+
+// ---------------------------------------------------------------- wave 3: jobs and resumes
+
+function resumeItem(r: Resume) {
+  return {
+    id: r.id,
+    profile_version: r.profile_version,
+    job_ref: r.job_ref,
+    audience: r.audience,
+    template: r.template,
+    page_count: r.page_count,
+    created_at: r.created_at,
+  };
+}
+
+function resumeId(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return "res_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function jobAndResumeRoutes(req: ApiRequest, db: Db): ApiResponse | null {
+  const { method, path } = req;
+  const body = req.json;
+  if (path === "/app/jobs" && method === "GET") {
+    const cursor = req.query?.cursor;
+    const open = JOBS.filter((j) => j.status === "open");
+    let from = 0;
+    if (cursor !== undefined) {
+      const c = /^c(\d+)$/.exec(cursor);
+      if (!c) return validation("cursor", "Use the next_cursor from the previous page.");
+      from = Number(c[1]);
+    }
+    const data = open.slice(from, from + JOBS_PAGE);
+    const next = from + JOBS_PAGE < open.length ? `c${from + JOBS_PAGE}` : null;
+    return json(200, { data, next_cursor: next });
+  }
+  const jobMatch = /^\/app\/jobs\/([^/]+)$/.exec(path);
+  if (jobMatch && method === "GET") {
+    const id = decodeURIComponent(jobMatch[1]);
+    const job = JOBS.find((j) => j.id === id);
+    if (!job) return fail(404, "job_not_found", `JobPulse has no job with id ${id}.`);
+    return json(200, job);
+  }
+  if (path === "/app/resumes" && method === "GET") {
+    // Newest first; resumes made in the same second keep the order they were made in.
+    const data = [...db.resumes].reverse().sort((a, b) => b.created_at.localeCompare(a.created_at)).map(resumeItem);
+    return json(200, { data }, PRIVATE);
+  }
+  if (path === "/app/resumes" && method === "POST") return createResume(db, body);
+  const resMatch = /^\/app\/resumes\/([^/]+?)(\/pdf)?$/.exec(path);
+  if (resMatch && method === "GET") {
+    const r = db.resumes.find((x) => x.id === decodeURIComponent(resMatch[1]));
+    if (!r) return fail(404, "not_found", "No resume with that id.");
+    if (!resMatch[2]) return json(200, r, { ...PRIVATE, ETag: `"${r.id}-v1"` });
+    const bytes = buildPdf(resumeLinesForPdf(r, db.contact, db.facts));
+    return {
+      status: 200,
+      headers: new Headers({
+        "Content-Type": "application/pdf",
+        ...PRIVATE,
+        ETag: `"${r.id}-pdf-c${db.contactUpdatedAt ? Date.parse(db.contactUpdatedAt) % 1000 : 0}-t1"`,
+        "Content-Disposition": `attachment; filename="resume-${r.id}.pdf"`,
+      }),
+      body: new Blob([bytes.slice().buffer], { type: "application/pdf" }),
+    };
+  }
+  return null;
+}
+
+function createResume(db: Db, body: unknown): ApiResponse {
+  if (!isObject(body)) return validation("body", "Give a job and an audience.");
+  const extra = unknownKey(body, new Set(["job_id", "job_description", "audience", "max_pages"]));
+  if (extra) return extra;
+  const hasId = body.job_id !== undefined;
+  const hasText = body.job_description !== undefined;
+  if (hasId === hasText) {
+    return fail(422, "validation_error", "Give exactly one of job_id or job_description.", {
+      fields: [{ field: "body", message: "job_id and job_description are mutually exclusive." }],
+    });
+  }
+  if (!["startup", "gcc", "mnc", "government"].includes(body.audience as string)) {
+    return validation("audience", "Choose startup, gcc, mnc or government.");
+  }
+  const maxPages = body.max_pages ?? 2;
+  if (maxPages !== 1 && maxPages !== 2) return validation("max_pages", "Use 1 or 2.");
+  let job: Parameters<typeof tailor>[0]["job"];
+  if (hasId) {
+    if (typeof body.job_id !== "string" || !/^jp_[a-z0-9]+(-[a-z0-9]+)*$/.test(body.job_id)) {
+      return validation("job_id", "A JobPulse job id looks like jp_backend-engineer.");
+    }
+    const j = JOBS.find((x) => x.id === body.job_id);
+    if (!j) return fail(404, "job_not_found", `JobPulse has no job with id ${body.job_id}.`);
+    if (j.status === "closed") return fail(409, "job_closed", `JobPulse job ${j.id} is closed; no resume was created.`);
+    if (j.status === "expired") return fail(422, "job_expired", `JobPulse job ${j.id} has expired; no resume was created.`);
+    job = {
+      ref: { source: "jobpulse", job_id: j.id, title: j.title, company_name: j.company.name, description_sha256: sha256Hex(j.description) },
+      text: `${j.title}\n${j.description}`,
+      keywords: jobKeywords(j),
+    };
+  } else {
+    const text = body.job_description;
+    if (typeof text !== "string" || text.trim().length < 50 || text.length > 20000) {
+      return validation("job_description", "Paste the job description: 50 to 20,000 characters.");
+    }
+    const first = text.trim().split("\n")[0].trim();
+    job = {
+      ref: {
+        source: "pasted",
+        job_id: null,
+        title: first.length <= 80 ? first.replace(/[.:]$/, "") : null,
+        company_name: null,
+        description_sha256: sha256Hex(text),
+      },
+      text,
+      keywords: keywordsIn(text, Array.from(new Set(db.facts.flatMap((f) => f.skills)))),
+    };
+  }
+  const day = now().slice(0, 10);
+  if (db.resumesToday.day !== day) db.resumesToday = { day, n: 0 };
+  if (db.resumesToday.n >= RESUMES_PER_DAY) {
+    const wait = Math.max(1, Math.ceil((Date.parse(`${day}T00:00:00Z`) + 86400_000 - Date.now()) / 1000));
+    return json(
+      429,
+      { error: "daily_resume_limit", message: `Limit of ${RESUMES_PER_DAY} new resumes per day reached.`, retry_after_seconds: wait },
+      { "Retry-After": String(wait) },
+    );
+  }
+  db.resumesToday.n += 1; // counted once tailoring starts, as on the server
+  const out = tailor({
+    id: resumeId(),
+    at: now(),
+    profileVersion: db.profileVersion,
+    provider: AI_PROVIDER,
+    facts: db.facts,
+    audience: body.audience as Resume["audience"],
+    maxPages: maxPages as 1 | 2,
+    job,
+  });
+  if (!out.ok) return fail(422, "honesty_check_failed", out.message, { honesty_report: out.report });
+  db.resumes.push(out.resume);
+  return json(201, out.resume, { Location: `/app/resumes/${out.resume.id}`, ETag: `"${out.resume.id}-v1"` });
+}
+
 /** Same signature as the real transport; adds a short delay so loading states are visible. */
 export async function mockTransport(req: ApiRequest): Promise<ApiResponse> {
-  await new Promise((r) => setTimeout(r, 120));
-  // Return copies so callers cannot mutate the fake database by accident.
+  const slow = req.method === "POST" && (req.path === "/app/resumes" || req.path.startsWith("/app/interview/"));
+  // No delay outside the browser (node --test drives this module directly).
+  if (typeof window !== "undefined") await new Promise((r) => setTimeout(r, slow ? 600 : 120));
+  // Return copies so callers cannot mutate the fake database by accident (a PDF Blob is immutable already).
   const res = handle(req);
-  return { ...res, body: res.body === null ? null : clone(res.body) };
+  const body = res.body === null || res.body instanceof Blob ? res.body : clone(res.body);
+  return { ...res, body };
 }

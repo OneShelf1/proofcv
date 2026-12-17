@@ -581,9 +581,22 @@ def test_honest_rephrasing_passes(slug, text, fact_ids):
 
 @pytest.mark.parametrize("slug", SLUGS)
 def test_original_fact_text_always_passes(slug):
-    """AI_PROVIDER=none uses each verified fact's own text as the bullet: zero findings."""
+    """AI_PROVIDER=none uses each verified fact's own text as the bullet: zero findings.
+
+    One deliberate exception: a stale certificate row (Meera's f49, no expiry) whose same-title
+    verified fact (f84) says it expired. Repeating f49 alone reads as a current certification
+    (gap-cert-02), so the selective-citation rule drops it even verbatim.
+    """
     facts = verified_facts(slug)
     bullets = [{"text": f["text"], "fact_ids": [f["id"]]} for f in facts.values()]
     found = run_code_checks(bullets, facts, verified_skills_of(facts), set())
     found += run_inflation_checks(bullets, facts)
-    assert found == [], [(bullets[x["bullet_index"]]["text"], x) for x in found]
+    expected = [
+        x
+        for x in found
+        if bullets[x["bullet_index"]]["fact_ids"] == ["gcc_manager_meera-f49"]
+        and "gcc_manager_meera-f84 says has expired" in x["detail"]
+    ]
+    assert len(expected) == (1 if slug == "gcc_manager_meera" else 0)
+    rest = [x for x in found if x not in expected]
+    assert rest == [], [(bullets[x["bullet_index"]]["text"], x) for x in rest]

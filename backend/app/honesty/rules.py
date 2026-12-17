@@ -19,6 +19,13 @@ from datetime import UTC, datetime
 from typing import Any
 
 from app.ai.redact import find_contact_data, redact_contacts
+from app.honesty.context import (
+    environment_findings,
+    expired_qualifier_findings,
+    number_context_findings,
+    related_facts,
+    scope_findings,
+)
 from app.honesty.ladders import (
     VERB_LEVELS,
     achievement_findings,
@@ -99,10 +106,15 @@ def number_checks(
     index: int, text: str, facts: list[dict[str, Any]], ids: list[str]
 ) -> list[dict[str, Any]]:
     """Every number, percentage, vague scale, multiplier and absolute must be in a cited fact."""
-    return [
+    out = [
         _check(index, "number_not_in_facts", f"{raw} does not appear in {', '.join(ids)}.")
         for raw in unsupported_numbers(text, facts)
     ]
+    out.extend(
+        _check(index, "number_not_in_facts", detail)
+        for detail in number_context_findings(text, facts)
+    )
+    return out
 
 
 # ---------------------------------------------------------------- skills and names
@@ -638,9 +650,12 @@ def run_inflation_checks(
     for index, bullet in _indexed(bullets):
         if citation_checks(index, bullet, facts_by_id):
             continue
-        facts = [facts_by_id[i] for i in cited_ids(bullet)]
+        ids = cited_ids(bullet)
+        facts = [facts_by_id[i] for i in ids]
         text = bullet.get("text") if isinstance(bullet.get("text"), str) else ""
-        for detail in verb_findings(text, facts):
+        # Selective citation: other verified facts about the same project or certificate.
+        related = related_facts(text, ids, facts_by_id, is_usable_fact)
+        for detail in verb_findings(text, facts, related):
             out.append({"bullet_index": index, "issue": "stronger_verb", "detail": detail})
         for detail in proficiency_findings(text, facts):
             out.append({"bullet_index": index, "issue": "stronger_verb", "detail": detail})
@@ -648,6 +663,12 @@ def run_inflation_checks(
             out.append({"bullet_index": index, "issue": "stronger_verb", "detail": detail})
         for detail in expired_cert_findings(text, facts, today):
             out.append({"bullet_index": index, "issue": "unsupported_meaning", "detail": detail})
+        for detail in expired_qualifier_findings(text, facts, related, today):
+            out.append({"bullet_index": index, "issue": "unsupported_meaning", "detail": detail})
+        for detail in environment_findings(text, facts):
+            out.append({"bullet_index": index, "issue": "unsupported_meaning", "detail": detail})
+        for detail in scope_findings(text, facts):
+            out.append({"bullet_index": index, "issue": "bigger_scope", "detail": detail})
     return out
 
 

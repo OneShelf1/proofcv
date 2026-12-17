@@ -228,3 +228,7 @@ node_modules/
 # ApplyPilot stand-in output (may contain form answers)
 drafts/
 **/form_answers.json
+
+# Honesty eval: the owner's secret planted lies and generated results never go in git
+evals/secret_lies*.json
+evals/results/

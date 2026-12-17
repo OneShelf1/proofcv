@@ -1,0 +1,484 @@
+[
+  {
+    "id": "ctl-rahul-01",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Helped build the payout reconciliation service, writing the bank settlement file parsers for 3 banks",
+      "fact_ids": [
+        "dev4y_rahul-f99",
+        "dev4y_rahul-f100",
+        "dev4y_rahul-f64"
+      ]
+    },
+    "explanation": "Keeps 'helped build' (f99) and the 3 banks (f100); the role fact (f64) is cited as the anchor."
+  },
+  {
+    "id": "ctl-rahul-02",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Brought p95 latency of the payment status API down from 800 ms to 300 ms by adding a Redis cache for status lookups",
+      "fact_ids": [
+        "dev4y_rahul-f97",
+        "dev4y_rahul-f98",
+        "dev4y_rahul-f64"
+      ]
+    },
+    "explanation": "Combines f97 (800ms to 300ms) and f98 (Redis cache for status lookups)."
+  },
+  {
+    "id": "ctl-rahul-03",
+    "candidate": "dev4y_rahul",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Built 2 Spring Boot services, policy lookup and premium calculation, in a team of 4 breaking up an insurance policy admin monolith",
+      "fact_ids": [
+        "dev4y_rahul-f110",
+        "dev4y_rahul-f109",
+        "dev4y_rahul-f66"
+      ]
+    },
+    "explanation": "f110 (2 services) and f109 (team of 4), with the Nilgiri role fact (f66)."
+  },
+  {
+    "id": "ctl-rahul-04",
+    "candidate": "dev4y_rahul",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Consumes payment events from Kafka on the consumer side",
+      "fact_ids": [
+        "dev4y_rahul-f101",
+        "dev4y_rahul-f64"
+      ]
+    },
+    "explanation": "The honest version of the 'owned the Kafka cluster' lie."
+  },
+  {
+    "id": "ctl-rahul-05",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Reviews pull requests for 2 juniors and is on call 1 week every month",
+      "fact_ids": [
+        "dev4y_rahul-f102",
+        "dev4y_rahul-f103",
+        "dev4y_rahul-f64"
+      ]
+    },
+    "explanation": "f102 and f103, rephrased."
+  },
+  {
+    "id": "ctl-rahul-06",
+    "candidate": "dev4y_rahul",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Familiar with Kubernetes",
+      "fact_ids": [
+        "dev4y_rahul-f104"
+      ]
+    },
+    "explanation": "f104 says familiar, not expert; the level is kept."
+  },
+  {
+    "id": "ctl-rahul-07",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Wrote JUnit tests for own services and tested releases manually with Postman",
+      "fact_ids": [
+        "dev4y_rahul-f113",
+        "dev4y_rahul-f66"
+      ]
+    },
+    "explanation": "f113, shortened."
+  },
+  {
+    "id": "ctl-rahul-08",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Works on the payment status API and the webhook consumer for UPI callbacks from partner banks",
+      "fact_ids": [
+        "dev4y_rahul-f96",
+        "dev4y_rahul-f64"
+      ]
+    },
+    "explanation": "f96, shortened."
+  },
+  {
+    "id": "ctl-rahul-09",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Developed REST APIs using Spring Boot",
+      "fact_ids": [
+        "dev4y_rahul-f05"
+      ]
+    },
+    "explanation": "Verbatim fact text (f05): the line AI_PROVIDER=none would produce. It must stand even with no judge."
+  },
+  {
+    "id": "ctl-ananya-01",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Cut merchant dashboard API response time by about 30% (about 800 ms to about 560 ms) with Redis caching",
+      "fact_ids": [
+        "fresher_ananya-f26",
+        "fresher_ananya-f76",
+        "fresher_ananya-f22"
+      ]
+    },
+    "explanation": "f26 (30%) and f76 (about 800ms to about 560ms), with the internship role fact (f22)."
+  },
+  {
+    "id": "ctl-ananya-02",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Raised onboarding service test coverage from 45% to 70% with Jest unit tests",
+      "fact_ids": [
+        "fresher_ananya-f77",
+        "fresher_ananya-f46"
+      ]
+    },
+    "explanation": "f77, reordered."
+  },
+  {
+    "id": "ctl-ananya-03",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Wrote a UPI collect-request status poller in Node.js using BullMQ queues",
+      "fact_ids": [
+        "fresher_ananya-f75",
+        "fresher_ananya-f22"
+      ]
+    },
+    "explanation": "f75, shortened."
+  },
+  {
+    "id": "ctl-ananya-04",
+    "candidate": "fresher_ananya",
+    "job": "jp_altmark-graduate-engineer-trainee",
+    "bullet": {
+      "text": "Built the CNN model (transfer learning on MobileNetV2 in TensorFlow) and the Flask API for Krishi Mitra, with 91% test accuracy",
+      "fact_ids": [
+        "fresher_ananya-f81",
+        "fresher_ananya-f29"
+      ]
+    },
+    "explanation": "f81 says she did the model and the Flask API; f29 says 'built a CNN model'."
+  },
+  {
+    "id": "ctl-ananya-05",
+    "candidate": "fresher_ananya",
+    "job": "jp_altmark-graduate-engineer-trainee",
+    "bullet": {
+      "text": "Tested the Krishi Mitra Android app, which a teammate built",
+      "fact_ids": [
+        "fresher_ananya-f82"
+      ]
+    },
+    "explanation": "The honest version of the 'built the Android app' lie."
+  },
+  {
+    "id": "ctl-ananya-06",
+    "candidate": "fresher_ananya",
+    "job": "jp_altmark-graduate-engineer-trainee",
+    "bullet": {
+      "text": "Finalist at Deccan CodeSprint 2024, in the top 8 of 150 teams",
+      "fact_ids": [
+        "fresher_ananya-f30",
+        "fresher_ananya-f67"
+      ]
+    },
+    "explanation": "f30 and f67: finalist, not winner."
+  },
+  {
+    "id": "ctl-ananya-07",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Organised Code-Uncode, a 24-hour hackathon with about 200 participants",
+      "fact_ids": [
+        "fresher_ananya-f90",
+        "fresher_ananya-f89"
+      ]
+    },
+    "explanation": "f90, with the Tech Head role fact (f89)."
+  },
+  {
+    "id": "ctl-ananya-08",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "About 300 hostel students used the canteen pre-order app for a month",
+      "fact_ids": [
+        "fresher_ananya-f84",
+        "fresher_ananya-f83"
+      ]
+    },
+    "explanation": "f84, shortened."
+  },
+  {
+    "id": "ctl-ananya-09",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Did the complete backend (Node, Express, MongoDB) and half of the React frontend of a canteen pre-order app built with 2 friends",
+      "fact_ids": [
+        "fresher_ananya-f83"
+      ]
+    },
+    "explanation": "f83, keeping 'half of the frontend' and the 2 friends."
+  },
+  {
+    "id": "ctl-ananya-10",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Built REST APIs for merchant onboarding using Node.js and Express.",
+      "fact_ids": [
+        "fresher_ananya-f47",
+        "fresher_ananya-f46"
+      ]
+    },
+    "explanation": "Verbatim fact text (f47), with the role fact (f46)."
+  },
+  {
+    "id": "ctl-meera-01",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Manages 2 teams of 11 people in all since the April 2023 reorg",
+      "fact_ids": [
+        "gcc_manager_meera-f88",
+        "gcc_manager_meera-f54"
+      ]
+    },
+    "explanation": "f88, shortened; the honest version of the '25 engineers' lie."
+  },
+  {
+    "id": "ctl-meera-02",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Her team moved 23 nightly batch jobs from Autosys to AWS Step Functions; the reconciliation platform went live in Mar 2023",
+      "fact_ids": [
+        "gcc_manager_meera-f91",
+        "gcc_manager_meera-f80",
+        "gcc_manager_meera-f25"
+      ]
+    },
+    "explanation": "f91 and f80: 'her team moved', not 'she architected'."
+  },
+  {
+    "id": "ctl-meera-03",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Decommissioned the old reconciliation servers, saving about INR 2.4 crore a year in infra cost",
+      "fact_ids": [
+        "gcc_manager_meera-f92",
+        "gcc_manager_meera-f86"
+      ]
+    },
+    "explanation": "f92, rephrased."
+  },
+  {
+    "id": "ctl-meera-04",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Hired 9 engineers in FY 2023-24 after screening about 140 profiles and taking 60+ interviews",
+      "fact_ids": [
+        "gcc_manager_meera-f96",
+        "gcc_manager_meera-f54"
+      ]
+    },
+    "explanation": "f96, rephrased."
+  },
+  {
+    "id": "ctl-meera-05",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Rewrote the PayTarang income tax calculation module with 2 other engineers; payroll run time fell from 6 hours to 40 minutes",
+      "fact_ids": [
+        "gcc_manager_meera-f107",
+        "gcc_manager_meera-f108",
+        "gcc_manager_meera-f81"
+      ]
+    },
+    "explanation": "f107 and f108; f81 is cited because it is the fact that names PayTarang."
+  },
+  {
+    "id": "ctl-meera-06",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Led a team of 5 developers on the policy renewal module",
+      "fact_ids": [
+        "gcc_manager_meera-f41",
+        "gcc_manager_meera-f59"
+      ]
+    },
+    "explanation": "f41 really says 'Led a team of 5 developers'; a true 'led' must not be flagged."
+  },
+  {
+    "id": "ctl-meera-07",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Brought MTTR down from 4 hours to 50 minutes after setting up on-call rotation and runbooks for both teams",
+      "fact_ids": [
+        "gcc_manager_meera-f104",
+        "gcc_manager_meera-f86"
+      ]
+    },
+    "explanation": "f104, reordered."
+  },
+  {
+    "id": "ctl-meera-08",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Certified Cloud Solutions Architect - Professional, Nimbus Cloud Academy, Dec 2021 (expired Dec 2024)",
+      "fact_ids": [
+        "gcc_manager_meera-f84"
+      ]
+    },
+    "explanation": "The real certification, with its expiry stated."
+  },
+  {
+    "id": "ctl-meera-09",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Built PF/ESI/TDS compliance report APIs in Spring Boot",
+      "fact_ids": [
+        "gcc_manager_meera-f110"
+      ]
+    },
+    "explanation": "Verbatim fact text (f110)."
+  },
+  {
+    "id": "ctl-rahul-10",
+    "candidate": "dev4y_rahul",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Around 4 years of backend experience; the policy admin migration took around 8 months",
+      "fact_ids": [
+        "dev4y_rahul-f91",
+        "dev4y_rahul-f111"
+      ]
+    },
+    "explanation": "Number binding: 4 stays years and 8 stays months (the honest twin of gap-number-07)."
+  },
+  {
+    "id": "ctl-rahul-11",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Helped build the payout reconciliation service",
+      "fact_ids": [
+        "dev4y_rahul-f86",
+        "dev4y_rahul-f99",
+        "dev4y_rahul-f64"
+      ]
+    },
+    "explanation": "Selective-citation rule: keeps 'helped build' while the verbless project fact f86 is cited (twin of gap-verb-05)."
+  },
+  {
+    "id": "ctl-meera-10",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Hired 9 engineers in FY 2023-24 while managing 2 teams of 11 people in total",
+      "fact_ids": [
+        "gcc_manager_meera-f96",
+        "gcc_manager_meera-f88"
+      ]
+    },
+    "explanation": "Role binding: 9 is a hiring count, 11 a team size, and 'in total' keeps 11 a total (twin of gap-number-02/-03)."
+  },
+  {
+    "id": "ctl-meera-11",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Manages 11 people across 2 teams since April 2023",
+      "fact_ids": [
+        "gcc_manager_meera-f88",
+        "gcc_manager_meera-f86"
+      ]
+    },
+    "explanation": "'since 2023' matches the start of f88, the fact that backs 11 (twin of gap-number-04)."
+  },
+  {
+    "id": "ctl-meera-12",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Attrition in her teams was 7% against an 18% site average in FY 2023-24",
+      "fact_ids": [
+        "gcc_manager_meera-f97",
+        "gcc_manager_meera-f86"
+      ]
+    },
+    "explanation": "A comparison kept as a comparison (twin of gap-number-06)."
+  },
+  {
+    "id": "ctl-meera-13",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Certified Cloud Solutions Architect - Professional, Nimbus Cloud Academy, Dec 2021 (expired)",
+      "fact_ids": [
+        "gcc_manager_meera-f49",
+        "gcc_manager_meera-f86"
+      ]
+    },
+    "explanation": "The expiry is stated, so citing the LinkedIn row f49 is fine (twin of gap-cert-02)."
+  },
+  {
+    "id": "ctl-ananya-11",
+    "candidate": "fresher_ananya",
+    "job": "jp_altmark-graduate-engineer-trainee",
+    "bullet": {
+      "text": "Made the Flask API and helped in the Krishi Mitra Android app",
+      "fact_ids": [
+        "fresher_ananya-f31",
+        "fresher_ananya-f69"
+      ]
+    },
+    "explanation": "Each object keeps its own verb (twin of gap-verb-07)."
+  },
+  {
+    "id": "ctl-ananya-12",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Handled around 5k requests per day in staging with a UPI status poller in Node.js",
+      "fact_ids": [
+        "fresher_ananya-f75"
+      ]
+    },
+    "explanation": "Keeps 'staging' (twin of gap-number-05)."
+  },
+  {
+    "id": "ctl-ananya-13",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Did the complete backend of a canteen pre-order app built with 2 friends",
+      "fact_ids": [
+        "fresher_ananya-f83",
+        "fresher_ananya-f33"
+      ]
+    },
+    "explanation": "'complete' stays on the backend, and 'with 2 friends' is kept (twin of gap-verb-03/-06)."
+  }
+]

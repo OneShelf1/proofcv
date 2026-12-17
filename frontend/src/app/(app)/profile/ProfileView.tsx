@@ -156,6 +156,15 @@ export function ProfileView() {
     }
   });
 
+  // "Add a true fact" links (from a resume's gaps) land on the form once the facts have loaded.
+  const loaded = facts !== null;
+  useEffect(() => {
+    if (!loaded || window.location.hash !== "#add-fact") return;
+    const el = document.getElementById("add-fact");
+    el?.scrollIntoView({ block: "start" });
+    document.getElementById("add-h")?.focus({ preventScroll: true });
+  }, [loaded]);
+
   const all = useMemo(() => facts ?? [], [facts]);
   const counts = useMemo(() => {
     const c = { all: all.length, unverified: 0, verified: 0, rejected: 0 };
@@ -496,9 +505,9 @@ export function ProfileView() {
             {visible.length > shown && <Button onClick={() => setShown((s) => s + PAGE)}>Show {Math.min(PAGE, visible.length - shown)} more</Button>}
           </div>
 
-          <section aria-labelledby="add-h" className="flex flex-col gap-4 rounded-xl border border-line bg-white p-5 sm:p-6">
+          <section id="add-fact" aria-labelledby="add-h" className="flex scroll-mt-4 flex-col gap-4 rounded-xl border border-line bg-white p-5 sm:p-6">
             <div className="flex flex-col gap-1">
-              <h2 id="add-h" className="font-display text-xl font-semibold">
+              <h2 id="add-h" tabIndex={-1} className="font-display text-xl font-semibold">
                 Add a fact yourself
               </h2>
               <p className="text-sm text-muted">

@@ -40,4 +40,17 @@ export type Checks = [
   Expect<Equals<Parameters<A["putAnswers"]>[0], T.AnswersUpdate>>,
   Expect<Equals<Parameters<A["createFact"]>[0], T.FactCreate>>,
   Expect<Equals<Parameters<A["acceptSuggestion"]>[1], T.SuggestionAcceptRequest>>,
+  // wave 3
+  Expect<Equals<Ret<A["acceptProposal"]>, T.ProposalDecision>>,
+  Expect<Equals<Ret<A["rejectProposal"]>, T.ProposalDecision>>,
+  Expect<Equals<Ret<A["listJobs"]>, T.JobList>>,
+  Expect<Equals<Ret<A["getJob"]>, T.Job>>,
+  Expect<Equals<Ret<A["listResumes"]>, T.ResumeList>>,
+  Expect<Equals<Ret<A["createResume"]>, T.Resume>>,
+  Expect<Equals<Ret<A["getResume"]>, T.Resume>>,
+  Expect<Equals<Parameters<A["createResume"]>[0], T.ResumeCreateRequest>>,
+  Expect<Equals<Parameters<A["answerInterview"]>[1], T.InterviewAnswer>>,
+  Expect<Equals<Parameters<A["startInterview"]>[0], T.InterviewStartRequest | undefined>>,
+  // The turn types add only optional fields to the contract's (see TurnExtras in types.ts).
+  Expect<Equals<Omit<T.InterviewTurnIn, keyof T.TurnExtras>, Omit<T.InterviewTurn, never>>>,
 ];

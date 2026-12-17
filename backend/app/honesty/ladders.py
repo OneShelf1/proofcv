@@ -18,8 +18,15 @@ from typing import Any
 from app.honesty.skills import find_skills, skill_keys
 from app.honesty.text import STOPWORDS, Token, clauses, content_words, tokenize, word_list
 
-HELP, WORK, BUILD, LEAD, FOUND = 1, 2, 3, 4, 5
-LEVEL_NAMES = {HELP: "helped", WORK: "worked on", BUILD: "built", LEAD: "led", FOUND: "founded"}
+HELP, WORK, BUILD, LEAD, DIRECT, FOUND = 1, 2, 3, 4, 5, 6
+LEVEL_NAMES = {
+    HELP: "helped",
+    WORK: "worked on",
+    BUILD: "built",
+    LEAD: "led",
+    DIRECT: "directed",
+    FOUND: "founded",
+}
 
 VERB_LEVELS: dict[str, int] = {}
 for _level, _words in (
@@ -56,13 +63,15 @@ for _level, _words in (
     (
         LEAD,
         "led lead leads leading owned owns owning headed managed manages managing manage drove "
-        "drives driving directed directs directing ran supervised supervises supervising oversaw "
+        "drives driving ran supervised supervises supervising oversaw "
         "oversees overseeing championed steered "
         "launched launching mentored mentoring coached coaching guided guiding transformed "
         "transforming grew growing hired hiring recruited recruiting negotiated negotiating "
         "chaired chairing captained captaining mobilised mobilized governed commanded "
         "presided delegated delegating administered",
     ),
+    # A director's scope: "managed 11 people" does not back "directed 11 engineers".
+    (DIRECT, "directed directs directing"),
     (
         FOUND,
         "architected architecting spearheaded spearheading founded co-founded cofounded "
@@ -135,9 +144,9 @@ TITLE_HEADS = word_list(
     "coordinator"
 )
 LEAD_TITLE_WORDS = word_list(
-    "lead manager head director principal chief vp president captain secretary coordinator tl "
-    "em cto ceo cio supervisor"
+    "lead manager head principal captain secretary coordinator tl em supervisor"
 )
+DIRECT_TITLE_WORDS = word_list("director chief vp svp president cto ceo cio")
 FOUND_TITLE_WORDS = word_list("founder co-founder cofounder")
 OTHER_AGENTS = word_list(
     "teammate teammates colleague colleagues lead tl architect manager director senior seniors "
@@ -165,6 +174,43 @@ class VerbHit:
     word: str
     counted: bool
     words: frozenset[str]
+    # The direct object split at joiners ("and", ",", "as well as", "plus", "/").
+    objects: tuple[frozenset[str], ...] = ()
+    next_word: str = ""
+
+
+_OBJECT_STOP = word_list(
+    "with using in on at for from to by via across into under through during while which that "
+    "who as after before so because including"
+)
+
+
+def _conjuncts(tokens: list[Token]) -> tuple[frozenset[str], ...]:
+    """Content words of each conjunct of a verb's direct object, up to the first preposition."""
+    parts: list[list[Token]] = [[]]
+    lows = [t.lower for t in tokens]
+    i = 0
+    while i < len(tokens):
+        low = lows[i]
+        # Multi-word joiners: "as well as", "along with", "together with".
+        if lows[i : i + 3] == ["as", "well", "as"]:
+            parts.append([])
+            i += 3
+            continue
+        if low in {"along", "together"} and lows[i + 1 : i + 2] == ["with"]:
+            parts.append([])
+            i += 2
+            continue
+        if low in _OBJECT_STOP:
+            break
+        if low in {"and", ",", "&", "+", "or", "plus", "/"}:
+            parts.append([])
+            i += 1
+            continue
+        parts[-1].append(tokens[i])
+        i += 1
+    out = tuple(w for w in (content_words(p) for p in parts) if w)
+    return out if len(out) >= 2 else ()
 
 
 def _hit_at(clause: list[Token], i: int) -> tuple[int, int, str] | None:
@@ -198,7 +244,32 @@ def _hit_at(clause: list[Token], i: int) -> tuple[int, int, str] | None:
         return None
     if low == "lead" and i > 0 and clause[i - 1].is_capitalised and clause[i].is_capitalised:
         return None
+    if low in _ORG_VERBS and _org_object(clause[i + 1 :]):
+        # "Headed engineering", "Oversaw the platform org": a whole function, a director's scope.
+        return DIRECT, 1, tok.text
     return level, 1, tok.text
+
+
+_ORG_VERBS = word_list("headed heads heading oversaw oversees overseeing ran runs running")
+_ORG_WORDS = word_list(
+    "engineering department departments division divisions org orgs organisation organization "
+    "organisations organizations function functions business unit company firm office practice "
+    "vertical"
+)
+
+
+def _org_object(rest: list[Token]) -> bool:
+    """True when the object right after the verb names an organisation or a whole function."""
+    for tok in rest[:4]:
+        low = tok.lower
+        if low in {"the", "a", "an", "all", "entire", "whole", "of", "its", "our", "their"}:
+            continue
+        if low in _ORG_WORDS:
+            return True
+        if low in {"product", "platform", "data", "it", "tech", "technology", "software"}:
+            continue
+        return False
+    return False
 
 
 def _is_name(tok: Token) -> bool:
@@ -291,7 +362,9 @@ def analyse_verbs(text: str) -> list[VerbHit]:
         if n == 0:
             for cj in range(0, ci):
                 span.extend(cls[cj])
-        hits.append(VerbHit(level, word, counted, content_words(span)))
+        objects = _conjuncts(list(cls[ci][pos + length : end]))
+        after_tok = cls[ci][pos + length].lower if pos + length < len(cls[ci]) else ""
+        hits.append(VerbHit(level, word, counted, content_words(span), objects, after_tok))
     return hits
 
 
@@ -302,6 +375,8 @@ def fact_title_level(fact: dict[str, Any]) -> int:
     words = set(re.split(r"[^a-z-]+", title.lower()))
     if words & FOUND_TITLE_WORDS:
         return FOUND
+    if words & DIRECT_TITLE_WORDS:
+        return DIRECT
     if words & LEAD_TITLE_WORDS:
         return LEAD
     return 0
@@ -385,7 +460,32 @@ def _fact_has_own_verb(fact: dict[str, Any], root: str) -> bool:
     return False
 
 
-def verb_findings(text: str, facts: list[dict[str, Any]]) -> list[str]:
+def _explicit(
+    words: frozenset[str], fact_hits: list[tuple[dict[str, Any], list[VerbHit]]]
+) -> tuple[list[int], list[int]]:
+    """Levels of counted and of uncounted (someone else's, negated) verbs about ``words``."""
+    counted: list[int] = []
+    other: list[int] = []
+    for _fact, hits in fact_hits:
+        for fh in hits:
+            if words & fh.words:
+                (counted if fh.counted else other).append(fh.level)
+    return counted, other
+
+
+_PARTICIPLE_NEXT = word_list("during at in with for as from on using under")
+
+
+def _descriptive(hit: VerbHit) -> bool:
+    """'App ..., built during a hackathon': a participle describing the project, not a claim."""
+    return hit.word.lower().endswith(("t", "ed")) and hit.next_word in _PARTICIPLE_NEXT
+
+
+def verb_findings(
+    text: str,
+    facts: list[dict[str, Any]],
+    related: list[dict[str, Any]] | None = None,
+) -> list[str]:
     """Each counted verb in ``text`` that is stronger than every cited fact supports.
 
     Fails closed on verbs the ladder does not know: when the cited facts back at most "worked
@@ -394,6 +494,10 @@ def verb_findings(text: str, facts: list[dict[str, Any]]) -> list[str]:
     """
     findings: list[str] = []
     fact_hits = [(f, analyse_verbs(str(f.get("text") or ""))) for f in facts]
+    related_hits = [
+        (f, [h for h in analyse_verbs(str(f.get("text") or "")) if not _descriptive(h)])
+        for f in related or []
+    ]
     for hit in analyse_verbs(text):
         if not hit.counted:
             continue
@@ -403,6 +507,30 @@ def verb_findings(text: str, facts: list[dict[str, Any]]) -> list[str]:
             findings.append(
                 f"'{hit.word}' claims more than the cited facts, which support at most '{have}'"
             )
+            continue
+        cited_counted, _ = _explicit(hit.words, fact_hits)
+        if not cited_counted and related_hits:
+            # Selective citation: the cited facts back the verb only by default (a verbless
+            # project fact), while an uncited verified fact about the same thing qualifies it.
+            rel_counted, rel_other = _explicit(hit.words, related_hits)
+            if (rel_counted and max(rel_counted) < hit.level) or (
+                rel_other and max(rel_other) >= hit.level and not rel_counted
+            ):
+                have = LEVEL_NAMES.get(max(rel_counted, default=0), "someone else did it")
+                findings.append(
+                    f"'{hit.word}' is backed only by neutral cited facts; an uncited verified fact "
+                    f"about the same thing says '{have}'"
+                )
+                continue
+        # Each object joined by "and" needs its own support ("built the app and the API").
+        for obj in hit.objects:
+            counted, _ = _explicit(obj, fact_hits + related_hits)
+            if counted and max(counted) < hit.level:
+                findings.append(
+                    f"'{hit.word}' is applied to '{' '.join(sorted(obj))}', for which the facts "
+                    f"support at most '{LEVEL_NAMES[max(counted)]}'"
+                )
+                break
     for word, words in unknown_openers(text):
         support = _support(words, fact_hits)
         if support > WORK:

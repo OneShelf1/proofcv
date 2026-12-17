@@ -26,7 +26,8 @@ info:
     version (`GET /app/meta` `consent_version`).
 
     **Honesty rules the app enforces.** Every imported fact starts `unverified` and is never used on a resume
-    until the candidate verifies it. Interview proposals become `unverified` facts. A resume line may only
+    until the candidate verifies it. An accepted interview proposal becomes a `verified` fact, because the
+    candidate's acceptance of their own words is the verification. A resume line may only
     reorder, shorten or rephrase verified facts, and cites them in `fact_ids`; a job requirement the profile
     lacks goes in `gaps`, never on the resume. Names, employers, titles, dates, degrees and grades are filled
     into the template from the database, never written by AI.
@@ -1064,14 +1065,26 @@ paths:
       operationId: appAcceptProposal
       summary: Accept an interview proposal
       description: |
-        Turns proposal `n` into a new **unverified** fact with evidence `{"source": "interview", "quote":
-        "stated in interview on <YYYY-MM-DD>", "stated_on": "<YYYY-MM-DD>"}` and `confidence: 1`. Code, not the
-        model, copies type, organization, title and dates from `replaces_fact_id` (or, for a new fact, from the
-        turn's `target_fact_id`). The candidate still verifies it with `POST /app/facts/{id}/verify`; the
-        replaced fact is rejected only then.
+        Turns proposal `n` into a new **verified** fact: accepting their own words is the candidate's
+        verification. Evidence is `{"source": "interview", "quote": "stated in interview on <YYYY-MM-DD>",
+        "stated_on": "<YYYY-MM-DD>"}` and `confidence: 1`. Code, not the model, copies type, organization,
+        title and dates from `replaces_fact_id` (or, for a new fact, from the turn's `target_fact_id`). The
+        replaced fact is rejected in the same step, and other pending proposals that rewrite the same fact
+        are rejected. The optional `text` is the candidate's own wording (proposal turns with
+        `write_own_text: true` ask for it); it goes through the same code checks as the proposal (numbers
+        and skills only from the answers, no stronger verb, no contact details or private answers), else
+        `422 validation_error`. A proposal whose replaced fact was meanwhile rejected is `409 already_decided`.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalAcceptRequest'
+            example:
+              text: Wrote the reconciliation job that matches about 20,000 refunds a day against bank files.
       responses:
         '201':
-          description: Proposal accepted; the new unverified fact is returned.
+          description: Proposal accepted; the new verified fact is returned.
           content:
             application/json:
               schema:
@@ -1103,19 +1116,21 @@ paths:
                     source: interview
                     quote: stated in interview on 2026-12-17
                     stated_on: '2026-12-17'
-                  status: unverified
+                  status: verified
                   confidence: 1
                   visibility: resume
-                  source_id: src_9i2v4k
+                  source_id: null
                   replaces_fact_id: fact_b_refunds
                   created_at: '2026-12-17T10:12:40Z'
-                  verified_at: null
+                  verified_at: '2026-12-17T10:12:40Z'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/AlreadyDecided'
+        '422':
+          $ref: '#/components/responses/ValidationError'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -1127,7 +1142,8 @@ paths:
       tags: [interview]
       operationId: appRejectProposal
       summary: Reject an interview proposal
-      description: Marks proposal `n` rejected. No fact is created or changed.
+      description: |
+        Marks proposal `n` rejected. No fact is created or changed. Returns the proposal with `fact: null`.
       responses:
         '200':
           description: Proposal rejected.
@@ -2551,8 +2567,8 @@ components:
         replaces_fact_id:
           type: [string, 'null']
           description: |
-            Set on facts from an accepted interview proposal that rewrites an existing fact. When this fact is
-            verified, the replaced fact is rejected. Absent or `null` otherwise.
+            Set (in the accept response) on the fact made from an accepted interview proposal that rewrites an
+            existing fact; the replaced fact was rejected in the same step. Absent or `null` otherwise.
         created_at:
           $ref: '#/components/schemas/Timestamp'
         verified_at:
@@ -2865,7 +2881,10 @@ components:
         One turn, as in `contracts/schemas/interview_turn.schema.json` plus `turn_number`, and with each
         proposal numbered (`n`) and carrying its `status`. `question` turns have `question` and
         `target_fact_id` and no `proposals`; `proposal` turns have a non-empty `proposals` list and no
-        `question`; `done` has neither.
+        `question`; `done` has neither. Live turns (not the stored ones in the raw export) also carry
+        `target_fact` and `progress`; a code-built proposal turn (`AI_PROVIDER=none`, or the AI unusable) has
+        `write_own_text: true` and a `note`; an answer that mentioned private form answers returns them in
+        `private_answers_suggested` (cut from the transcript, not saved until `PUT /app/answers`).
       required: [turn_number, kind]
       allOf:
         - if:
@@ -2914,6 +2933,40 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/InterviewProposal'
+        target_fact:
+          description: The fact this turn is about, or `null` (for `done`).
+          anyOf:
+            - $ref: '#/components/schemas/Fact'
+            - type: 'null'
+        progress:
+          type: object
+          additionalProperties: false
+          required: [index, total]
+          description: Which target fact this is (1-based) of how many in the session.
+          properties:
+            index:
+              type: integer
+              minimum: 0
+            total:
+              type: integer
+              minimum: 0
+        write_own_text:
+          type: boolean
+          description: The candidate should write the new bullet text themselves (accept with `text`).
+        note:
+          type: string
+        private_answers_suggested:
+          $ref: '#/components/schemas/AnswersSuggestion'
+
+    ProposalAcceptRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: The candidate's own wording for the new fact; omitted means the proposal's text.
 
     InterviewProposal:
       type: object
@@ -2954,7 +3007,7 @@ components:
         proposal:
           $ref: '#/components/schemas/InterviewProposal'
         fact:
-          description: The new unverified fact on accept; `null` on reject.
+          description: The new verified fact on accept; `null` on reject.
           anyOf:
             - $ref: '#/components/schemas/Fact'
             - type: 'null'

@@ -1,0 +1,175 @@
+# CI for every pull request and every push to main.
+#
+# Branch protection on main should require: backend, frontend, fixtures, contracts and
+# honesty-eval. honesty-eval is layer 5 of "Making invention hard" (CLAUDE.md): one planted
+# lie getting through fails the build. honesty-eval-claude runs the same eval with the real
+# Claude judge plus real tailoring; it needs the ANTHROPIC_API_KEY secret, so it never runs for
+# pull requests from forks and is skipped (green, with a notice) when the secret is not set.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run. Runs on main are never cancelled, so a
+# quick second merge cannot cancel the first merge's checks (or its paid Claude eval).
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_PYTHON: "3.12"
+
+jobs:
+  backend:
+    name: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Tests (no database)
+        run: uv run pytest -m "not db" -q
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Tests
+        run: npm test
+
+  fixtures:
+    name: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: fixtures/check_fixtures.py
+      - name: Check the fictional candidate fixtures
+        run: uv run --no-project --with pypdf --with python-docx python fixtures/check_fixtures.py
+
+  contracts:
+    name: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: contracts/check_contracts.py
+      - name: Check openapi.yaml and the JSON schemas
+        run: >-
+          uv run --no-project
+          --with 'jsonschema[format-nongpl]' --with pyyaml --with openapi-spec-validator
+          python contracts/check_contracts.py
+
+  honesty-eval:
+    name: honesty-eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Lint the evals (backend ruff config)
+        run: uv run ruff check --config pyproject.toml ../evals
+      - name: Planted-lie eval (worst-case judge that approves every line)
+        run: uv run python ../evals/honesty_eval.py --judge mock-supportive
+      - name: Eval self-tests
+        run: uv run pytest ../evals -q -p no:cacheprovider
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: honesty-eval-results
+          path: evals/results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  honesty-eval-claude:
+    name: honesty-eval-claude
+    # Pushes to main, and pull requests opened from a branch of this repository (never a fork).
+    if: >-
+      github.event_name == 'push' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Check for the ANTHROPIC_API_KEY secret
+        id: key
+        working-directory: .
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::ANTHROPIC_API_KEY is not set; skipping the Claude honesty eval."
+          fi
+      - uses: actions/checkout@v5
+        if: steps.key.outputs.present == 'true'
+      - uses: astral-sh/setup-uv@v6
+        if: steps.key.outputs.present == 'true'
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install dependencies
+        if: steps.key.outputs.present == 'true'
+        run: uv sync --locked
+      - name: Planted-lie eval with the Claude judge, plus real tailoring
+        if: steps.key.outputs.present == 'true'
+        run: uv run python ../evals/honesty_eval.py --judge claude --tailor-e2e
+      - name: Upload results
+        if: always() && steps.key.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: honesty-eval-claude-results
+          path: evals/results/
+          if-no-files-found: ignore
+          retention-days: 14

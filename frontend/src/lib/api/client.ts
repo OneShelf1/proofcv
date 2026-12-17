@@ -6,6 +6,8 @@
 import { send } from "./http";
 import type {
   ExportFormat,
+  InterviewSessionIn,
+  InterviewTurnIn,
   FactStatus,
   FactType,
   JsonRequest,
@@ -100,11 +102,46 @@ export const api = {
     await send<null>({ method: "DELETE", path: "/app/account", json: body });
   },
 
-  // read-only lists used by the wave-3 pages
-  listJobs: async () =>
-    (await send<JsonResponse<"/app/jobs", "get", 200>>({ method: "GET", path: "/app/jobs" })).data,
+  // interview
+  startInterview: async (body?: JsonRequest<"/app/interview/sessions", "post">) =>
+    (await send<JsonResponse<"/app/interview/sessions", "post", 201>>({ method: "POST", path: "/app/interview/sessions", json: body })).data as InterviewSessionIn,
+  answerInterview: async (sessionId: string, body: JsonRequest<"/app/interview/sessions/{id}/answer", "post">) =>
+    (await send<JsonResponse<"/app/interview/sessions/{id}/answer", "post", 200>>({
+      method: "POST",
+      path: `/app/interview/sessions/${encodeURIComponent(sessionId)}/answer`,
+      json: body,
+    })).data as InterviewTurnIn,
+  acceptProposal: async (sessionId: string, n: number) =>
+    (await send<JsonResponse<"/app/interview/sessions/{id}/proposals/{n}/accept", "post", 201>>({
+      method: "POST",
+      path: `/app/interview/sessions/${encodeURIComponent(sessionId)}/proposals/${n}/accept`,
+    })).data,
+  rejectProposal: async (sessionId: string, n: number) =>
+    (await send<JsonResponse<"/app/interview/sessions/{id}/proposals/{n}/reject", "post", 200>>({
+      method: "POST",
+      path: `/app/interview/sessions/${encodeURIComponent(sessionId)}/proposals/${n}/reject`,
+    })).data,
+
+  // jobs (JobPulse, proxied by the backend)
+  listJobs: async (cursor?: string) =>
+    (await send<JsonResponse<"/app/jobs", "get", 200>>({ method: "GET", path: "/app/jobs", query: { cursor } })).data,
+  getJob: async (id: string) =>
+    (await send<JsonResponse<"/app/jobs/{id}", "get", 200>>({ method: "GET", path: `/app/jobs/${encodeURIComponent(id)}` })).data,
+
+  // resumes (immutable: a change makes a new one)
   listResumes: async () =>
     (await send<JsonResponse<"/app/resumes", "get", 200>>({ method: "GET", path: "/app/resumes" })).data,
+  createResume: async (body: JsonRequest<"/app/resumes", "post">) =>
+    (await send<JsonResponse<"/app/resumes", "post", 201>>({ method: "POST", path: "/app/resumes", json: body })).data,
+  getResume: async (id: string) =>
+    (await send<JsonResponse<"/app/resumes/{id}", "get", 200>>({ method: "GET", path: `/app/resumes/${encodeURIComponent(id)}` })).data,
+  /** The PDF, rendered on request (never stored). Returns the bytes and the suggested file name. */
+  resumePdf: async (id: string) => {
+    const res = await send<Blob>({ method: "GET", path: `/app/resumes/${encodeURIComponent(id)}/pdf`, accept: "pdf" });
+    const disposition = res.headers.get("Content-Disposition") ?? "";
+    const name = /filename="?([^";]+)"?/i.exec(disposition)?.[1] ?? `resume-${id}.pdf`;
+    return { blob: res.data, filename: name };
+  },
 };
 
 export type Api = typeof api;

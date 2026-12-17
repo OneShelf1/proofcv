@@ -6,16 +6,24 @@
  *   npm test        (node --test; Node 22.18+ strips the TypeScript types of server.ts itself)
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import yaml from "js-yaml";
 
-// server.ts imports its seed as `import seed from "./rahul.json"` (bundler style); serve JSON as an ES module.
+// server.ts imports its seed as `import seed from "./rahul.json"` (bundler style); serve JSON as an ES module,
+// and resolve extensionless sibling imports ("./interview") to their .ts files.
 registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith(".") && context.parentURL?.endsWith(".ts") && !/\.\w+$/.test(specifier)) {
+      const candidate = fileURLToPath(new URL(`${specifier}.ts`, context.parentURL));
+      if (existsSync(candidate)) return { url: pathToFileURL(candidate).href, shortCircuit: true };
+    }
+    return nextResolve(specifier, context);
+  },
   load(url, context, nextLoad) {
     if (url.startsWith("file:") && url.endsWith(".json")) {
       return { format: "module", source: `export default ${readFileSync(fileURLToPath(url), "utf8")};`, shortCircuit: true };
