@@ -122,7 +122,7 @@ export default function BackendStatus() {
         role="status"
         aria-live="polite"
         aria-busy={busy}
-        className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm text-ink-2"
       >
         <span
           aria-hidden="true"
@@ -131,7 +131,7 @@ export default function BackendStatus() {
         {message}
       </p>
       {status.kind === "waking" && (
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs text-muted">
           The free-tier server sleeps when idle; the first request can take
           about a minute.
         </p>
@@ -143,7 +143,7 @@ export default function BackendStatus() {
             setStatus({ kind: "checking" });
             setAttempt((n) => n + 1);
           }}
-          className="rounded-md px-3 py-1 text-xs font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 dark:text-zinc-300 dark:hover:text-white"
+          className="min-h-11 rounded-md px-3 text-sm font-medium text-ink-2 underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
         >
           Check again
         </button>

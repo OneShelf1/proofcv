@@ -15,12 +15,13 @@ from __future__ import annotations
 
 import enum
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import (
     CheckConstraint,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -91,6 +92,12 @@ class SuggestionStatus(enum.StrEnum):
     REJECTED = "rejected"
 
 
+class InterviewStatus(enum.StrEnum):
+    ACTIVE = "active"
+    DONE = "done"
+    ABANDONED = "abandoned"
+
+
 def _pg_enum(enum_cls: type[enum.Enum], name: str) -> SAEnum:
     """Native Postgres enum that stores the lowercase values, not the Python member names."""
     return SAEnum(
@@ -138,6 +145,16 @@ class User(Base):
     id: Mapped[uuid.UUID] = _uuid_pk()
     # Keyed hash of the normalised email (lookup without storing the address in clear).
     email_hash: Mapped[str] = mapped_column(String(128), nullable=False, unique=True)
+    # argon2id hash (app.security.passwords). NULL for a user with no web login.
+    password_hash: Mapped[str | None] = mapped_column(String(255))
+    # The login email, Fernet-encrypted. Kept apart from contacts.email_enc (the profile/PDF
+    # email, which the candidate may change or clear) so the account email is never lost.
+    email_enc: Mapped[bytes | None] = mapped_column(LargeBinary)
+    # Bumped by password change / "log out everywhere"; session JWTs carry it as "sv" and are
+    # rejected once it no longer matches.
+    session_version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default=sql_text("0")
+    )
     created_at: Mapped[datetime] = _created_at()
     consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     consent_version: Mapped[str | None] = mapped_column(String(32))
@@ -154,6 +171,10 @@ class Contact(Base):
     phone_enc: Mapped[bytes | None] = mapped_column(LargeBinary)
     city_enc: Mapped[bytes | None] = mapped_column(LargeBinary)
     links_enc: Mapped[bytes | None] = mapped_column(LargeBinary)
+    # Bumped on every change; part of the PDF and profile ETags.
+    contact_version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, server_default=sql_text("1")
+    )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
     )
@@ -261,6 +282,16 @@ class Resume(Base):
     __tablename__ = "resumes"
     __table_args__ = (
         Index("ix_resumes_user_id", "user_id"),
+        # Per-key daily quota: count a key's resumes since the start of the UTC day.
+        Index("ix_resumes_api_key_id_created_at", "api_key_id", "created_at"),
+        # Composite FK: a resume can only record a key of the same user. Deleting (not revoking)
+        # the key nulls api_key_id only; the immutable resume stays.
+        ForeignKeyConstraint(
+            ["user_id", "api_key_id"],
+            ["api_keys.user_id", "api_keys.id"],
+            name="fk_resumes_api_key_id_api_keys",
+            ondelete="SET NULL (api_key_id)",
+        ),
         ForeignKeyConstraint(
             ["user_id", "profile_version"],
             ["profile_versions.user_id", "profile_versions.version"],
@@ -283,12 +314,23 @@ class Resume(Base):
     template: Mapped[str] = mapped_column(String(64), nullable=False)
     # [{"heading": str, "bullets": [{"text": str, "fact_ids": [uuid, ...]}]}]
     sections: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)
+    # {"text": str, "fact_ids": [uuid, ...]} or NULL (dropped by the honesty checks, or
+    # AI_PROVIDER=none). Never rewritten to fill the slot.
+    summary: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     honesty_report: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
-    keyword_coverage: Mapped[float | None] = mapped_column(Float)
+    # {"covered": [str], "missing": [str], "score": number}, computed by code. The contract's
+    # KeywordCoverage is only {covered, missing} (additionalProperties: false): the API must drop
+    # "score" and emit {"covered": [], "missing": []} for NULL.
+    keyword_coverage: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     gaps: Mapped[list[Any]] = mapped_column(
         JSONB, nullable=False, server_default=sql_text("'[]'::jsonb"), default=list
     )
     page_count: Mapped[int | None] = mapped_column(Integer)
+    # Template/renderer version, part of the PDF ETag.
+    pdf_template_version: Mapped[str | None] = mapped_column(String(32))
+    # The API key that created the resume (NULL for the web app). The daily quota itself is
+    # counted in resume_quota (attempts, including failed ones), not from this column.
+    api_key_id: Mapped[uuid.UUID | None] = mapped_column(PGUUID(as_uuid=True))
     created_at: Mapped[datetime] = _created_at()
 
 
@@ -313,7 +355,11 @@ class ApiKey(Base):
     """Scoped, hashed, revocable API keys. Only the hash and a display prefix are stored."""
 
     __tablename__ = "api_keys"
-    __table_args__ = (Index("ix_api_keys_user_id", "user_id"),)
+    __table_args__ = (
+        Index("ix_api_keys_user_id", "user_id"),
+        # Target of the composite (user_id, api_key_id) FK from resumes.
+        UniqueConstraint("user_id", "id"),
+    )
 
     id: Mapped[uuid.UUID] = _uuid_pk()
     user_id: Mapped[uuid.UUID] = _user_fk()
@@ -370,6 +416,69 @@ class AIRequest(Base):
     created_at: Mapped[datetime] = _created_at()
 
 
+class ResumeQuota(Base):
+    """Per-key, per-UTC-day count of ``POST /resumes`` attempts that reached tailoring.
+
+    Counts every attempt whatever the outcome (201, 422 honesty_check_failed, 500), as the
+    contract says. Incremented atomically by ``app.security.ratelimit.reserve_daily_resume``.
+    """
+
+    __tablename__ = "resume_quota"
+    __table_args__ = (
+        # Composite FK: the row can only name a key of the same user; deleting the key drops it.
+        ForeignKeyConstraint(
+            ["user_id", "api_key_id"],
+            ["api_keys.user_id", "api_keys.id"],
+            name="fk_resume_quota_api_key_id_api_keys",
+            ondelete="CASCADE",
+        ),
+        Index("ix_resume_quota_user_id", "user_id"),
+        CheckConstraint("attempts >= 0", name="attempts_non_negative"),
+    )
+
+    api_key_id: Mapped[uuid.UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    user_id: Mapped[uuid.UUID] = _user_fk()
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default=sql_text("0"))
+
+
+class InterviewSession(Base):
+    """One interview about a few facts.
+
+    ``state`` holds messages and proposals, never contact data. Nothing in the schema enforces
+    either rule below; the interview module must:
+    - keep only fact ids owned by ``user_id`` in ``target_fact_ids`` (a uuid[] cannot carry a
+      FK), and
+    - pass all state text through ``redact_contacts`` + ``assert_no_contact_data`` before it is
+      stored or sent to a provider.
+    """
+
+    __tablename__ = "interview_sessions"
+    __table_args__ = (Index("ix_interview_sessions_user_id_status", "user_id", "status"),)
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = _user_fk()
+    target_fact_ids: Mapped[list[uuid.UUID]] = mapped_column(
+        ARRAY(PGUUID(as_uuid=True)),
+        nullable=False,
+        server_default=sql_text("'{}'::uuid[]"),
+        default=list,
+    )
+    state: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, nullable=False, server_default=sql_text("'{}'::jsonb"), default=dict
+    )
+    status: Mapped[InterviewStatus] = mapped_column(
+        _pg_enum(InterviewStatus, "interview_status"),
+        nullable=False,
+        default=InterviewStatus.ACTIVE,
+        server_default=InterviewStatus.ACTIVE.value,
+    )
+    created_at: Mapped[datetime] = _created_at()
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+
 USER_OWNED_TABLES = (
     "contacts",
     "sources",
@@ -380,4 +489,6 @@ USER_OWNED_TABLES = (
     "api_keys",
     "suggestions",
     "ai_requests",
+    "interview_sessions",
+    "resume_quota",
 )

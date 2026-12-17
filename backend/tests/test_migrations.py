@@ -63,6 +63,7 @@ def test_check_constraint_names_are_not_doubled(migration_sql):
         "ck_facts_end_date_format",
         "ck_facts_verified_at_matches_status",
         "ck_resumes_page_count_positive",
+        "ck_resume_quota_attempts_non_negative",
     }
 
 
@@ -75,6 +76,19 @@ def test_fk_delete_rules_match_models(migration_sql, model_sql):
     model_rules = dict(ON_DELETE_RE.findall(model_sql))
     assert migration_rules == model_rules
     assert migration_rules["fk_facts_source_id_sources"] == "SET NULL (source_id)"
+    assert migration_rules["fk_resumes_api_key_id_api_keys"] == "SET NULL (api_key_id)"
+    assert migration_rules["fk_resume_quota_api_key_id_api_keys"] == "CASCADE"
+    assert migration_rules["fk_resume_quota_user_id_users"] == "CASCADE"
+
+
+def test_migration_0002_changes_columns_in_place():
+    sql = _offline_sql("0001:0002")
+    assert "ALTER TABLE users ADD COLUMN password_hash VARCHAR(255)" in sql
+    assert "ALTER TABLE contacts ADD COLUMN contact_version INTEGER DEFAULT 1 NOT NULL" in sql
+    # The Float score is kept inside the new JSONB value, not thrown away.
+    assert "ALTER COLUMN keyword_coverage TYPE JSONB USING CASE" in sql
+    assert "CREATE TYPE interview_status AS ENUM ('active', 'done', 'abandoned')" in sql
+    assert "CREATE TABLE interview_sessions" in sql
 
 
 def test_downgrade_renders():
@@ -83,3 +97,33 @@ def test_downgrade_renders():
     cfg.set_main_option("script_location", str(BACKEND_DIR / "alembic"))
     command.downgrade(cfg, "0001:base", sql=True)
     assert "DROP TABLE users" in buffer.getvalue()
+
+
+def test_downgrade_0002_renders():
+    buffer = io.StringIO()
+    cfg = Config(str(BACKEND_DIR / "alembic.ini"), output_buffer=buffer)
+    cfg.set_main_option("script_location", str(BACKEND_DIR / "alembic"))
+    command.downgrade(cfg, "0002:0001", sql=True)
+    sql = buffer.getvalue()
+    assert "DROP TABLE interview_sessions" in sql
+    assert "DROP TYPE interview_status" in sql
+    assert "ALTER TABLE users DROP COLUMN password_hash" in sql
+
+
+def test_migration_0003_adds_quota_and_login_email():
+    sql = _offline_sql("0002:0003")
+    assert "ALTER TABLE users ADD COLUMN email_enc BYTEA" in sql
+    assert "ALTER TABLE users ADD COLUMN session_version INTEGER DEFAULT 0 NOT NULL" in sql
+    # Existing users keep their login email (copied from the contact record).
+    assert "UPDATE users SET email_enc = contacts.email_enc FROM contacts" in sql
+    assert "CREATE TABLE resume_quota" in sql
+
+
+def test_downgrade_0003_renders():
+    buffer = io.StringIO()
+    cfg = Config(str(BACKEND_DIR / "alembic.ini"), output_buffer=buffer)
+    cfg.set_main_option("script_location", str(BACKEND_DIR / "alembic"))
+    command.downgrade(cfg, "0003:0002", sql=True)
+    sql = buffer.getvalue()
+    assert "DROP TABLE resume_quota" in sql
+    assert "ALTER TABLE users DROP COLUMN email_enc" in sql

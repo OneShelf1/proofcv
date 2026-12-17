@@ -1,4 +1,5 @@
 from sqlalchemy import Enum, LargeBinary, String, Text
+from sqlalchemy.dialects.postgresql import JSONB
 
 from app.db import models  # noqa: F401  (registers tables)
 from app.db.base import Base
@@ -15,6 +16,8 @@ EXPECTED_TABLES = {
     "api_keys",
     "suggestions",
     "ai_requests",
+    "interview_sessions",
+    "resume_quota",
 }
 
 tables = Base.metadata.tables
@@ -42,6 +45,10 @@ EXPECTED_INNER_FKS = {
     "fk_facts_source_id_sources": "SET NULL (source_id)",
     # Resumes are immutable: deleting one profile version must not delete its resumes.
     "fk_resumes_profile_version_profile_versions": "NO ACTION",
+    # Deleting (not revoking) a key keeps its resumes and forgets which key made them.
+    "fk_resumes_api_key_id_api_keys": "SET NULL (api_key_id)",
+    # A key's daily attempt counter goes with the key.
+    "fk_resume_quota_api_key_id_api_keys": "CASCADE",
 }
 
 
@@ -70,6 +77,15 @@ def test_sources_unique_user_id_id():
         if constraint.__class__.__name__ == "UniqueConstraint"
     }
     assert ("uq_sources_user_id_id", ("user_id", "id")) in uniques
+
+
+def test_api_keys_unique_user_id_id():
+    uniques = {
+        (constraint.name, tuple(c.name for c in constraint.columns))
+        for constraint in tables["api_keys"].constraints
+        if constraint.__class__.__name__ == "UniqueConstraint"
+    }
+    assert ("uq_api_keys_user_id_id", ("user_id", "id")) in uniques
 
 
 def test_encrypted_tables_have_no_plaintext_columns():
@@ -165,3 +181,52 @@ def test_useful_indexes_exist():
     }
     assert ("facts", ("user_id", "status")) in index_columns
     assert ("resumes", ("user_id",)) in index_columns
+    assert ("resumes", ("api_key_id", "created_at")) in index_columns
+    assert ("interview_sessions", ("user_id", "status")) in index_columns
+
+
+def test_security_columns():
+    users = tables["users"]
+    assert users.c.password_hash.nullable
+    assert "password" not in users.columns  # only the hash is stored
+    assert "email" not in users.columns  # login email only hashed + encrypted
+    assert isinstance(users.c.email_enc.type, LargeBinary)
+    assert not users.c.session_version.nullable
+    assert users.c.session_version.server_default.arg.text == "0"
+    contact_version = tables["contacts"].c.contact_version
+    assert not contact_version.nullable
+    assert contact_version.server_default.arg.text == "1"
+
+
+def test_resume_columns():
+    resumes = tables["resumes"]
+    assert isinstance(resumes.c.summary.type, JSONB)
+    assert resumes.c.summary.nullable
+    assert isinstance(resumes.c.keyword_coverage.type, JSONB)
+    assert isinstance(resumes.c.pdf_template_version.type, String)
+    assert resumes.c.pdf_template_version.type.length == 32
+    assert resumes.c.api_key_id.nullable
+
+
+def test_interview_sessions_table():
+    sessions = tables["interview_sessions"]
+    assert {c.name for c in sessions.columns} == {
+        "id",
+        "user_id",
+        "target_fact_ids",
+        "state",
+        "status",
+        "created_at",
+        "updated_at",
+    }
+    assert set(sessions.c.status.type.enums) == {"active", "done", "abandoned"}
+    assert sessions.c.status.server_default.arg == "active"
+    assert isinstance(sessions.c.state.type, JSONB)
+    assert not sessions.c.state.nullable
+
+
+def test_resume_quota_table():
+    quota = tables["resume_quota"]
+    assert {c.name for c in quota.columns} == {"api_key_id", "day", "user_id", "attempts"}
+    assert [c.name for c in quota.primary_key.columns] == ["api_key_id", "day"]
+    assert not quota.c.attempts.nullable

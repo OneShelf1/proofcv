@@ -65,6 +65,24 @@ class Settings(BaseSettings):
     encryption_key: SecretStr | None = None
     anthropic_api_key: SecretStr | None = None
 
+    # AI models (AI_PROVIDER=claude): Haiku for import and the honesty judge, Sonnet for the
+    # interview and tailoring. Ollama is the free local option.
+    claude_model_fast: str = "claude-haiku-5-5"
+    claude_model_smart: str = "claude-sonnet-5-5"
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "llama3.1"
+
+    # Web-app login: signs session tokens (JWT, HS256). Required outside tests.
+    jwt_secret: SecretStr | None = None
+    session_ttl_minutes: int = 720
+
+    # JobPulse (the real app or jobpulse-stub/), used when POST /resumes gets a job_id.
+    jobpulse_base_url: str | None = None
+    jobpulse_api_key: SecretStr | None = None
+
+    # GitHub public REST API, no login (overridable for tests).
+    github_api_base: str = "https://api.github.com"
+
     @field_validator("database_url", "database_url_unpooled", mode="before")
     @classmethod
     def _normalise_url(cls, value: object) -> object:
