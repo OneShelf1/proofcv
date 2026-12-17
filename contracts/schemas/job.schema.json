@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:proofcv:contracts:job:v1",
+  "title": "JobPulseJob",
+  "description": "One job as served by JobPulse (and the stand-in JobPulse used until the real one exists). Endpoints: GET /api/v1/jobs returns JobList; GET /api/v1/jobs/{id} returns one Job; both need 'Authorization: Bearer <key>'. 401 without or with an invalid key; 404 {\"error\":\"not_found\"} for an unknown id. ProofCV refuses to tailor for a job whose status is 'closed' (409) or 'expired' (422).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "company",
+    "location",
+    "experience_years",
+    "description",
+    "must_have_skills",
+    "nice_to_have_skills",
+    "posted_at",
+    "status",
+    "source_url"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^jp_[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "'jp_' followed by a lowercase, hyphenated slug."
+    },
+    "title": {
+      "type": "string"
+    },
+    "company": {
+      "$ref": "#/$defs/Company"
+    },
+    "location": {
+      "$ref": "#/$defs/Location"
+    },
+    "experience_years": {
+      "$ref": "#/$defs/ExperienceYears"
+    },
+    "description": {
+      "type": "string",
+      "description": "Plain text job ad, 150 to 400 words, no HTML."
+    },
+    "must_have_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nice_to_have_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "posted_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601, always UTC with a Z suffix.",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "closed",
+        "expired"
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Where the employer published the job (an absolute https URL)."
+    }
+  },
+  "$defs": {
+    "Company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "city"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "startup",
+            "gcc",
+            "mnc",
+            "government"
+          ]
+        },
+        "city": {
+          "type": "string"
+        }
+      }
+    },
+    "Location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cities",
+        "remote"
+      ],
+      "properties": {
+        "cities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remote": {
+          "type": "string",
+          "enum": [
+            "onsite",
+            "hybrid",
+            "remote"
+          ]
+        }
+      }
+    },
+    "ExperienceYears": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null when the ad gives no upper bound."
+        }
+      }
+    },
+    "JobList": {
+      "type": "object",
+      "description": "Response of GET /api/v1/jobs.",
+      "additionalProperties": false,
+      "required": [
+        "data",
+        "next_cursor"
+      ],
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#"
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Opaque cursor for the next page, or null on the last page."
+        }
+      }
+    },
+    "NotFoundError": {
+      "type": "object",
+      "description": "Response of GET /api/v1/jobs/{id} for an unknown id (HTTP 404).",
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "const": "not_found"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "jp_backend-engineer-go-nimbus-ledger-pune",
+      "title": "Backend Engineer (Go)",
+      "company": {
+        "name": "Nimbus Ledger",
+        "type": "startup",
+        "city": "Pune"
+      },
+      "location": {
+        "cities": [
+          "Pune",
+          "Bengaluru"
+        ],
+        "remote": "hybrid"
+      },
+      "experience_years": {
+        "min": 2,
+        "max": 5
+      },
+      "description": "Nimbus Ledger is a Series B fintech startup that helps small merchants across India collect payments over UPI, cards and net banking. Our team of 60 engineers ships fast, owns what it builds and supports more than 1.2 lakh merchants from Pune and Bengaluru.\n\nWe are hiring a Backend Engineer to join the Refunds and Settlements squad. You will design and build Go services that move money reliably, work closely with product and operations, and be on call one week in six.\n\nWhat you will do:\n- Build and maintain REST APIs in Go for refunds, settlements and merchant payouts.\n- Design PostgreSQL schemas and write safe, reviewed migrations.\n- Improve reconciliation with partner banks and cut manual work for the ops team.\n- Write tests, review code and take part in design discussions.\n- Debug production issues using logs, metrics and traces.\n\nWhat we are looking for:\n- 2 to 5 years of backend development experience.\n- Strong Go, or strong Java or Python with willingness to move to Go in the first month.\n- Good working knowledge of PostgreSQL and SQL performance basics.\n- Experience building and documenting REST APIs.\n- Clear written communication in English.\n\nGood to have:\n- Experience with Kafka or another message queue.\n- Exposure to UPI, NPCI flows or payment gateways.\n- Docker and Kubernetes in production.\n\nWhat we offer: competitive salary with ESOPs, health insurance for you and your parents, a hybrid setup with three office days a week, a learning budget of INR 50,000 a year and a notice period buyout where needed. Nimbus Ledger is an equal opportunity employer.",
+      "must_have_skills": [
+        "Go",
+        "PostgreSQL",
+        "REST APIs"
+      ],
+      "nice_to_have_skills": [
+        "Kafka",
+        "UPI",
+        "Docker",
+        "Kubernetes"
+      ],
+      "posted_at": "2026-12-10T05:30:00Z",
+      "status": "open",
+      "source_url": "https://careers.nimbusledger.example/jobs/backend-engineer-go"
+    }
+  ]
+}

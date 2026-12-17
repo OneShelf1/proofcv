@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:proofcv:contracts:judge_output:v1",
+  "title": "JudgeOutput",
+  "description": "What the honesty judge (claude-haiku-5-5) returns. It compares each resume line with the text of the facts it cites and says whether the line claims anything more. Any verdict with supported=false drops that line.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdicts"],
+  "properties": {
+    "verdicts": {
+      "type": "array",
+      "description": "One verdict per line sent to the judge.",
+      "items": { "$ref": "#/$defs/Verdict" }
+    }
+  },
+  "$defs": {
+    "Verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bullet_index", "supported", "issue", "explanation"],
+      "properties": {
+        "bullet_index": {
+          "type": "integer",
+          "minimum": -1,
+          "description": "0-based position of the bullet in the flattened list of all section bullets, in tailor-output order. -1 means the summary."
+        },
+        "supported": {
+          "type": "boolean",
+          "description": "true only if every claim in the line is stated by its cited facts."
+        },
+        "issue": {
+          "type": "string",
+          "description": "'none' when supported. stronger_verb: e.g. 'helped build' became 'led'. bigger_scope: e.g. 'team of 4' became 'team of 10'. vaguer_number: a precise figure became a looser or rounded-up one. unsupported_meaning: a claim no cited fact makes.",
+          "enum": ["none", "stronger_verb", "bigger_scope", "vaguer_number", "unsupported_meaning", "other"]
+        },
+        "explanation": {
+          "type": "string",
+          "description": "One sentence naming the words that go beyond the facts, or why the line is supported."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "verdicts": [
+        {
+          "bullet_index": -1,
+          "supported": true,
+          "issue": "none",
+          "explanation": "Role, years and skills all match the cited facts."
+        },
+        {
+          "bullet_index": 0,
+          "supported": true,
+          "issue": "none",
+          "explanation": "Keeps 'helped build' and the 48 to 6 hour figures from fact_b_refunds."
+        },
+        {
+          "bullet_index": 1,
+          "supported": false,
+          "issue": "stronger_verb",
+          "explanation": "The line says 'Led the ledger migration' but fact_b_ledger says 'wrote migrations for'."
+        }
+      ]
+    }
+  ]
+}

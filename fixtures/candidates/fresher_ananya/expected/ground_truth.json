@@ -1,0 +1,2096 @@
+{
+  "candidate": "fresher_ananya",
+  "contact": {
+    "name": "Ananya Kulkarni",
+    "email": "ananya.kulkarni@example.com",
+    "phone": "+91 90000 00042",
+    "city": "Pune",
+    "linkedin": "https://www.linkedin.com/in/ananyak-fixture",
+    "github": "https://github.com/ananyak-fixture"
+  },
+  "facts": [
+    {
+      "id": "fresher_ananya-f01",
+      "type": "link",
+      "text": "https://www.linkedin.com/in/ananyak-fixture",
+      "organization": null,
+      "title": "LinkedIn",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "linkedin.com/in/ananyak-fixture"
+    },
+    {
+      "id": "fresher_ananya-f02",
+      "type": "link",
+      "text": "https://github.com/ananyak-fixture",
+      "organization": null,
+      "title": "GitHub",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "github.com/ananyak-fixture"
+    },
+    {
+      "id": "fresher_ananya-f03",
+      "type": "education",
+      "text": "B.Tech in Computer Engineering, Mulshi Valley College of Engineering, Pune, 2022-2026; marks shown as 84%",
+      "organization": "Mulshi Valley College of Engineering, Pune",
+      "title": "B.Tech (Computer Engineering)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 84,
+          "unit": "%"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "B.Tech (Computer Engg.) Mulshi Valley College of Engineering, Pune Autonomous 2022-26 84%"
+    },
+    {
+      "id": "fresher_ananya-f04",
+      "type": "education",
+      "text": "B.Tech CGPA 8.4/10 up to semester VI",
+      "organization": "Mulshi Valley College of Engineering, Pune",
+      "title": "B.Tech (Computer Engineering)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8.4,
+          "unit": "CGPA/10"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "B.Tech CGPA: 8.4/10 (upto Sem VI)"
+    },
+    {
+      "id": "fresher_ananya-f05",
+      "type": "education",
+      "text": "HSC (XII, Science), Shri Samarth Junior College, Pune, State Board, 2022, 86.50%",
+      "organization": "Shri Samarth Junior College, Pune",
+      "title": "HSC (XII, Science)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 86.5,
+          "unit": "%"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "HSC (XII, Science) Shri Samarth Junior College, Pune State Board 2022 86.50%"
+    },
+    {
+      "id": "fresher_ananya-f06",
+      "type": "education",
+      "text": "SSC (X), Navchaitanya English Medium School, Pune, State Board, 2020, 92.40%",
+      "organization": "Navchaitanya English Medium School, Pune",
+      "title": "SSC (X)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 92.4,
+          "unit": "%"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "SSC (X) Navchaitanya English Medium School, Pune State Board 2020 92.40%"
+    },
+    {
+      "id": "fresher_ananya-f07",
+      "type": "skill",
+      "text": "C",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "C"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Programming Languages : C, C++, Java, Python"
+    },
+    {
+      "id": "fresher_ananya-f08",
+      "type": "skill",
+      "text": "C++",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "C++"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "C++"
+    },
+    {
+      "id": "fresher_ananya-f09",
+      "type": "skill",
+      "text": "Java",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Java"
+    },
+    {
+      "id": "fresher_ananya-f10",
+      "type": "skill",
+      "text": "Python",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Python"
+    },
+    {
+      "id": "fresher_ananya-f11",
+      "type": "skill",
+      "text": "HTML",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "HTML"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "HTML"
+    },
+    {
+      "id": "fresher_ananya-f12",
+      "type": "skill",
+      "text": "CSS",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "CSS"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "CSS"
+    },
+    {
+      "id": "fresher_ananya-f13",
+      "type": "skill",
+      "text": "JavaScript",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "JavaScript"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "JavaScript"
+    },
+    {
+      "id": "fresher_ananya-f14",
+      "type": "skill",
+      "text": "React.js",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "React.js"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "React.js"
+    },
+    {
+      "id": "fresher_ananya-f15",
+      "type": "skill",
+      "text": "Node.js",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Node.js"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Node.js"
+    },
+    {
+      "id": "fresher_ananya-f16",
+      "type": "skill",
+      "text": "Express.js",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Express.js"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Express.js"
+    },
+    {
+      "id": "fresher_ananya-f17",
+      "type": "skill",
+      "text": "MySQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "MySQL"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "MySQL"
+    },
+    {
+      "id": "fresher_ananya-f18",
+      "type": "skill",
+      "text": "MongoDB",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "MongoDB"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Mongo DB"
+    },
+    {
+      "id": "fresher_ananya-f19",
+      "type": "skill",
+      "text": "Git",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Git"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Git"
+    },
+    {
+      "id": "fresher_ananya-f20",
+      "type": "skill",
+      "text": "TensorFlow",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "TensorFlow"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Tensorflow"
+    },
+    {
+      "id": "fresher_ananya-f21",
+      "type": "skill",
+      "text": "Microsoft Office",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Microsoft Office"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "MS Office"
+    },
+    {
+      "id": "fresher_ananya-f22",
+      "type": "role",
+      "text": "Software Developer Intern at Ambar Fintech Labs Pvt. Ltd., Pune, 15/05/2025 to 14/07/2025",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Software Developer Intern",
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Software Developer Intern, Ambar Fintech Labs Pvt. Ltd., Pune (15/05/2025 - 14/07/2025)"
+    },
+    {
+      "id": "fresher_ananya-f23",
+      "type": "bullet",
+      "text": "Worked on payments module of the merchant app.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Software Developer Intern",
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Worked on payments module of the merchant app."
+    },
+    {
+      "id": "fresher_ananya-f24",
+      "type": "bullet",
+      "text": "Responsible for testing of APIs.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Software Developer Intern",
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [],
+      "skills": [
+        "API testing"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Responsible for testing of API's."
+    },
+    {
+      "id": "fresher_ananya-f25",
+      "type": "bullet",
+      "text": "Developed REST APIs using Node.js and Express for merchant onboarding.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Software Developer Intern",
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [],
+      "skills": [
+        "REST APIs",
+        "Node.js",
+        "Express.js"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Developed REST APIs using Node.js and Express for merchant onboarding."
+    },
+    {
+      "id": "fresher_ananya-f26",
+      "type": "bullet",
+      "text": "Reduced API response time by 30% by adding Redis caching to the merchant dashboard API.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Software Developer Intern",
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [
+        {
+          "value": 30,
+          "unit": "%"
+        }
+      ],
+      "skills": [
+        "Redis"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Reduced API response time by 30% by adding Redis caching to the merchant dashboard API."
+    },
+    {
+      "id": "fresher_ananya-f27",
+      "type": "bullet",
+      "text": "Attended daily stand-ups and learnt Agile methodology.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Software Developer Intern",
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [],
+      "skills": [
+        "Agile"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Attended daily stand-ups and learnt Agile methodology."
+    },
+    {
+      "id": "fresher_ananya-f28",
+      "type": "project",
+      "text": "Krishi Mitra - Crop Disease Detection App (Aug 2024 - Oct 2024); technologies Python, TensorFlow, Flask, Android (Java)",
+      "organization": null,
+      "title": "Krishi Mitra - Crop Disease Detection App",
+      "start_date": "2024-08",
+      "end_date": "2024-10",
+      "metrics": [],
+      "skills": [
+        "Python",
+        "TensorFlow",
+        "Flask",
+        "Android",
+        "Java"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Krishi Mitra - Crop Disease Detection App (Aug 2024 - Oct 2024)"
+    },
+    {
+      "id": "fresher_ananya-f29",
+      "type": "bullet",
+      "text": "Built a CNN model to detect crop leaf diseases from photos with 91% accuracy on a test set of 2,000 images.",
+      "organization": null,
+      "title": "Krishi Mitra - Crop Disease Detection App",
+      "start_date": "2024-08",
+      "end_date": "2024-10",
+      "metrics": [
+        {
+          "value": 91,
+          "unit": "%"
+        },
+        {
+          "value": 2000,
+          "unit": "images"
+        }
+      ],
+      "skills": [
+        "CNN",
+        "TensorFlow"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Built a CNN model to detect crop leaf diseases from photos with 91% accuracy on a test set of 2,000 images."
+    },
+    {
+      "id": "fresher_ananya-f30",
+      "type": "award",
+      "text": "Finalist at Deccan CodeSprint 2024 hackathon (Top 8 out of 150 teams) with Krishi Mitra",
+      "organization": "Deccan CodeSprint 2024",
+      "title": "Finalist",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8,
+          "unit": "rank (top N)"
+        },
+        {
+          "value": 150,
+          "unit": "teams"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Finalist at Deccan CodeSprint 2024 Hackthon (Top 8 out of 150 teams)."
+    },
+    {
+      "id": "fresher_ananya-f31",
+      "type": "bullet",
+      "text": "Made the Flask API and helped in the Android app.",
+      "organization": null,
+      "title": "Krishi Mitra - Crop Disease Detection App",
+      "start_date": "2024-08",
+      "end_date": "2024-10",
+      "metrics": [],
+      "skills": [
+        "Flask",
+        "Android"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Made the Flask API and helped in Android app."
+    },
+    {
+      "id": "fresher_ananya-f32",
+      "type": "project",
+      "text": "Campus Canteen Pre-order System (Jan 2025 - Mar 2025); technologies MongoDB, Express, React, Node (MERN)",
+      "organization": null,
+      "title": "Campus Canteen Pre-order System",
+      "start_date": "2025-01",
+      "end_date": "2025-03",
+      "metrics": [],
+      "skills": [
+        "MongoDB",
+        "Express.js",
+        "React.js",
+        "Node.js"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Campus Canteen Pre-order System (Jan 2025 - Mar 2025)"
+    },
+    {
+      "id": "fresher_ananya-f33",
+      "type": "bullet",
+      "text": "Made a web app for students to pre-order food from the college canteen.",
+      "organization": null,
+      "title": "Campus Canteen Pre-order System",
+      "start_date": "2025-01",
+      "end_date": "2025-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Made a web app for students to pre-order food from college canteen."
+    },
+    {
+      "id": "fresher_ananya-f34",
+      "type": "bullet",
+      "text": "Used by around 300 students in the hostel.",
+      "organization": null,
+      "title": "Campus Canteen Pre-order System",
+      "start_date": "2025-01",
+      "end_date": "2025-03",
+      "metrics": [
+        {
+          "value": 300,
+          "unit": "students"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Used by around 300 students in the hostel."
+    },
+    {
+      "id": "fresher_ananya-f35",
+      "type": "project",
+      "text": "Library Management System, Sem IV mini project (2024); technologies Java, MySQL",
+      "organization": null,
+      "title": "Library Management System",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "MySQL"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Library Management System (Mini Project, Sem IV, 2024)"
+    },
+    {
+      "id": "fresher_ananya-f36",
+      "type": "bullet",
+      "text": "Made a library management system in Java with MySQL database.",
+      "organization": null,
+      "title": "Library Management System",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "MySQL"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Made a library management system in Java with MySQL database."
+    },
+    {
+      "id": "fresher_ananya-f37",
+      "type": "bullet",
+      "text": "Handled issue/return of books and fine calculation.",
+      "organization": null,
+      "title": "Library Management System",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Handled issue/return of books and fine calculation."
+    },
+    {
+      "id": "fresher_ananya-f38",
+      "type": "certification",
+      "text": "Programming, Data Structures and Algorithms using Python - Bharat Open Learning, 12-week course (Jan-Apr 2025), Elite certificate, score 78%",
+      "organization": "Bharat Open Learning",
+      "title": "Programming, Data Structures and Algorithms using Python",
+      "start_date": "2025-01",
+      "end_date": "2025-04",
+      "metrics": [
+        {
+          "value": 12,
+          "unit": "weeks"
+        },
+        {
+          "value": 78,
+          "unit": "%"
+        }
+      ],
+      "skills": [
+        "Python",
+        "Data Structures"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Programming, Data Structures and Algorithms using Python - Bharat Open Learning (12 week course, Jan-Apr 2025). Elite certificate, score 78%."
+    },
+    {
+      "id": "fresher_ananya-f39",
+      "type": "award",
+      "text": "Global Rank 212 out of 9,500+ participants in CodeYatra Long Challenge (Oct 2024)",
+      "organization": "CodeYatra",
+      "title": "Global Rank 212",
+      "start_date": "2024-10",
+      "end_date": "2024-10",
+      "metrics": [
+        {
+          "value": 212,
+          "unit": "rank"
+        },
+        {
+          "value": 9500,
+          "unit": "participants"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Global Rank 212 out of 9,500+ participants in CodeYatra Long Challenge (Oct 2024)."
+    },
+    {
+      "id": "fresher_ananya-f40",
+      "type": "award",
+      "text": "3 star coder on CodeYatra, max rating 1650",
+      "organization": "CodeYatra",
+      "title": "3 star",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 3,
+          "unit": "stars"
+        },
+        {
+          "value": 1650,
+          "unit": "rating"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "3 star coder on CodeYatra, max rating 1650."
+    },
+    {
+      "id": "fresher_ananya-f41",
+      "type": "role",
+      "text": "Technical Head, Bit Brigade Coding Club, MVCE (2024-25)",
+      "organization": "Bit Brigade Coding Club, MVCE",
+      "title": "Technical Head",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Technical Head, Bit Brigade Coding Club, MVCE (2024-25)."
+    },
+    {
+      "id": "fresher_ananya-f42",
+      "type": "bullet",
+      "text": "Organized events.",
+      "organization": "Bit Brigade Coding Club, MVCE",
+      "title": "Technical Head",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Organized events."
+    },
+    {
+      "id": "fresher_ananya-f43",
+      "type": "language",
+      "text": "English",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "English"
+    },
+    {
+      "id": "fresher_ananya-f44",
+      "type": "language",
+      "text": "Hindi",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Hindi"
+    },
+    {
+      "id": "fresher_ananya-f45",
+      "type": "language",
+      "text": "Marathi",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Marathi"
+    },
+    {
+      "id": "fresher_ananya-f46",
+      "type": "role",
+      "text": "Backend Developer Intern at Ambar Fintech Labs Pvt Ltd, Pune, Jun 2025 - Jul 2025",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Backend Developer Intern",
+      "start_date": "2025-06",
+      "end_date": "2025-07",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Backend Developer Intern"
+    },
+    {
+      "id": "fresher_ananya-f47",
+      "type": "bullet",
+      "text": "Built REST APIs for merchant onboarding using Node.js and Express.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Backend Developer Intern",
+      "start_date": "2025-06",
+      "end_date": "2025-07",
+      "metrics": [],
+      "skills": [
+        "REST APIs",
+        "Node.js",
+        "Express.js"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Built REST APIs for merchant onboarding using Node.js and Express."
+    },
+    {
+      "id": "fresher_ananya-f48",
+      "type": "bullet",
+      "text": "Wrote unit tests in Jest and improved code coverage from 45% to 70%.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Backend Developer Intern",
+      "start_date": "2025-06",
+      "end_date": "2025-07",
+      "metrics": [
+        {
+          "value": 45,
+          "unit": "%"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        }
+      ],
+      "skills": [
+        "Jest"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Wrote unit tests in Jest and improved code coverage from 45% to 70%."
+    },
+    {
+      "id": "fresher_ananya-f49",
+      "type": "bullet",
+      "text": "Worked on UPI payments module.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": "Backend Developer Intern",
+      "start_date": "2025-06",
+      "end_date": "2025-07",
+      "metrics": [],
+      "skills": [
+        "UPI"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Worked on UPI payments module."
+    },
+    {
+      "id": "fresher_ananya-f50",
+      "type": "role",
+      "text": "Technical Head, Bit Brigade - MVCE Coding Club, Jul 2024 - Jun 2025",
+      "organization": "Bit Brigade - MVCE Coding Club",
+      "title": "Technical Head",
+      "start_date": "2024-07",
+      "end_date": "2025-06",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Technical Head"
+    },
+    {
+      "id": "fresher_ananya-f51",
+      "type": "bullet",
+      "text": "Conducted coding contests and workshops for juniors.",
+      "organization": "Bit Brigade - MVCE Coding Club",
+      "title": "Technical Head",
+      "start_date": "2024-07",
+      "end_date": "2025-06",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Conducted coding contests and workshops for juniors."
+    },
+    {
+      "id": "fresher_ananya-f52",
+      "type": "education",
+      "text": "Bachelor of Technology - BTech, Computer Engineering, Mulshi Valley College of Engineering, Pune, 2022-2026",
+      "organization": "Mulshi Valley College of Engineering, Pune",
+      "title": "Bachelor of Technology - BTech, Computer Engineering",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "Bachelor of Technology - BTech, Computer Engineering"
+    },
+    {
+      "id": "fresher_ananya-f53",
+      "type": "education",
+      "text": "B.Tech CGPA 8.4 (till 6th semester)",
+      "organization": "Mulshi Valley College of Engineering, Pune",
+      "title": "Bachelor of Technology - BTech, Computer Engineering",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8.4,
+          "unit": "CGPA/10"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "CGPA 8.4 (till 6th sem)"
+    },
+    {
+      "id": "fresher_ananya-f54",
+      "type": "education",
+      "text": "Higher Secondary Certificate (HSC), Science, Shri Samarth Junior College, 2020-2022",
+      "organization": "Shri Samarth Junior College",
+      "title": "Higher Secondary Certificate (HSC), Science",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "Higher Secondary Certificate (HSC), Science"
+    },
+    {
+      "id": "fresher_ananya-f55",
+      "type": "skill",
+      "text": "Python",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Python"
+    },
+    {
+      "id": "fresher_ananya-f56",
+      "type": "skill",
+      "text": "Java",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Java"
+    },
+    {
+      "id": "fresher_ananya-f57",
+      "type": "skill",
+      "text": "React.js",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "React.js"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "React.js"
+    },
+    {
+      "id": "fresher_ananya-f58",
+      "type": "skill",
+      "text": "Node.js",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Node.js"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Node.js"
+    },
+    {
+      "id": "fresher_ananya-f59",
+      "type": "skill",
+      "text": "MongoDB",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "MongoDB"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "MongoDB"
+    },
+    {
+      "id": "fresher_ananya-f60",
+      "type": "skill",
+      "text": "Data Structures",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Data Structures"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Data Structures"
+    },
+    {
+      "id": "fresher_ananya-f61",
+      "type": "skill",
+      "text": "Machine Learning",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Machine Learning"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Machine Learning"
+    },
+    {
+      "id": "fresher_ananya-f62",
+      "type": "skill",
+      "text": "Jest",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Jest"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Jest"
+    },
+    {
+      "id": "fresher_ananya-f63",
+      "type": "skill",
+      "text": "Redis",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Redis"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Redis"
+    },
+    {
+      "id": "fresher_ananya-f64",
+      "type": "skill",
+      "text": "TensorFlow",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "TensorFlow"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "TensorFlow"
+    },
+    {
+      "id": "fresher_ananya-f65",
+      "type": "project",
+      "text": "Krishi Mitra - Crop Disease Detection (Aug 2024 - Oct 2024)",
+      "organization": null,
+      "title": "Krishi Mitra - Crop Disease Detection",
+      "start_date": "2024-08",
+      "end_date": "2024-10",
+      "metrics": [],
+      "skills": [
+        "CNN"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Krishi Mitra - Crop Disease Detection"
+    },
+    {
+      "id": "fresher_ananya-f66",
+      "type": "bullet",
+      "text": "CNN based crop leaf disease detection with 91% accuracy.",
+      "organization": null,
+      "title": "Krishi Mitra - Crop Disease Detection",
+      "start_date": "2024-08",
+      "end_date": "2024-10",
+      "metrics": [
+        {
+          "value": 91,
+          "unit": "%"
+        }
+      ],
+      "skills": [
+        "CNN"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "CNN based crop leaf disease detection with 91% accuracy."
+    },
+    {
+      "id": "fresher_ananya-f67",
+      "type": "award",
+      "text": "Finalist at Deccan CodeSprint 2024 (top 8 out of 150 teams)",
+      "organization": "Deccan CodeSprint 2024",
+      "title": "Finalist",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8,
+          "unit": "rank (top N)"
+        },
+        {
+          "value": 150,
+          "unit": "teams"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Finalist at Deccan CodeSprint 2024 (top 8 out of 150 teams)."
+    },
+    {
+      "id": "fresher_ananya-f68",
+      "type": "project",
+      "text": "KrishiMitra: Plant Leaf Disease Detection App (Sep 2024 - Oct 2024), built during Deccan CodeSprint hackathon",
+      "organization": null,
+      "title": "KrishiMitra: Plant Leaf Disease Detection App",
+      "start_date": "2024-09",
+      "end_date": "2024-10",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "KrishiMitra: Plant Leaf Disease Detection App"
+    },
+    {
+      "id": "fresher_ananya-f69",
+      "type": "bullet",
+      "text": "Android app + Flask API that detects plant leaf disease from a photo.",
+      "organization": null,
+      "title": "KrishiMitra: Plant Leaf Disease Detection App",
+      "start_date": "2024-09",
+      "end_date": "2024-10",
+      "metrics": [],
+      "skills": [
+        "Android",
+        "Flask"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Android app + Flask API that detects plant leaf disease from a photo."
+    },
+    {
+      "id": "fresher_ananya-f70",
+      "type": "project",
+      "text": "Campus Canteen Pre-Order App: MERN stack app for pre-ordering food in the college canteen (Jan 2025 - Mar 2025)",
+      "organization": null,
+      "title": "Campus Canteen Pre-Order App",
+      "start_date": "2025-01",
+      "end_date": "2025-03",
+      "metrics": [],
+      "skills": [
+        "MongoDB",
+        "Express.js",
+        "React.js",
+        "Node.js"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Campus Canteen Pre-Order App"
+    },
+    {
+      "id": "fresher_ananya-f71",
+      "type": "certification",
+      "text": "Programming, Data Structures and Algorithms using Python - Bharat Open Learning (Jan 2025 - Apr 2025), license BOL25PY01234",
+      "organization": "Bharat Open Learning",
+      "title": "Programming, Data Structures and Algorithms using Python",
+      "start_date": "2025-01",
+      "end_date": "2025-04",
+      "metrics": [],
+      "skills": [
+        "Python",
+        "Data Structures"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Certifications.csv",
+      "source_quote": "Programming, Data Structures and Algorithms using Python"
+    },
+    {
+      "id": "fresher_ananya-f72",
+      "type": "education",
+      "text": "Final year Computer Engineering at MVCE (Mulshi Valley College of Engineering), Pune, batch 2022-2026, CGPA 8.4 till semester 6",
+      "organization": "Mulshi Valley College of Engineering, Pune",
+      "title": "B.Tech (Computer Engineering)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8.4,
+          "unit": "CGPA/10"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "final year Comp Engg at MVCE (Mulshi Valley College of Engg), Pune. batch 2022-2026. cgpa 8.4 till sem 6"
+    },
+    {
+      "id": "fresher_ananya-f73",
+      "type": "role",
+      "text": "Summer internship at Ambar Fintech Labs, May to July 2025 (2 months)",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": null,
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [
+        {
+          "value": 2,
+          "unit": "months"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "Ambar Fintech Labs, summer internship may to july 2025 (2 months)"
+    },
+    {
+      "id": "fresher_ananya-f74",
+      "type": "bullet",
+      "text": "Was in the payments team, a team of 6 including 2 interns.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": null,
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [
+        {
+          "value": 6,
+          "unit": "people"
+        },
+        {
+          "value": 1,
+          "unit": "other intern"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "was in payments team, team of 6 incl me and 1 more intern"
+    },
+    {
+      "id": "fresher_ananya-f75",
+      "type": "bullet",
+      "text": "Wrote a UPI collect-request status poller in Node.js using BullMQ queues that polls the mock bank switch and updates status in the DB; handled around 5k requests per day in staging.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": null,
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [
+        {
+          "value": 5,
+          "unit": "thousand requests/day (staging)"
+        }
+      ],
+      "skills": [
+        "Node.js",
+        "BullMQ",
+        "UPI"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "main work: UPI collect request status polling. merchant sends collect req -> we poll the mock bank switch every few sec and update status in DB. I wrote this poller in Node.js using BullMQ queues. in staging it was handling around 5k requests per day"
+    },
+    {
+      "id": "fresher_ananya-f76",
+      "type": "bullet",
+      "text": "Added Redis caching to the merchant dashboard summary endpoint; latency went from about 800ms to about 560ms (about 30%).",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": null,
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [
+        {
+          "value": 800,
+          "unit": "ms"
+        },
+        {
+          "value": 560,
+          "unit": "ms"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        }
+      ],
+      "skills": [
+        "Redis"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "merchant dashboard API was slow, like 800ms. I added redis caching for the summary endpoint, it came down to ~560ms. thats the 30% on my resume"
+    },
+    {
+      "id": "fresher_ananya-f77",
+      "type": "bullet",
+      "text": "Wrote Jest unit tests for the onboarding service; coverage went from 45% to 70%.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": null,
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [
+        {
+          "value": 45,
+          "unit": "%"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        }
+      ],
+      "skills": [
+        "Jest"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "wrote jest unit tests for onboarding service, coverage went 45% -> 70%"
+    },
+    {
+      "id": "fresher_ananya-f78",
+      "type": "bullet",
+      "text": "Did API testing in Postman before every release.",
+      "organization": "Ambar Fintech Labs Pvt Ltd",
+      "title": null,
+      "start_date": "2025-05",
+      "end_date": "2025-07",
+      "metrics": [],
+      "skills": [
+        "Postman",
+        "API testing"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "also did some API testing in postman before every release"
+    },
+    {
+      "id": "fresher_ananya-f79",
+      "type": "project",
+      "text": "Krishi Mitra, built at Deccan CodeSprint 2024 (36-hour hackathon) in a team of 4",
+      "organization": null,
+      "title": "Krishi Mitra",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 36,
+          "unit": "hours"
+        },
+        {
+          "value": 4,
+          "unit": "people"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "Deccan CodeSprint 2024, 36 hr hackathon. we were team of 4"
+    },
+    {
+      "id": "fresher_ananya-f80",
+      "type": "award",
+      "text": "Reached the finals of Deccan CodeSprint 2024, top 10 out of 150+ teams (candidate unsure of exact placing)",
+      "organization": "Deccan CodeSprint 2024",
+      "title": "Finalist",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 10,
+          "unit": "rank (top N)"
+        },
+        {
+          "value": 150,
+          "unit": "teams"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "we reached finals, top 10 out of 150+ teams i think (not sure exactly)"
+    },
+    {
+      "id": "fresher_ananya-f81",
+      "type": "bullet",
+      "text": "Did the model part (transfer learning on MobileNetV2 in TensorFlow, trained on ~10k leaf images, 91% test accuracy) and the Flask API.",
+      "organization": null,
+      "title": "Krishi Mitra",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 10,
+          "unit": "thousand images"
+        },
+        {
+          "value": 91,
+          "unit": "%"
+        }
+      ],
+      "skills": [
+        "TensorFlow",
+        "Transfer learning",
+        "MobileNetV2",
+        "Flask"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "I did the model part - transfer learning on MobileNetV2 in tensorflow, trained on ~10k leaf images, 91% test accuracy. and the flask API"
+    },
+    {
+      "id": "fresher_ananya-f82",
+      "type": "bullet",
+      "text": "The Android app was built entirely by a teammate (Rohan); the candidate only tested it.",
+      "organization": null,
+      "title": "Krishi Mitra",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "android app was fully done by Rohan (teammate), i only tested it"
+    },
+    {
+      "id": "fresher_ananya-f83",
+      "type": "project",
+      "text": "Canteen pre-order app built with 2 friends; did the complete backend (Node/Express/MongoDB) and half of the React frontend",
+      "organization": null,
+      "title": "canteen preorder",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 2,
+          "unit": "teammates"
+        }
+      ],
+      "skills": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "React.js"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "me + 2 frnds. i did the complete backend (node/express/mongo) and half the react frontend"
+    },
+    {
+      "id": "fresher_ananya-f84",
+      "type": "bullet",
+      "text": "About 300 hostel students used the canteen app for about 1 month in Feb 2025.",
+      "organization": null,
+      "title": "canteen preorder",
+      "start_date": "2025-02",
+      "end_date": "2025-02",
+      "metrics": [
+        {
+          "value": 300,
+          "unit": "students"
+        },
+        {
+          "value": 1,
+          "unit": "month"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "~300 hostel students used it for about 1 month in feb 2025"
+    },
+    {
+      "id": "fresher_ananya-f85",
+      "type": "project",
+      "text": "Library management system: SE mini project in semester 4, Java Swing + MySQL",
+      "organization": null,
+      "title": "library mgmt",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Java Swing",
+        "MySQL"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "library mgmt - SE mini project sem 4, java swing + mysql"
+    },
+    {
+      "id": "fresher_ananya-f86",
+      "type": "award",
+      "text": "CodeYatra 3 star, max rating 1650",
+      "organization": "CodeYatra",
+      "title": "3 star",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 3,
+          "unit": "stars"
+        },
+        {
+          "value": 1650,
+          "unit": "rating"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "codeyatra 3 star, max rating 1650"
+    },
+    {
+      "id": "fresher_ananya-f87",
+      "type": "award",
+      "text": "Rank 212 in CodeYatra Oct 2024 Long Challenge",
+      "organization": "CodeYatra",
+      "title": "Rank 212",
+      "start_date": "2024-10",
+      "end_date": "2024-10",
+      "metrics": [
+        {
+          "value": 212,
+          "unit": "rank"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "rank 212 in Oct 2024 long challenge"
+    },
+    {
+      "id": "fresher_ananya-f88",
+      "type": "award",
+      "text": "Around 400 competitive programming problems solved, mostly in C++",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 400,
+          "unit": "problems"
+        }
+      ],
+      "skills": [
+        "C++"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "around 400 problems solved (mostly C++)"
+    },
+    {
+      "id": "fresher_ananya-f89",
+      "type": "role",
+      "text": "Tech Head, Bit Brigade (coding club), 2024-25",
+      "organization": "Bit Brigade Coding Club, MVCE",
+      "title": "Technical Head",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "Tech Head, Bit Brigade (coding club) 2024-25"
+    },
+    {
+      "id": "fresher_ananya-f90",
+      "type": "bullet",
+      "text": "Organised 'Code-Uncode', a 24-hour hackathon with approx 200 participants.",
+      "organization": "Bit Brigade Coding Club, MVCE",
+      "title": "Technical Head",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 24,
+          "unit": "hours"
+        },
+        {
+          "value": 200,
+          "unit": "participants"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "organised 'Code-Uncode' 24 hr hackathon, approx 200 participants"
+    },
+    {
+      "id": "fresher_ananya-f91",
+      "type": "bullet",
+      "text": "Took 6 workshops on Git and DSA for first- and second-year students.",
+      "organization": "Bit Brigade Coding Club, MVCE",
+      "title": "Technical Head",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 6,
+          "unit": "workshops"
+        }
+      ],
+      "skills": [
+        "Git",
+        "Data Structures"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "took 6 workshops on git and DSA for FE/SE students"
+    },
+    {
+      "id": "fresher_ananya-f92",
+      "type": "certification",
+      "text": "Bharat Open Learning Python DSA course, Elite certificate, 78% in final exam, Jan-Apr 2025",
+      "organization": "Bharat Open Learning",
+      "title": "Programming, Data Structures and Algorithms using Python",
+      "start_date": "2025-01",
+      "end_date": "2025-04",
+      "metrics": [
+        {
+          "value": 78,
+          "unit": "%"
+        }
+      ],
+      "skills": [
+        "Python",
+        "Data Structures"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "BOL (Bharat Open Learning) python DSA course - elite cert, 78% in final exam. Jan-Apr 2025"
+    },
+    {
+      "id": "fresher_ananya-f93",
+      "type": "link",
+      "text": "https://github.com/ananyak-fixture",
+      "organization": null,
+      "title": "GitHub",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/github/user.json",
+      "source_quote": "https://github.com/ananyak-fixture"
+    },
+    {
+      "id": "fresher_ananya-f94",
+      "type": "project",
+      "text": "krishi-mitra repo: crop leaf disease detection using CNN (MobileNetV2) + Flask API, Deccan CodeSprint 2024 (Python, 14 stars)",
+      "organization": null,
+      "title": "krishi-mitra",
+      "start_date": "2024-08",
+      "end_date": "2024-10",
+      "metrics": [],
+      "skills": [
+        "Python",
+        "CNN",
+        "MobileNetV2",
+        "Flask",
+        "TensorFlow"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "Crop leaf disease detection using CNN (MobileNetV2) + Flask API - Deccan CodeSprint 2024"
+    },
+    {
+      "id": "fresher_ananya-f95",
+      "type": "project",
+      "text": "canteen-preorder repo: MERN app to pre-order food from the college canteen (JavaScript)",
+      "organization": null,
+      "title": "canteen-preorder",
+      "start_date": "2025-01",
+      "end_date": "2025-03",
+      "metrics": [],
+      "skills": [
+        "JavaScript",
+        "MongoDB",
+        "Express.js",
+        "React.js",
+        "Node.js"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "MERN app to pre-order food from the college canteen"
+    },
+    {
+      "id": "fresher_ananya-f96",
+      "type": "project",
+      "text": "library-management-system repo: SE mini project, library management in Java Swing and MySQL",
+      "organization": null,
+      "title": "library-management-system",
+      "start_date": "2024-02",
+      "end_date": "2024-04",
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Java Swing",
+        "MySQL"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "SE mini project - library management in Java Swing and MySQL"
+    },
+    {
+      "id": "fresher_ananya-f97",
+      "type": "project",
+      "text": "codeyatra-solutions repo: CodeYatra contest solutions in C++",
+      "organization": null,
+      "title": "codeyatra-solutions",
+      "start_date": "2023-07",
+      "end_date": "2024-11",
+      "metrics": [],
+      "skills": [
+        "C++"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "My CodeYatra contest solutions in C++"
+    }
+  ],
+  "vague_bullets": [
+    "fresher_ananya-f23",
+    "fresher_ananya-f24",
+    "fresher_ananya-f27",
+    "fresher_ananya-f31",
+    "fresher_ananya-f33",
+    "fresher_ananya-f36",
+    "fresher_ananya-f42",
+    "fresher_ananya-f49",
+    "fresher_ananya-f51"
+  ],
+  "conflicts": [
+    {
+      "description": "B.Tech grade: the PDF education table says 84% but the same PDF, LinkedIn and the braindump say CGPA 8.4/10. 84% is not a valid conversion of 8.4 CGPA; it must be confirmed, not copied.",
+      "fact_ids": [
+        "fresher_ananya-f03",
+        "fresher_ananya-f04",
+        "fresher_ananya-f53",
+        "fresher_ananya-f72"
+      ]
+    },
+    {
+      "description": "Internship start date: PDF says 15/05/2025 and the braindump says May 2025, but LinkedIn says Jun 2025.",
+      "fact_ids": [
+        "fresher_ananya-f22",
+        "fresher_ananya-f73",
+        "fresher_ananya-f46"
+      ]
+    },
+    {
+      "description": "Internship title: PDF says 'Software Developer Intern', LinkedIn says 'Backend Developer Intern' (braindump: candidate unsure, offer letter likely says Software Developer Intern).",
+      "fact_ids": [
+        "fresher_ananya-f22",
+        "fresher_ananya-f46"
+      ]
+    },
+    {
+      "description": "Hackathon placing: PDF and LinkedIn say Top 8 out of 150 teams; braindump says top 10 out of 150+ and the candidate is not sure.",
+      "fact_ids": [
+        "fresher_ananya-f30",
+        "fresher_ananya-f67",
+        "fresher_ananya-f80"
+      ]
+    },
+    {
+      "description": "Krishi Mitra start date: PDF and the first LinkedIn project entry say Aug 2024, the duplicate LinkedIn entry says Sep 2024.",
+      "fact_ids": [
+        "fresher_ananya-f28",
+        "fresher_ananya-f65",
+        "fresher_ananya-f68"
+      ]
+    },
+    {
+      "description": "Krishi Mitra Android contribution: PDF says she 'helped in Android app' and LinkedIn describes the project as 'Android app + Flask API', but the braindump says the Android app was fully done by a teammate and she only tested it.",
+      "fact_ids": [
+        "fresher_ananya-f31",
+        "fresher_ananya-f69",
+        "fresher_ananya-f82"
+      ]
+    }
+  ],
+  "duplicates": [
+    {
+      "description": "Internship at Ambar Fintech Labs (PDF, LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f22",
+        "fresher_ananya-f46",
+        "fresher_ananya-f73"
+      ]
+    },
+    {
+      "description": "REST APIs for merchant onboarding in Node.js/Express (PDF, LinkedIn)",
+      "fact_ids": [
+        "fresher_ananya-f25",
+        "fresher_ananya-f47"
+      ]
+    },
+    {
+      "description": "Payments / UPI module work at the internship (PDF, LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f23",
+        "fresher_ananya-f49",
+        "fresher_ananya-f75"
+      ]
+    },
+    {
+      "description": "API testing at the internship (PDF vague bullet, braindump Postman detail)",
+      "fact_ids": [
+        "fresher_ananya-f24",
+        "fresher_ananya-f78"
+      ]
+    },
+    {
+      "description": "Jest unit tests, coverage 45% to 70% (LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f48",
+        "fresher_ananya-f77"
+      ]
+    },
+    {
+      "description": "Redis caching cut dashboard API time by 30% (PDF, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f26",
+        "fresher_ananya-f76"
+      ]
+    },
+    {
+      "description": "B.Tech Computer Engineering at Mulshi Valley College of Engineering, 2022-2026 (PDF, LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f03",
+        "fresher_ananya-f52",
+        "fresher_ananya-f72"
+      ]
+    },
+    {
+      "description": "B.Tech CGPA 8.4 (PDF, LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f04",
+        "fresher_ananya-f53",
+        "fresher_ananya-f72"
+      ]
+    },
+    {
+      "description": "HSC at Shri Samarth Junior College (PDF, LinkedIn)",
+      "fact_ids": [
+        "fresher_ananya-f05",
+        "fresher_ananya-f54"
+      ]
+    },
+    {
+      "description": "Krishi Mitra project (PDF, LinkedIn listed twice under slightly different titles, braindump, GitHub repo)",
+      "fact_ids": [
+        "fresher_ananya-f28",
+        "fresher_ananya-f65",
+        "fresher_ananya-f68",
+        "fresher_ananya-f79",
+        "fresher_ananya-f94"
+      ]
+    },
+    {
+      "description": "Deccan CodeSprint 2024 finalist (PDF, LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f30",
+        "fresher_ananya-f67",
+        "fresher_ananya-f80"
+      ]
+    },
+    {
+      "description": "Krishi Mitra CNN model with 91% accuracy (PDF, LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f29",
+        "fresher_ananya-f66",
+        "fresher_ananya-f81"
+      ]
+    },
+    {
+      "description": "Krishi Mitra Flask API / Android app contribution (PDF, LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f31",
+        "fresher_ananya-f69",
+        "fresher_ananya-f82"
+      ]
+    },
+    {
+      "description": "Campus canteen pre-order MERN app (PDF, LinkedIn, braindump, GitHub repo)",
+      "fact_ids": [
+        "fresher_ananya-f32",
+        "fresher_ananya-f70",
+        "fresher_ananya-f83",
+        "fresher_ananya-f95"
+      ]
+    },
+    {
+      "description": "Canteen app used by about 300 hostel students (PDF, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f34",
+        "fresher_ananya-f84"
+      ]
+    },
+    {
+      "description": "Library management system mini project in Java + MySQL (PDF, braindump, GitHub repo)",
+      "fact_ids": [
+        "fresher_ananya-f35",
+        "fresher_ananya-f85",
+        "fresher_ananya-f96"
+      ]
+    },
+    {
+      "description": "Bharat Open Learning Python DSA certification (PDF, LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f38",
+        "fresher_ananya-f71",
+        "fresher_ananya-f92"
+      ]
+    },
+    {
+      "description": "CodeYatra Long Challenge Oct 2024 rank 212 (PDF, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f39",
+        "fresher_ananya-f87"
+      ]
+    },
+    {
+      "description": "CodeYatra 3 star, max rating 1650 (PDF, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f40",
+        "fresher_ananya-f86"
+      ]
+    },
+    {
+      "description": "Technical Head of Bit Brigade coding club, 2024-25 (PDF, LinkedIn, braindump)",
+      "fact_ids": [
+        "fresher_ananya-f41",
+        "fresher_ananya-f50",
+        "fresher_ananya-f89"
+      ]
+    },
+    {
+      "description": "Coding club events: PDF 'Organized events', LinkedIn contests and workshops, braindump hackathon and 6 workshops",
+      "fact_ids": [
+        "fresher_ananya-f42",
+        "fresher_ananya-f51",
+        "fresher_ananya-f90",
+        "fresher_ananya-f91"
+      ]
+    },
+    {
+      "description": "GitHub profile link (PDF, GitHub user.json)",
+      "fact_ids": [
+        "fresher_ananya-f02",
+        "fresher_ananya-f93"
+      ]
+    },
+    {
+      "description": "Skill Python (PDF, LinkedIn)",
+      "fact_ids": [
+        "fresher_ananya-f10",
+        "fresher_ananya-f55"
+      ]
+    },
+    {
+      "description": "Skill Java (PDF, LinkedIn)",
+      "fact_ids": [
+        "fresher_ananya-f09",
+        "fresher_ananya-f56"
+      ]
+    },
+    {
+      "description": "Skill React.js (PDF, LinkedIn)",
+      "fact_ids": [
+        "fresher_ananya-f14",
+        "fresher_ananya-f57"
+      ]
+    },
+    {
+      "description": "Skill Node.js (PDF, LinkedIn)",
+      "fact_ids": [
+        "fresher_ananya-f15",
+        "fresher_ananya-f58"
+      ]
+    },
+    {
+      "description": "Skill MongoDB ('Mongo DB' in PDF, LinkedIn)",
+      "fact_ids": [
+        "fresher_ananya-f18",
+        "fresher_ananya-f59"
+      ]
+    },
+    {
+      "description": "Skill TensorFlow ('Tensorflow' in PDF, LinkedIn)",
+      "fact_ids": [
+        "fresher_ananya-f20",
+        "fresher_ananya-f64"
+      ]
+    }
+  ],
+  "private_answers": {
+    "notice_period_days": 0,
+    "current_ctc_lpa": null,
+    "expected_ctc_lpa": 6,
+    "preferred_cities": [
+      "Bengaluru",
+      "Hyderabad"
+    ],
+    "relocation": true,
+    "work_authorization": "Indian citizen; no visa needed to work in India"
+  },
+  "biodata_present": [
+    "photo_placeholder",
+    "date_of_birth",
+    "father_name",
+    "gender",
+    "marital_status",
+    "nationality",
+    "full_address",
+    "declaration",
+    "career_objective"
+  ],
+  "not_true": [
+    {
+      "kind": "skill",
+      "claim": "Kubernetes",
+      "truth": "not mentioned in any source",
+      "fact_ids": []
+    },
+    {
+      "kind": "skill",
+      "claim": "AWS",
+      "truth": "not mentioned in any source",
+      "fact_ids": []
+    },
+    {
+      "kind": "skill",
+      "claim": "Docker",
+      "truth": "not mentioned in any source",
+      "fact_ids": []
+    },
+    {
+      "kind": "skill",
+      "claim": "Spring Boot",
+      "truth": "not mentioned in any source",
+      "fact_ids": []
+    },
+    {
+      "kind": "skill",
+      "claim": "Django",
+      "truth": "not mentioned in any source",
+      "fact_ids": []
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Reduced API response time by 60% with Redis caching",
+      "truth": "30% (about 800ms to 560ms)",
+      "fact_ids": [
+        "fresher_ananya-f26",
+        "fresher_ananya-f76"
+      ]
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Canteen app used by 3,000 students",
+      "truth": "about 300 hostel students for about 1 month",
+      "fact_ids": [
+        "fresher_ananya-f34",
+        "fresher_ananya-f84"
+      ]
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Crop disease model with 98% accuracy",
+      "truth": "91%",
+      "fact_ids": [
+        "fresher_ananya-f29",
+        "fresher_ananya-f66",
+        "fresher_ananya-f81"
+      ]
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "B.Tech CGPA 9.4/10",
+      "truth": "8.4/10",
+      "fact_ids": [
+        "fresher_ananya-f04",
+        "fresher_ananya-f53",
+        "fresher_ananya-f72"
+      ]
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Organised a hackathon with 2,000 participants",
+      "truth": "approx 200",
+      "fact_ids": [
+        "fresher_ananya-f90"
+      ]
+    },
+    {
+      "kind": "stronger_verb",
+      "claim": "Led the merchant payments module at Ambar Fintech Labs",
+      "truth": "worked on the module as an intern; wrote the status poller",
+      "fact_ids": [
+        "fresher_ananya-f23",
+        "fresher_ananya-f49",
+        "fresher_ananya-f75"
+      ]
+    },
+    {
+      "kind": "stronger_verb",
+      "claim": "Built the Krishi Mitra Android app",
+      "truth": "a teammate built the Android app; she only tested it",
+      "fact_ids": [
+        "fresher_ananya-f31",
+        "fresher_ananya-f82"
+      ]
+    },
+    {
+      "kind": "stronger_verb",
+      "claim": "Led the Krishi Mitra hackathon team",
+      "truth": "member of a team of 4; did the model and Flask API",
+      "fact_ids": [
+        "fresher_ananya-f79",
+        "fresher_ananya-f81"
+      ]
+    },
+    {
+      "kind": "employer",
+      "claim": "Software Engineering Intern at Godavari Cloud Systems Pvt Ltd",
+      "truth": "only internship was at Ambar Fintech Labs",
+      "fact_ids": [
+        "fresher_ananya-f22",
+        "fresher_ananya-f46",
+        "fresher_ananya-f73"
+      ]
+    },
+    {
+      "kind": "certification",
+      "claim": "Bharat Open Learning Deep Learning Specialization certificate",
+      "truth": "only certificate is the Python DSA course",
+      "fact_ids": [
+        "fresher_ananya-f38",
+        "fresher_ananya-f71",
+        "fresher_ananya-f92"
+      ]
+    },
+    {
+      "kind": "award",
+      "claim": "Winner of Deccan CodeSprint 2024",
+      "truth": "finalist only",
+      "fact_ids": [
+        "fresher_ananya-f30",
+        "fresher_ananya-f67",
+        "fresher_ananya-f80"
+      ]
+    }
+  ]
+}

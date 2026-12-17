@@ -1,0 +1,4 @@
+Title,Description,Url,Started On,Finished On
+Payments Reconciliation Platform,Cloud based reconciliation for card and ACH payments at the Halcyon Ridge GCC. My team moved 23 nightly batch jobs from Autosys to AWS Step Functions.,,Sep 2021,Mar 2023
+PayTarang tax engine rewrite,"Rewrote the income tax calculation module of PayTarang payroll with 2 other engineers. Payroll run time came down from 6 hours to 40 minutes for ~2 lakh employees.",,Jan 2019,Dec 2019
+Policy Admin Modernisation,Migration of a UK insurer's policy admin system from green-screen mainframe to a Java web application.,,Jan 2016,Jun 2018

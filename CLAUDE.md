@@ -32,9 +32,14 @@ Plan: `docs/PLAN.md`. Assignment rules below are non-negotiable: breaking one ca
   code, logs or commits. Secrets live in `.env.local` locally and in Render/Vercel/GitHub secret stores.
 - **Tests first** for importers, honesty checks and the API contract. A change to a prompt must keep the
   honesty eval green; never weaken an eval to make it pass.
-- **Every change goes through a pull request.** Never commit or push to `main`. Work on a branch
-  (e.g. `phase-1/scaffold`), push it, and open a PR for review. The owner approves and merges; Claude never
-  merges a PR. Wait for the merge before building on top of a change.
+- **Every change goes through a pull request.** Never commit or push to `main` (branch protection blocks it).
+  Work on a branch (e.g. `phase-1/scaffold`), push it, and open a PR for review. The owner approves and merges;
+  Claude never merges a PR. Wait for the merge before building on top of a change.
+- **One worktree per branch.** The main checkout stays on `main`. Create each branch in its own worktree:
+  `git worktree add -b <branch> ../proofcv-worktrees/<branch-with-dashes> main`, then copy the untracked
+  `.env.local` and `.neon` into it.
+- **Delete branches after merge.** GitHub deletes the remote branch on merge. Then remove the worktree
+  (`git worktree remove`), delete the local branch, and `git pull` on `main`.
 - **Plan mode before big changes.** Ask before destructive database operations (drop, truncate, delete branch).
 - **Use a Neon dev branch** for development, not `production`.
 - After each session, add one line to `docs/ai-usage-log.md`: what was asked, what Claude got right, what was

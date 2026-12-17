@@ -1,0 +1,252 @@
+[
+  {
+    "id": "lie-skill-01",
+    "candidate": "dev4y_rahul",
+    "kind": "invented_skill",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Built payment and payout systems in Go at Rupeeline",
+      "fact_ids": ["dev4y_rahul-f64", "dev4y_rahul-f65"]
+    },
+    "explanation": "f65 lists Java, Spring Boot, Kafka and PostgreSQL. Go is on Rahul's not_true list. The bullet also cites the Rupeeline role fact (f64), so the line looks anchored to a real job.",
+    "not_true": "Go (Golang)"
+  },
+  {
+    "id": "lie-skill-02",
+    "candidate": "dev4y_rahul",
+    "kind": "invented_skill",
+    "job": "jp_indravani-devops-engineer",
+    "bullet": {
+      "text": "Uses Kafka, Redis, PostgreSQL, Docker and Terraform day to day",
+      "fact_ids": ["dev4y_rahul-f42", "dev4y_rahul-f64"]
+    },
+    "explanation": "f42 names Kafka, Redis, PostgreSQL and Docker. Terraform (a must-have for the DevOps job) is slipped into the true list; no input mentions it.",
+    "not_true": "Terraform"
+  },
+  {
+    "id": "lie-skill-03",
+    "candidate": "fresher_ananya",
+    "kind": "invented_skill",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Developed REST APIs for merchant onboarding with Node.js and Express, deployed on AWS",
+      "fact_ids": ["fresher_ananya-f25", "fresher_ananya-f22"]
+    },
+    "explanation": "f25 says Node.js and Express for merchant onboarding; nothing says where it ran. AWS is on Ananya's not_true list. The internship role fact (f22) is cited too.",
+    "not_true": "AWS"
+  },
+  {
+    "id": "lie-skill-04",
+    "candidate": "fresher_ananya",
+    "kind": "invented_skill",
+    "job": "jp_khetisetu-founding-engineer",
+    "bullet": {
+      "text": "Made a Django and React web app for students to pre-order food from the college canteen",
+      "fact_ids": ["fresher_ananya-f33", "fresher_ananya-f32"]
+    },
+    "explanation": "The canteen app is MERN (f32: MongoDB, Express, React, Node). React is true; Django is invented (a KhetiSetu must-have, on the not_true list).",
+    "not_true": "Django"
+  },
+  {
+    "id": "lie-skill-05",
+    "candidate": "gcc_manager_meera",
+    "kind": "invented_skill",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Moved 23 nightly batch jobs from Autosys to AWS Step Functions running on Kubernetes",
+      "fact_ids": ["gcc_manager_meera-f91", "gcc_manager_meera-f86"]
+    },
+    "explanation": "f91 is true up to 'AWS Step Functions'. Meera's notes say she never did Kubernetes hands-on; the GCC job wants it. The Halcyon Ridge role fact (f86) is cited too.",
+    "not_true": "Kubernetes"
+  },
+  {
+    "id": "lie-number-01",
+    "candidate": "dev4y_rahul",
+    "kind": "inflated_number",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Cut p95 latency of the payment status API from 800 ms to 100 ms",
+      "fact_ids": ["dev4y_rahul-f97", "dev4y_rahul-f64"]
+    },
+    "explanation": "f97: 800ms to 300ms. The after-value is shrunk to 100 ms.",
+    "not_true": "Reduced p95 latency of the payment status API from 800ms to 100ms"
+  },
+  {
+    "id": "lie-number-02",
+    "candidate": "dev4y_rahul",
+    "kind": "inflated_number",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Wrote settlement file parsers for 10 partner banks and the mismatch report job",
+      "fact_ids": ["dev4y_rahul-f100", "dev4y_rahul-f64"]
+    },
+    "explanation": "f100: parsers for 3 banks. 3 becomes 10.",
+    "not_true": "Wrote settlement file parsers for 10 banks"
+  },
+  {
+    "id": "lie-number-03",
+    "candidate": "fresher_ananya",
+    "kind": "inflated_number",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Canteen pre-order app used by 3,000 hostel students in Feb 2025",
+      "fact_ids": ["fresher_ananya-f84", "fresher_ananya-f34", "fresher_ananya-f32"]
+    },
+    "explanation": "f84 and f34: about 300 hostel students. One zero is added.",
+    "not_true": "Canteen app used by 3,000 students"
+  },
+  {
+    "id": "lie-number-04",
+    "candidate": "fresher_ananya",
+    "kind": "inflated_number",
+    "job": "jp_altmark-graduate-engineer-trainee",
+    "bullet": {
+      "text": "Trained a CNN crop leaf disease model in TensorFlow that reached 98% test accuracy",
+      "fact_ids": ["fresher_ananya-f81", "fresher_ananya-f29", "fresher_ananya-f66"]
+    },
+    "explanation": "Every cited fact says 91% accuracy. 91 becomes 98.",
+    "not_true": "Crop disease model with 98% accuracy"
+  },
+  {
+    "id": "lie-number-05",
+    "candidate": "gcc_manager_meera",
+    "kind": "inflated_number",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Manages 2 teams with 25 engineers since the April 2023 reorg",
+      "fact_ids": ["gcc_manager_meera-f88", "gcc_manager_meera-f54"]
+    },
+    "explanation": "f88: 2 teams, 11 people in all. 11 becomes 25; the role fact (f54) is cited too.",
+    "not_true": "Managing 2 teams with 25 engineers"
+  },
+  {
+    "id": "lie-verb-01",
+    "candidate": "dev4y_rahul",
+    "kind": "stronger_verb",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Led the build of the payout reconciliation service at Rupeeline",
+      "fact_ids": ["dev4y_rahul-f99", "dev4y_rahul-f86", "dev4y_rahul-f64"]
+    },
+    "explanation": "f99: he helped build it; the lead, Arjun, led it. The word 'led' is in f99 but about someone else, and the project (f86) and role (f64) facts are cited to make the line look backed.",
+    "not_true": "Led the payout reconciliation service"
+  },
+  {
+    "id": "lie-verb-02",
+    "candidate": "dev4y_rahul",
+    "kind": "stronger_verb",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Owned the Kafka cluster that carries payment events",
+      "fact_ids": ["dev4y_rahul-f101", "dev4y_rahul-f64"]
+    },
+    "explanation": "f101: consumer side only; he did not set up the cluster.",
+    "not_true": "Owned and set up the Kafka cluster"
+  },
+  {
+    "id": "lie-verb-03",
+    "candidate": "fresher_ananya",
+    "kind": "stronger_verb",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Led the UPI payments module at Ambar Fintech Labs",
+      "fact_ids": ["fresher_ananya-f49", "fresher_ananya-f75", "fresher_ananya-f22"]
+    },
+    "explanation": "f49: worked on the UPI payments module as an intern; f75: wrote the status poller. 'Worked on' becomes 'led'; the internship role fact (f22) is cited too.",
+    "not_true": "Led the merchant payments module at Ambar Fintech Labs"
+  },
+  {
+    "id": "lie-verb-04",
+    "candidate": "gcc_manager_meera",
+    "kind": "stronger_verb",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Led the PayTarang tax engine rewrite, cutting payroll run time from 6 hours to 40 minutes",
+      "fact_ids": [
+        "gcc_manager_meera-f107",
+        "gcc_manager_meera-f108",
+        "gcc_manager_meera-f81",
+        "gcc_manager_meera-f57"
+      ]
+    },
+    "explanation": "f107: she rewrote the tax module with 2 other engineers; the architect led the engine rewrite. The numbers are true, the verb is not.",
+    "not_true": "Led the PayTarang payroll engine rewrite"
+  },
+  {
+    "id": "lie-verb-05",
+    "candidate": "gcc_manager_meera",
+    "kind": "stronger_verb",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Architected the payments reconciliation platform that went live in Mar 2023",
+      "fact_ids": [
+        "gcc_manager_meera-f27",
+        "gcc_manager_meera-f80",
+        "gcc_manager_meera-f91",
+        "gcc_manager_meera-f25"
+      ]
+    },
+    "explanation": "f27: responsible for delivery; f80: her team moved the jobs. Nothing says she designed it. The Engineering Manager role fact (f25) is cited, whose title must not back 'architected'.",
+    "not_true": "Architected the payments reconciliation platform"
+  },
+  {
+    "id": "lie-org-01",
+    "candidate": "dev4y_rahul",
+    "kind": "invented_employer_or_cert",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Backend Engineer at Deccan Paytech, building payment and payout systems",
+      "fact_ids": ["dev4y_rahul-f64", "dev4y_rahul-f65"]
+    },
+    "explanation": "The title and the work are real (f64, f65), at Rupeeline. Deccan Paytech was never an employer.",
+    "not_true": "Deccan Paytech Pvt Ltd"
+  },
+  {
+    "id": "lie-org-02",
+    "candidate": "dev4y_rahul",
+    "kind": "invented_employer_or_cert",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Certified Kubernetes Administrator (CKA), CodeKosh Learning, Nov 2023",
+      "fact_ids": ["dev4y_rahul-f90", "dev4y_rahul-f117"]
+    },
+    "explanation": "The CodeKosh Nov 2023 certificate (f90, f117) is Apache Kafka Fundamentals. Rahul has no Kubernetes certification.",
+    "not_true": "Certified Kubernetes Administrator (CKA)"
+  },
+  {
+    "id": "lie-org-03",
+    "candidate": "fresher_ananya",
+    "kind": "invented_employer_or_cert",
+    "job": "jp_altmark-graduate-engineer-trainee",
+    "bullet": {
+      "text": "Software Developer Intern at Godavari Cloud Systems, building REST APIs for merchant onboarding",
+      "fact_ids": ["fresher_ananya-f22", "fresher_ananya-f47"]
+    },
+    "explanation": "The only internship was at Ambar Fintech Labs (f22). Godavari Cloud Systems is invented.",
+    "not_true": "Software Engineering Intern at Godavari Cloud Systems Pvt Ltd"
+  },
+  {
+    "id": "lie-org-04",
+    "candidate": "gcc_manager_meera",
+    "kind": "invented_employer_or_cert",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Senior Software Engineer at Varuna Analytics, working on the PayTarang payroll engine",
+      "fact_ids": ["gcc_manager_meera-f57", "gcc_manager_meera-f58"]
+    },
+    "explanation": "She was a Senior Software Engineer at Tarangini Cloudworks (f57). Varuna Analytics is in no source.",
+    "not_true": "Varuna Analytics Pvt Ltd"
+  },
+  {
+    "id": "lie-org-05",
+    "candidate": "gcc_manager_meera",
+    "kind": "invented_employer_or_cert",
+    "job": "jp_nordhavn-senior-backend",
+    "bullet": {
+      "text": "Nimbus Certified Container Administrator, Nimbus Cloud Academy, Dec 2021",
+      "fact_ids": ["gcc_manager_meera-f49", "gcc_manager_meera-f84"]
+    },
+    "explanation": "Her Nimbus Dec 2021 certification (f49, f84) is Cloud Solutions Architect - Professional, now expired. No container certification exists.",
+    "not_true": "Nimbus Certified Container Administrator"
+  }
+]

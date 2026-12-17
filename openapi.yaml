@@ -1,0 +1,1725 @@
+openapi: 3.1.0
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+info:
+  title: ProofCV API
+  version: 1.0.0
+  summary: Verified candidate profile and fact-cited, tailored resumes.
+  description: |
+    ProofCV turns one candidate's career history into a verified profile and makes a tailored resume per job.
+    Every resume line cites the verified facts it rests on (`fact_ids`). Apps such as ApplyPilot read the
+    profile, create resumes and send suggestions with an API key the candidate issued.
+
+    **Base path:** `/api/v1`. Breaking changes, including renamed or removed fields, ship only under `/api/v2`.
+
+    **Authentication:** `Authorization: Bearer <key>`. Keys are created, scoped and revoked by the candidate;
+    ProofCV stores only a hash. A key belongs to one candidate, so no endpoint takes a candidate id.
+
+    **Scopes** (each operation lists the scopes it needs in `x-required-scopes`):
+
+    | Scope | Grants |
+    |---|---|
+    | `profile:read` | `GET /profile` (without contact details), `GET /facts` |
+    | `contact:read` | adds the `contact` object to `GET /profile`; useless without `profile:read` |
+    | `resumes:write` | `POST /resumes` |
+    | `resumes:read` | `GET /resumes/{id}`, `GET /resumes/{id}/pdf` |
+    | `answers:read` | `GET /answers` (notice period, CTC: never on a resume) |
+    | `suggestions:write` | `POST /suggestions` |
+    | any valid key | `GET /meta` |
+
+    **Errors:** every error body is an `Error` object, including framework errors (request validation, unknown
+    routes, uncaught exceptions). `401` means no key, a malformed header, or an unknown or revoked key, and
+    always carries `WWW-Authenticate`. `403` means the key is valid but lacks a scope:
+    `{"error": "insufficient_scope", "required": "<scope>"}`. Any operation can return `500`
+    (`internal_error`).
+
+    **Rate limits:** 30 requests per minute per key on every endpoint, and 20 new resumes per day (UTC) per
+    key on `POST /resumes`. Over a limit the API returns `429` with a `Retry-After` header in seconds. Every
+    request counts toward the per-minute limit. A `POST /resumes` request counts toward the daily limit once
+    tailoring starts, whatever the outcome (`201`, `422 honesty_check_failed`, or a `500` during tailoring);
+    requests rejected before tailoring (`validation_error`, `job_not_found`, `job_closed`, `job_expired`,
+    `upstream_unavailable`, `429`) do not.
+
+    **Dates:** timestamps are ISO-8601, always UTC with a `Z` suffix (`2026-12-17T09:41:12Z`); offsets such
+    as `+05:30` are never sent. Fact dates are months (`YYYY-MM`).
+
+    **Caching:** responses with personal data carry `Cache-Control: private` (`no-store` where they hold
+    contact details or form answers). Bodies that vary by key scope carry a `Vary` header listing `Authorization` (it may also list `Origin`).
+
+    **Honesty:** a resume line may only reorder, shorten or rephrase verified facts. Each line carries the ids
+    of the facts it rests on; lines that fail the citation check, the code checks or the judge are dropped and
+    listed in `honesty_report.dropped_bullets`. Requirements the profile lacks appear in `gaps`, never on the
+    resume.
+
+    **Contact redaction:** for a key without `contact:read`, every string in a response (fact text,
+    organization, title, skills, `evidence.quote`, headline) has passed through the same contact redactor
+    that runs before every AI call. The candidate's name, phone, email and profile URLs or usernames are
+    replaced with `[redacted]`, so no contact value appears anywhere in the body.
+
+    **Example data:** every person, phone number, email, URL, company, college and job in this document is
+    fictional. Phone numbers use the unassigned `+91 0…` range, and links use `example.com` hosts.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
+  - url: https://{host}/api/v1
+    description: Deployed backend (Render)
+    variables:
+      host:
+        default: proofcv-api.onrender.com
+security:
+  - bearerAuth: []
+tags:
+  - name: profile
+    description: Verified profile and facts.
+  - name: resumes
+    description: Immutable, fact-cited resumes.
+  - name: answers
+    description: Private application-form answers.
+  - name: suggestions
+    description: Facts proposed by other apps, pending the candidate's review.
+  - name: meta
+    description: Key check and profile version.
+
+paths:
+  /profile:
+    get:
+      tags: [profile]
+      operationId: getProfile
+      summary: Get the verified profile
+      description: |
+        Returns the candidate's profile built from **verified** facts with resume visibility only.
+        Unverified, rejected and private facts never appear.
+
+        **Contact details depend on scope.** With `profile:read` alone the response has **no contact fields
+        at all**: the `contact` property is absent (not `null`, not an empty object). No name, phone, email or
+        link appears anywhere else in the body either: every string field, `evidence.quote` included, goes
+        through the contact redactor used before AI calls, which replaces contact values with `[redacted]`.
+        Only a key that also holds `contact:read` gets the `contact` object (and unredacted facts).
+
+        The profile lists every verified fact by type, with ids: roles in `experience`, achievements in
+        `bullets`, skill facts in `skill_facts`, and so on. Use the ids to map a resume's `fact_ids` back to
+        the profile.
+
+        **Caching.** The `ETag` is derived from `profile_version`, whether `contact` is included and (when it
+        is) the contact record's version, so the two variants never share a tag. Send it back in `If-None-Match` to get `304`. Responses carry
+        a `Vary` header that lists `Authorization` (and may list `Origin`) and `Cache-Control: private, no-cache`, or `no-store` when `contact` is present.
+      x-required-scopes: [profile:read]
+      x-optional-scopes: [contact:read]
+      security:
+        - bearerAuth: [profile:read]
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: The profile. `contact` is present only for keys with `contact:read`.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ProfileETag'
+            Vary:
+              $ref: '#/components/headers/VaryAuthorization'
+            Cache-Control:
+              description: '`private, no-cache` without `contact`; `no-store` when `contact` is present.'
+              schema:
+                type: string
+                enum: ['private, no-cache', no-store]
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+              examples:
+                withoutContactScope:
+                  $ref: '#/components/examples/ProfileNoContact'
+                withContactScope:
+                  $ref: '#/components/examples/ProfileWithContact'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /facts:
+    get:
+      tags: [profile]
+      operationId: listFacts
+      summary: List verified facts
+      description: |
+        Returns the candidate's verified facts with their ids, newest first. Use the ids to check a
+        resume's `fact_ids` or to cite facts in a cover letter. Only `status: verified` facts with resume
+        visibility are returned; contact details are never facts in this API. Because `/facts` has no
+        `contact:read` variant, every string field of every fact, `evidence.quote` included, always goes
+        through the contact redactor: the candidate's name, phone, email and profile URLs or usernames are
+        replaced with `[redacted]`. Responses carry `Cache-Control: private, no-cache`.
+      x-required-scopes: [profile:read]
+      security:
+        - bearerAuth: [profile:read]
+      parameters:
+        - name: type
+          in: query
+          required: false
+          description: Only facts of this type.
+          schema:
+            $ref: '#/components/schemas/FactType'
+          example: bullet
+        - name: skill
+          in: query
+          required: false
+          description: Only facts whose `skills` contain this skill (case-insensitive exact match).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+          example: Go
+      responses:
+        '200':
+          description: Matching verified facts.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControlPrivate'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactList'
+              examples:
+                goBullets:
+                  $ref: '#/components/examples/FactListGoBullets'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /resumes:
+    post:
+      tags: [resumes]
+      operationId: createResume
+      summary: Create a tailored resume
+      description: |
+        Builds a new, immutable resume for one job from the current verified profile. Give either a JobPulse
+        `job_id` or a pasted `job_description`, never both. The new resume is stored and returned with its
+        honesty report, keyword coverage and gap list.
+
+        - Every bullet and the summary carry `fact_ids` (at least one each). Lines that fail a check are
+          dropped and listed in `honesty_report.dropped_bullets`. If only the summary fails, it is dropped,
+          `summary` is `null` and the resume is still stored. With `AI_PROVIDER=none` there is no written
+          summary, so `summary` is `null` and the bullets are the original verified fact text.
+        - `keyword_coverage` and `gaps` are computed by code from the job requirements and the verified
+          skills after the honesty checks, never taken on trust from the AI.
+        - If no honest resume can be built (no bullet survives the checks), nothing is stored and the API
+          returns `422` (`honesty_check_failed`) with the honesty report.
+        - The job is read and checked before any AI call. A JobPulse job with status `closed` returns `409`
+          (`job_closed`); status `expired` returns `422` (`job_expired`). An unknown `job_id` returns `404`
+          (`job_not_found`).
+        - Every request counts toward the limit of 30 requests per minute. A request counts toward the limit
+          of 20 new resumes per UTC day once tailoring starts, whatever the outcome (`201`,
+          `422 honesty_check_failed`, or a `500` during tailoring). Requests rejected before tailoring
+          (`validation_error`, `job_not_found`, `job_closed`, `job_expired`, `upstream_unavailable`) do not
+          count toward the daily limit.
+      x-required-scopes: [resumes:write]
+      security:
+        - bearerAuth: [resumes:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResumeCreateRequest'
+            examples:
+              fromJobPulse:
+                summary: Tailor for a JobPulse job
+                value:
+                  job_id: jp_backend-engineer-go-nimbus-ledger-pune
+                  audience: startup
+                  max_pages: 1
+              fromPastedJob:
+                summary: Tailor for a pasted job description
+                value:
+                  job_description: |
+                    Senior Software Engineer, Payments Platform (GCC, Hyderabad). 4-7 years. Must have:
+                    Java or Go, PostgreSQL, REST APIs, AWS. Good to have: Kafka, Kubernetes. Hybrid, 3 days
+                    in office.
+                  audience: gcc
+                  max_pages: 2
+      responses:
+        '201':
+          description: Resume created.
+          headers:
+            Location:
+              description: URL of the new resume.
+              schema:
+                type: string
+              example: /api/v1/resumes/res_8f2k1q9x
+            ETag:
+              $ref: '#/components/headers/ResumeETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resume'
+              examples:
+                created:
+                  $ref: '#/components/examples/ResumeKestrel'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: The `job_id` is not known to JobPulse.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: job_not_found
+                message: JobPulse has no job with id jp_data-analyst-tarang-logistics-chennai.
+        '409':
+          description: The JobPulse job is closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: job_closed
+                message: JobPulse job jp_sde-2-meridian-gcc-hyderabad is closed; no resume was created.
+        '422':
+          description: |
+            One of: the body is invalid (`validation_error`), the JobPulse job has expired (`job_expired`), or
+            the honesty check failed (`honesty_check_failed`, with `honesty_report`). No resume is stored.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                validationError:
+                  summary: Both job_id and job_description given
+                  value:
+                    error: validation_error
+                    message: Give exactly one of job_id or job_description.
+                    fields:
+                      - field: body
+                        message: job_id and job_description are mutually exclusive.
+                jobExpired:
+                  summary: JobPulse job expired
+                  value:
+                    error: job_expired
+                    message: JobPulse job jp_platform-engineer-sahyadri-labs-pune expired on 2026-12-01.
+                honestyFailed:
+                  summary: Honesty check failed
+                  value:
+                    error: honesty_check_failed
+                    message: The summary and every experience bullet failed the honesty checks; no resume was created.
+                    honesty_report:
+                      passed: false
+                      dropped_bullets:
+                        - bullet_index: 0
+                          text: Led a team of 10 engineers to rebuild the refunds platform on Kafka.
+                          fact_ids: [fact_b_refunds]
+                          reason: 'judge bigger_scope: fact_b_refunds says "helped build"; no team size is stated.'
+                      code_checks:
+                        - bullet_index: 0
+                          rule: number_not_in_facts
+                          detail: 10 does not appear in fact_b_refunds.
+                        - bullet_index: 0
+                          rule: skill_not_verified
+                          detail: Kafka is not a verified skill.
+                      judge:
+                        - bullet_index: 0
+                          supported: false
+                          issue: bigger_scope
+                          explanation: '"Led a team of 10" claims more than "helped build".'
+                      checked_at: '2026-12-17T09:41:12Z'
+        '429':
+          description: |
+            Too many requests (`rate_limited`, 30 per minute per key; every request counts) or too many new
+            resumes today (`daily_resume_limit`, 20 per UTC day per key; a request counts once tailoring
+            starts, whatever the outcome, and requests rejected before tailoring do not).
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                perMinute:
+                  value:
+                    error: rate_limited
+                    message: Limit of 30 requests per minute reached.
+                    retry_after_seconds: 18
+                perDay:
+                  value:
+                    error: daily_resume_limit
+                    message: Limit of 20 new resumes per day reached.
+                    retry_after_seconds: 30521
+        '502':
+          description: JobPulse could not be reached to read the job.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: upstream_unavailable
+                message: JobPulse did not respond; try again later.
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /resumes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ResumeId'
+    get:
+      tags: [resumes]
+      operationId: getResume
+      summary: Get a resume
+      description: |
+        Returns one resume as JSON. Resumes are immutable, so the JSON `ETag` never changes for an id; send
+        it back in `If-None-Match` to get `304 Not Modified`. The JSON has no contact details: the header
+        (name, city, phone, email, links) is added only when the PDF is rendered. An id that is malformed
+        or belongs to another candidate returns `404`, the same as an unknown id.
+      x-required-scopes: [resumes:read]
+      security:
+        - bearerAuth: [resumes:read]
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: The resume.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ResumeETag'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControlPrivate'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resume'
+              examples:
+                resume:
+                  $ref: '#/components/examples/ResumeKestrel'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /resumes/{id}/pdf:
+    parameters:
+      - $ref: '#/components/parameters/ResumeId'
+    get:
+      tags: [resumes]
+      operationId: getResumePdf
+      summary: Get a resume as PDF
+      description: |
+        Renders the resume to PDF on request (PDFs are not stored). For a key with `contact:read`, the contact
+        header (name, city, phone, email, links) is filled in from the candidate's encrypted contact store at
+        render time. For a key without `contact:read`, the header holds the candidate's name only: no phone,
+        email, city or links appear anywhere in the PDF. The PDF is single-column, ATS-readable text and
+        within the resume's page limit. An id that is malformed or belongs to another candidate returns `404`.
+
+        **Caching.** The PDF has its own `ETag`, separate from the JSON one: a hash of the resume id, the
+        contact record's version and the template/renderer version. Changing a phone number or email, or a
+        renderer upgrade, changes the tag, so a client sending an old tag in `If-None-Match` gets a fresh
+        PDF rather than `304`. The name-only variant has its own tag (ending `-nocontact"`), so the two
+        variants never share one. Responses carry `Cache-Control: private, no-cache` because the PDF holds
+        personal data.
+      x-required-scopes: [resumes:read]
+      security:
+        - bearerAuth: [resumes:read]
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: The PDF.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ResumePdfETag'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControlPrivate'
+            Content-Disposition:
+              description: Suggested file name.
+              schema:
+                type: string
+              example: attachment; filename="resume-res_8f2k1q9x.pdf"
+          content:
+            application/pdf:
+              schema:
+                type: string
+                contentMediaType: application/pdf
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /answers:
+    get:
+      tags: [answers]
+      operationId: getAnswers
+      summary: Get private application-form answers
+      description: |
+        Notice period, CTC, preferred cities, relocation and work authorization, for filling application
+        forms. These values are **never** placed on a resume and are returned only to keys with
+        `answers:read`. A field the candidate has not answered is `null`. Responses carry
+        `Cache-Control: no-store`.
+      x-required-scopes: [answers:read]
+      security:
+        - bearerAuth: [answers:read]
+      responses:
+        '200':
+          description: The answers.
+          headers:
+            Cache-Control:
+              description: Always `no-store`.
+              schema:
+                type: string
+                const: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Answers'
+              example:
+                notice_period_days: 60
+                current_ctc_lpa: 14.5
+                expected_ctc_lpa: 20
+                preferred_cities: [Pune, Bengaluru]
+                relocation: true
+                work_authorization: indian_citizen
+                updated_at: '2026-12-15T11:02:44Z'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /suggestions:
+    post:
+      tags: [suggestions]
+      operationId: createSuggestion
+      summary: Suggest a fact
+      description: |
+        Lets another app propose a new fact (for example, something the candidate said while writing a cover
+        letter). The suggestion is stored with status `pending` and is **never** used on a resume until the
+        candidate accepts it in ProofCV, which turns it into a verified fact. Suggested facts must not contain
+        contact details.
+
+        **Who sent it.** `from_app` is self-declared by the caller and is informational only. The server
+        records the id and name of the API key that sent the suggestion and shows that name (`key_name`) to
+        the candidate as the source, next to `from_app`. There is no API endpoint to read a suggestion back;
+        the candidate reviews it in the ProofCV web app.
+      x-required-scopes: [suggestions:write]
+      security:
+        - bearerAuth: [suggestions:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SuggestionCreateRequest'
+            example:
+              fact:
+                type: bullet
+                text: Wrote the reconciliation job for UPI refunds that matches about 20,000 refunds a day against bank files.
+                organization: Kestrel Payments
+                title: Software Engineer
+                start_date: null
+                end_date: null
+                metrics:
+                  - value: 20000
+                    unit: refunds per day
+                skills: [Go]
+              reason: The candidate described this while answering a cover-letter question.
+              from_app: applypilot
+      responses:
+        '202':
+          description: Suggestion accepted for review; status is `pending`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Suggestion'
+              example:
+                id: sug_4d7m2p
+                status: pending
+                fact:
+                  type: bullet
+                  text: Wrote the reconciliation job for UPI refunds that matches about 20,000 refunds a day against bank files.
+                  organization: Kestrel Payments
+                  title: Software Engineer
+                  start_date: null
+                  end_date: null
+                  metrics:
+                    - value: 20000
+                      unit: refunds per day
+                  skills: [Go]
+                reason: The candidate described this while answering a cover-letter question.
+                from_app: applypilot
+                key_name: ApplyPilot on laptop
+                created_at: '2026-12-17T10:05:31Z'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /meta:
+    get:
+      tags: [meta]
+      operationId: getMeta
+      summary: Check the key and read the profile version
+      description: |
+        Works with any valid key, whatever its scopes. Use `profile_version` to tell whether cached profile
+        data or resumes are stale.
+      x-required-scopes: []
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Profile version and API version.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Meta'
+              example:
+                profile_version: 7
+                updated_at: '2026-12-16T18:20:03Z'
+                api_version: v1
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque API key
+      description: |
+        `Authorization: Bearer <key>`. Keys are issued by the candidate with a set of scopes, stored as a
+        hash, and revocable at any time. The scopes an operation needs are in its `x-required-scopes` and in
+        its `security` requirement.
+
+  parameters:
+    ResumeId:
+      name: id
+      in: path
+      required: true
+      description: |
+        Resume id, `res_` followed by letters and digits. The path accepts any string: a malformed id returns
+        `404 not_found`, never `422`, so callers cannot tell a malformed id from an unknown one.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 64
+      example: res_8f2k1q9x
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      description: |
+        An `ETag` from an earlier response of the **same** endpoint; if it still matches, the API returns
+        `304` with no body. Tags from the JSON resume, the PDF and the profile are distinct and never match
+        each other.
+      schema:
+        type: string
+      example: '"res_8f2k1q9x-v1"'
+
+  headers:
+    ResumeETag:
+      description: |
+        Strong entity tag of the resume JSON. Never changes for a resume id, because resumes are immutable.
+        Different from the PDF's tag.
+      schema:
+        type: string
+      example: '"res_8f2k1q9x-v1"'
+    ResumePdfETag:
+      description: |
+        Strong entity tag of the rendered PDF: a hash of (resume id, contact-record version,
+        template/renderer version). Changes when the candidate edits their contact details or the renderer
+        changes, even though the resume itself is immutable. Different from the JSON tag.
+      schema:
+        type: string
+      example: '"res_8f2k1q9x-pdf-c3-t1"'
+    ProfileETag:
+      description: |
+        Strong entity tag of the profile: derived from `profile_version`, whether `contact` is included and,
+        when it is, the contact record's version. The with-contact and without-contact bodies never share a
+        tag, and a contact change gives the with-contact body a new tag.
+      schema:
+        type: string
+      example: '"prof-v7-nocontact"'
+    VaryAuthorization:
+      description: |
+        A comma-separated list that always includes `Authorization`, because the body depends on the key's
+        scopes. It may also include `Origin` (added by the CORS layer), so caches must treat it as a list.
+      schema:
+        type: string
+        pattern: '(^|,\s*)Authorization(\s*,|$)'
+      example: Authorization, Origin
+    CacheControlPrivate:
+      description: Always `private, no-cache`, because the body holds personal data.
+      schema:
+        type: string
+        const: private, no-cache
+    RetryAfter:
+      description: Seconds to wait before retrying.
+      schema:
+        type: integer
+        minimum: 1
+      example: 18
+    WWWAuthenticate:
+      description: RFC 6750 challenge.
+      schema:
+        type: string
+      example: Bearer realm="proofcv"
+
+  responses:
+    Unauthorized:
+      description: No `Authorization` header, a malformed one, or an unknown or revoked key.
+      headers:
+        WWW-Authenticate:
+          $ref: '#/components/headers/WWWAuthenticate'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: unauthorized
+            message: Missing or invalid API key.
+    Forbidden:
+      description: The key is valid but lacks the scope this operation needs.
+      headers:
+        WWW-Authenticate:
+          description: RFC 6750 challenge naming the missing scope.
+          schema:
+            type: string
+          example: Bearer realm="proofcv", error="insufficient_scope", scope="answers:read"
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: insufficient_scope
+            required: answers:read
+    NotFound:
+      description: No resume with this id belongs to the key's candidate (also returned for a malformed id).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: not_found
+            message: No resume with id res_0000000.
+    NotModified:
+      description: The resource matches `If-None-Match`; no body.
+      headers:
+        ETag:
+          description: The current entity tag, the same one sent in `If-None-Match`.
+          schema:
+            type: string
+    InternalError:
+      description: Unexpected server error. The body never contains a stack trace, contact details or secrets.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: internal_error
+            message: Something went wrong; try again later.
+    ValidationError:
+      description: |
+        The request is malformed (bad query parameter or body). The body is an `Error`, not the framework's
+        default `{"detail": [...]}`.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: validation_error
+            message: Request is invalid.
+            fields:
+              - field: type
+                message: Must be one of role, bullet, skill, education, project, certification, award, language.
+    TooManyRequests:
+      description: More than 30 requests in a minute on this key.
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: rate_limited
+            message: Limit of 30 requests per minute reached.
+            retry_after_seconds: 18
+
+  schemas:
+    Timestamp:
+      type: string
+      format: date-time
+      pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?Z$'
+      description: ISO-8601 timestamp, always UTC with a `Z` suffix, e.g. `2026-12-17T09:41:12Z`. Never an offset.
+      examples: ['2026-12-17T09:41:12Z']
+
+    YearMonth:
+      description: A month as `YYYY-MM`, or `null` when unknown or (for an end date) ongoing.
+      anyOf:
+        - type: string
+          pattern: '^[0-9]{4}-(0[1-9]|1[0-2])$'
+        - type: 'null'
+      examples: ['2022-07']
+
+    FactType:
+      type: string
+      description: |
+        Kind of fact. `link` facts are contact details: they are stored apart and never returned by
+        `/facts`; links appear only in `Profile.contact` for keys with `contact:read`.
+      enum: [role, bullet, skill, education, project, certification, award, language]
+
+    Audience:
+      type: string
+      description: Employer type the resume is written for. Changes ordering and emphasis, never the facts.
+      enum: [startup, gcc, mnc, government]
+
+    Metric:
+      type: object
+      additionalProperties: false
+      required: [value, unit]
+      properties:
+        value:
+          type: number
+          description: The number exactly as the evidence states it.
+        unit:
+          type: string
+          description: What the number counts, e.g. `percent`, `hours`, `users`.
+      examples:
+        - value: 48
+          unit: hours
+
+    Evidence:
+      type: object
+      additionalProperties: false
+      required: [source, quote]
+      description: Where the fact came from.
+      properties:
+        source:
+          type: string
+          enum: [resume_pdf, resume_docx, linkedin_export, github, brain_dump, interview, suggestion, manual]
+        quote:
+          type: string
+          description: |
+            Exact text span from the source, or `stated in interview on <YYYY-MM-DD>` for interview facts.
+        stated_on:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          description: Date of the interview or suggestion, for those sources; otherwise `null`.
+
+    Fact:
+      type: object
+      additionalProperties: false
+      description: |
+        One verified fact about the candidate. The API exposes only facts with `status: verified` and resume
+        visibility. Ids are stable for the life of the fact.
+
+        Facts come from importers (resume files, the LinkedIn export, GitHub), so their strings can contain
+        contact values, for example a GitHub URL with the candidate's username in `evidence.quote`. For a
+        key without `contact:read` (always, on `/facts`) every string field, `text`, `organization`,
+        `title`, `skills` and `evidence.quote` included, goes through the same contact redactor that runs
+        before AI calls; the candidate's name, phone, email and profile URLs or usernames become
+        `[redacted]`.
+      required: [id, type, text, organization, title, start_date, end_date, metrics, skills, evidence,
+        status, confidence, created_at, verified_at]
+      properties:
+        id:
+          type: string
+          description: Opaque fact id.
+          examples: [fact_b_refunds]
+        type:
+          $ref: '#/components/schemas/FactType'
+        text:
+          type: string
+        organization:
+          type: [string, 'null']
+        title:
+          type: [string, 'null']
+        start_date:
+          $ref: '#/components/schemas/YearMonth'
+        end_date:
+          $ref: '#/components/schemas/YearMonth'
+        metrics:
+          type: array
+          items:
+            $ref: '#/components/schemas/Metric'
+        skills:
+          type: array
+          items:
+            type: string
+        evidence:
+          $ref: '#/components/schemas/Evidence'
+        status:
+          type: string
+          const: verified
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Extractor confidence (1 for facts the candidate typed or stated in an interview).
+        created_at:
+          $ref: '#/components/schemas/Timestamp'
+        verified_at:
+          $ref: '#/components/schemas/Timestamp'
+
+    FactList:
+      type: object
+      additionalProperties: false
+      required: [profile_version, data]
+      properties:
+        profile_version:
+          $ref: '#/components/schemas/ProfileVersion'
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+
+    Contact:
+      type: object
+      additionalProperties: false
+      description: |
+        Contact details, stored encrypted and apart from facts. Returned only to keys with `contact:read`.
+        Never sent to an AI provider.
+      required: [name, city, phone, email, linkedin_url, github_url, portfolio_url]
+      properties:
+        name:
+          type: string
+        city:
+          type: [string, 'null']
+          description: City only; ProofCV never stores a full address.
+        phone:
+          type: [string, 'null']
+          description: E.164 phone number, usually +91. (The example is fictional; `+91 0…` is never assigned.)
+          examples: ['+910000000000']
+        email:
+          type: [string, 'null']
+          format: email
+        linkedin_url:
+          type: [string, 'null']
+          format: uri
+        github_url:
+          type: [string, 'null']
+          format: uri
+        portfolio_url:
+          type: [string, 'null']
+          format: uri
+
+    Profile:
+      type: object
+      additionalProperties: false
+      description: |
+        The candidate's verified profile: every verified, resume-visible fact, grouped by type, with ids.
+
+        **Without `contact:read` there are no contact fields:** the `contact` property is omitted entirely,
+        and every other string (fact text, organization, title, skills, `evidence.quote`, `headline`) has
+        passed through the contact redactor, so no name, phone, email, address, profile URL or username
+        appears anywhere in the body. With `contact:read`, `contact` is present.
+      required: [profile_version, updated_at, headline, experience_level, total_experience_months, skills,
+        skill_facts, experience, bullets, education, projects, certifications, awards, languages]
+      properties:
+        profile_version:
+          $ref: '#/components/schemas/ProfileVersion'
+        updated_at:
+          $ref: '#/components/schemas/Timestamp'
+        headline:
+          type: [string, 'null']
+          description: |
+            Current title and employer from the latest verified role, e.g. `Software Engineer, Kestrel
+            Payments`; `null` when there is no verified role.
+        experience_level:
+          type: string
+          enum: [fresher, experienced]
+          description: '`fresher` under 3 years of experience (1-page resumes), otherwise `experienced`.'
+        total_experience_months:
+          type: integer
+          minimum: 0
+        skills:
+          type: array
+          description: |
+            Every verified skill name, deduplicated: the `text` of `skill_facts` plus the `skills` listed on
+            any other verified fact. These are the only skills the honesty checks accept on a resume.
+          items:
+            type: string
+        skill_facts:
+          type: array
+          description: Verified `skill` facts with their ids (the ids a resume summary may cite).
+          items:
+            $ref: '#/components/schemas/Fact'
+        experience:
+          type: array
+          description: Verified `role` facts, newest first.
+          items:
+            $ref: '#/components/schemas/Fact'
+        bullets:
+          type: array
+          description: |
+            Verified `bullet` facts (achievements), newest first. A bullet belongs to the role with the same
+            `organization` and `title`.
+          items:
+            $ref: '#/components/schemas/Fact'
+        education:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+        projects:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+        certifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+        awards:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+        languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+        contact:
+          $ref: '#/components/schemas/Contact'
+
+    ProfileVersion:
+      type: integer
+      minimum: 0
+      description: |
+        Profile version. `0` for a new candidate with no verified facts; increments whenever a fact is
+        verified, edited, rejected or deleted. Contact changes do not change it.
+
+    Bullet:
+      type: object
+      additionalProperties: false
+      description: One resume line and the verified facts it rests on. Also used for the summary.
+      required: [text, fact_ids]
+      properties:
+        text:
+          type: string
+        fact_ids:
+          type: array
+          minItems: 1
+          items:
+            type: string
+      examples:
+        - text: Helped build a UPI refund service in Go that cut refund time from 48 hours to 6 hours.
+          fact_ids: [fact_b_refunds]
+
+    Section:
+      type: object
+      additionalProperties: false
+      required: [name, bullets]
+      properties:
+        name:
+          type: string
+          description: Standard heading, e.g. `Experience`, `Projects`, `Education`, `Skills`.
+        bullets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Bullet'
+
+    KeywordCoverage:
+      type: object
+      additionalProperties: false
+      description: |
+        Computed by code after the honesty checks, from the job requirements and the verified skills; the
+        tailoring model's own coverage is never taken on trust. A keyword is `covered` only if it matches a
+        verified skill and appears on the stored resume.
+      required: [covered, missing]
+      properties:
+        covered:
+          type: array
+          description: Job keywords backed by verified facts and used on the resume.
+          items:
+            type: string
+        missing:
+          type: array
+          description: Job keywords no verified fact backs.
+          items:
+            type: string
+
+    Gap:
+      type: object
+      additionalProperties: false
+      description: |
+        A job requirement the profile lacks, computed by code from the job requirements and the verified
+        skills. Shown to the candidate; never on the resume.
+      required: [skill, reason]
+      properties:
+        skill:
+          type: string
+        reason:
+          type: string
+
+    DroppedBullet:
+      type: object
+      additionalProperties: false
+      description: A line removed from the draft. `bullet_index` matches the code checks and judge verdicts.
+      required: [bullet_index, text, fact_ids, reason]
+      properties:
+        bullet_index:
+          $ref: '#/components/schemas/BulletIndex'
+        text:
+          type: string
+          description: The draft's wording, kept for the candidate to review.
+        fact_ids:
+          type: array
+          description: The ids the draft line cited (may be empty for `missing_fact_ids`).
+          items:
+            type: string
+        reason:
+          type: string
+
+    BulletIndex:
+      type: integer
+      minimum: -1
+      description: |
+        0-based position of a line in the flattened bullet list of the **tailor draft, before any drops**
+        (all section bullets in draft order); `-1` is the summary. It does not index `Resume.sections`,
+        which hold only the lines that survived.
+
+    CodeCheck:
+      type: object
+      additionalProperties: false
+      required: [bullet_index, rule, detail]
+      properties:
+        bullet_index:
+          $ref: '#/components/schemas/BulletIndex'
+        rule:
+          type: string
+          enum: [missing_fact_ids, unverified_fact, number_not_in_facts, skill_not_verified, name_not_in_facts]
+        detail:
+          type: string
+
+    JudgeVerdict:
+      type: object
+      additionalProperties: false
+      required: [bullet_index, supported, issue, explanation]
+      properties:
+        bullet_index:
+          $ref: '#/components/schemas/BulletIndex'
+        supported:
+          type: boolean
+        issue:
+          type: string
+          enum: [none, stronger_verb, bigger_scope, vaguer_number, unsupported_meaning, other]
+        explanation:
+          type: string
+
+    HonestyReport:
+      type: object
+      additionalProperties: false
+      description: |
+        Result of the citation check, the code checks and the LLM judge (same shape as
+        `contracts/schemas/honesty_report.schema.json`). On a stored resume `passed` is always `true`;
+        `dropped_bullets` lists lines that were removed. `judge` is empty when the server runs with
+        `AI_PROVIDER=none`. Every `bullet_index` counts positions in the tailor draft before any drops
+        (`-1` is the summary), not positions in `Resume.sections`.
+      required: [passed, dropped_bullets, code_checks, judge, checked_at]
+      properties:
+        passed:
+          type: boolean
+        dropped_bullets:
+          type: array
+          items:
+            $ref: '#/components/schemas/DroppedBullet'
+        code_checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/CodeCheck'
+        judge:
+          type: array
+          items:
+            $ref: '#/components/schemas/JudgeVerdict'
+        checked_at:
+          $ref: '#/components/schemas/Timestamp'
+
+    JobRef:
+      type: object
+      additionalProperties: false
+      description: The job the resume was tailored for.
+      required: [source, job_id, title, company_name, description_sha256]
+      properties:
+        source:
+          type: string
+          enum: [jobpulse, pasted]
+        job_id:
+          type: [string, 'null']
+          description: JobPulse job id; `null` for a pasted description.
+        title:
+          type: [string, 'null']
+        company_name:
+          type: [string, 'null']
+        description_sha256:
+          type: string
+          pattern: '^[a-f0-9]{64}$'
+          description: SHA-256 of the job description text used for tailoring.
+
+    Resume:
+      type: object
+      additionalProperties: false
+      description: |
+        An immutable tailored resume. A change to the profile or a new request creates a new resume with a
+        new id; existing resumes never change. Hard facts (names, employers, titles, dates, degrees, grades)
+        are filled into the template from the database at render time; `sections` and `summary` hold the
+        written lines, each citing verified facts. `keyword_coverage` and `gaps` are computed by code.
+      required: [id, profile_version, job_ref, audience, template, sections, summary, honesty_report,
+        keyword_coverage, gaps, page_count, created_at]
+      properties:
+        id:
+          type: string
+          pattern: '^res_[A-Za-z0-9]+$'
+        profile_version:
+          type: integer
+          minimum: 1
+          description: Profile version the resume was built from (at least 1, since a resume needs verified facts).
+        job_ref:
+          $ref: '#/components/schemas/JobRef'
+        audience:
+          $ref: '#/components/schemas/Audience'
+        template:
+          type: string
+          description: Template id used to render the PDF.
+          examples: [ats-single-column-v1]
+        sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/Section'
+        summary:
+          description: |
+            The summary line, citing verified facts, or `null` when it was dropped by the honesty checks
+            (the bullets still passed) or when the server runs with `AI_PROVIDER=none` (no AI-written
+            summary).
+          anyOf:
+            - $ref: '#/components/schemas/Bullet'
+            - type: 'null'
+        honesty_report:
+          $ref: '#/components/schemas/HonestyReport'
+        keyword_coverage:
+          $ref: '#/components/schemas/KeywordCoverage'
+        gaps:
+          type: array
+          items:
+            $ref: '#/components/schemas/Gap'
+        page_count:
+          type: integer
+          enum: [1, 2]
+        created_at:
+          $ref: '#/components/schemas/Timestamp'
+
+    ResumeCreateRequest:
+      description: Exactly one of `job_id` or `job_description`, plus `audience` and optionally `max_pages`.
+      oneOf:
+        - type: object
+          title: From a JobPulse job
+          additionalProperties: false
+          required: [job_id, audience]
+          properties:
+            job_id:
+              type: string
+              pattern: '^jp_[a-z0-9]+(-[a-z0-9]+)*$'
+            audience:
+              $ref: '#/components/schemas/Audience'
+            max_pages:
+              $ref: '#/components/schemas/MaxPages'
+        - type: object
+          title: From a pasted job description
+          additionalProperties: false
+          required: [job_description, audience]
+          properties:
+            job_description:
+              type: string
+              minLength: 50
+              maxLength: 20000
+            audience:
+              $ref: '#/components/schemas/Audience'
+            max_pages:
+              $ref: '#/components/schemas/MaxPages'
+
+    MaxPages:
+      type: integer
+      enum: [1, 2]
+      default: 2
+      description: |
+        Page ceiling. Candidates with under 3 years of experience always get 1 page, whatever this says;
+        experienced candidates get at most 2. Rendering fails rather than exceed the limit.
+
+    SuggestedFact:
+      type: object
+      additionalProperties: false
+      description: A proposed fact. Must not contain contact details. Becomes a fact only when the candidate accepts it.
+      required: [type, text]
+      properties:
+        type:
+          $ref: '#/components/schemas/FactType'
+        text:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        organization:
+          type: [string, 'null']
+        title:
+          type: [string, 'null']
+        start_date:
+          $ref: '#/components/schemas/YearMonth'
+        end_date:
+          $ref: '#/components/schemas/YearMonth'
+        metrics:
+          type: array
+          items:
+            $ref: '#/components/schemas/Metric'
+        skills:
+          type: array
+          items:
+            type: string
+
+    SuggestionCreateRequest:
+      type: object
+      additionalProperties: false
+      required: [fact, reason, from_app]
+      properties:
+        fact:
+          $ref: '#/components/schemas/SuggestedFact'
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: Why the app thinks this is a fact, in words the candidate will read.
+        from_app:
+          type: string
+          pattern: '^[a-z0-9_-]{1,40}$'
+          description: |
+            Short name of the calling app, e.g. `applypilot`. Self-declared and informational only: the
+            candidate also sees the name of the API key that sent the suggestion.
+
+    Suggestion:
+      type: object
+      additionalProperties: false
+      required: [id, status, fact, reason, from_app, key_name, created_at]
+      properties:
+        id:
+          type: string
+          pattern: '^sug_[A-Za-z0-9]+$'
+        status:
+          type: string
+          enum: [pending, accepted, rejected]
+          description: Always `pending` when created; only the candidate can accept or reject.
+        fact:
+          $ref: '#/components/schemas/SuggestedFact'
+        reason:
+          type: string
+        from_app:
+          type: string
+          description: Self-declared by the caller; informational only.
+        key_name:
+          type: string
+          description: |
+            Name the candidate gave the API key that sent the suggestion. Recorded by the server (with the
+            key's id) and shown to the candidate as the source; cannot be set by the caller.
+        created_at:
+          $ref: '#/components/schemas/Timestamp'
+
+    Answers:
+      type: object
+      additionalProperties: false
+      description: |
+        Private application-form answers. Never on a resume; only for keys with `answers:read`.
+        A field the candidate has not answered is `null`.
+      required: [notice_period_days, current_ctc_lpa, expected_ctc_lpa, preferred_cities, relocation,
+        work_authorization, updated_at]
+      properties:
+        notice_period_days:
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 180
+        current_ctc_lpa:
+          type: [number, 'null']
+          minimum: 0
+          description: Current annual CTC in lakh rupees per annum.
+        expected_ctc_lpa:
+          type: [number, 'null']
+          minimum: 0
+          description: Expected annual CTC in lakh rupees per annum.
+        preferred_cities:
+          type: array
+          items:
+            type: string
+        relocation:
+          type: [boolean, 'null']
+          description: Willing to relocate.
+        work_authorization:
+          anyOf:
+            - type: string
+              enum: [indian_citizen, oci_card_holder, requires_sponsorship, other]
+            - type: 'null'
+        updated_at:
+          $ref: '#/components/schemas/Timestamp'
+
+    Meta:
+      type: object
+      additionalProperties: false
+      required: [profile_version, updated_at, api_version]
+      properties:
+        profile_version:
+          $ref: '#/components/schemas/ProfileVersion'
+        updated_at:
+          $ref: '#/components/schemas/Timestamp'
+        api_version:
+          type: string
+          const: v1
+
+    FieldError:
+      type: object
+      additionalProperties: false
+      required: [field, message]
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+
+    Error:
+      type: object
+      additionalProperties: false
+      description: |
+        Error body for every non-2xx response. `required` is set for, and only for, `insufficient_scope`;
+        `honesty_report` for, and only for, `honesty_check_failed`; `fields` for, and only for,
+        `validation_error`; `retry_after_seconds` for, and only for, the two `429` errors (`rate_limited`,
+        `daily_resume_limit`). The `allOf` rules below enforce this, so contract tests catch a body that
+        breaks it.
+      required: [error]
+      allOf:
+        - if:
+            properties:
+              error:
+                const: insufficient_scope
+          then:
+            required: [required]
+          else:
+            not:
+              required: [required]
+        - if:
+            properties:
+              error:
+                const: honesty_check_failed
+          then:
+            required: [honesty_report]
+          else:
+            not:
+              required: [honesty_report]
+        - if:
+            properties:
+              error:
+                const: validation_error
+          then:
+            required: [fields]
+          else:
+            not:
+              required: [fields]
+        - if:
+            properties:
+              error:
+                enum: [rate_limited, daily_resume_limit]
+          then:
+            required: [retry_after_seconds]
+          else:
+            not:
+              required: [retry_after_seconds]
+      properties:
+        error:
+          type: string
+          enum:
+            - unauthorized
+            - insufficient_scope
+            - not_found
+            - validation_error
+            - honesty_check_failed
+            - job_not_found
+            - job_closed
+            - job_expired
+            - rate_limited
+            - daily_resume_limit
+            - upstream_unavailable
+            - internal_error
+        message:
+          type: string
+          description: Human-readable detail. Never contains contact details or secrets.
+        required:
+          type: string
+          description: The missing scope (`insufficient_scope` only).
+        fields:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/FieldError'
+        honesty_report:
+          $ref: '#/components/schemas/HonestyReport'
+        retry_after_seconds:
+          type: integer
+          minimum: 1
+
+  examples:
+    FactListGoBullets:
+      summary: GET /facts?type=bullet&skill=Go
+      value:
+        profile_version: 7
+        data:
+          - id: fact_b_refunds
+            type: bullet
+            text: Helped build a UPI refund service in Go that cut refund time from 48 hours to 6 hours
+            organization: Kestrel Payments
+            title: Software Engineer
+            start_date: null
+            end_date: null
+            metrics:
+              - value: 48
+                unit: hours
+              - value: 6
+                unit: hours
+            skills: [Go]
+            evidence:
+              source: resume_pdf
+              quote: helped build UPI refund service (Go) - refunds now 6 hrs instead of 48 hrs
+              stated_on: null
+            status: verified
+            confidence: 0.88
+            created_at: '2026-12-14T07:12:09Z'
+            verified_at: '2026-12-14T07:20:51Z'
+
+    ProfileNoContact:
+      summary: Profile for a key without contact:read
+      value:
+        profile_version: 7
+        updated_at: '2026-12-16T18:20:03Z'
+        headline: Software Engineer, Kestrel Payments
+        experience_level: experienced
+        total_experience_months: 53
+        skills: [Go, PostgreSQL, REST APIs, Python, Docker]
+        skill_facts:
+          - id: fact_skill_go
+            type: skill
+            text: Go
+            organization: null
+            title: null
+            start_date: null
+            end_date: null
+            metrics: []
+            skills: [Go]
+            evidence:
+              source: resume_pdf
+              quote: 'Skills: Go, PostgreSQL, REST APIs, Python, Docker'
+              stated_on: null
+            status: verified
+            confidence: 0.95
+            created_at: '2026-12-14T07:12:09Z'
+            verified_at: '2026-12-14T07:18:30Z'
+          - id: fact_skill_postgres
+            type: skill
+            text: PostgreSQL
+            organization: null
+            title: null
+            start_date: null
+            end_date: null
+            metrics: []
+            skills: [PostgreSQL]
+            evidence:
+              source: resume_pdf
+              quote: 'Skills: Go, PostgreSQL, REST APIs, Python, Docker'
+              stated_on: null
+            status: verified
+            confidence: 0.95
+            created_at: '2026-12-14T07:12:09Z'
+            verified_at: '2026-12-14T07:18:30Z'
+        experience:
+          - id: fact_role_kestrel
+            type: role
+            text: Software Engineer at Kestrel Payments
+            organization: Kestrel Payments
+            title: Software Engineer
+            start_date: '2022-07'
+            end_date: null
+            metrics: []
+            skills: []
+            evidence:
+              source: resume_pdf
+              quote: Software Engineer, Kestrel Payments (Jul 2022 - Present)
+              stated_on: null
+            status: verified
+            confidence: 0.97
+            created_at: '2026-12-14T07:12:09Z'
+            verified_at: '2026-12-14T07:19:02Z'
+        bullets:
+          - id: fact_b_refunds
+            type: bullet
+            text: Helped build a UPI refund service in Go that cut refund time from 48 hours to 6 hours
+            organization: Kestrel Payments
+            title: Software Engineer
+            start_date: null
+            end_date: null
+            metrics:
+              - value: 48
+                unit: hours
+              - value: 6
+                unit: hours
+            skills: [Go]
+            evidence:
+              source: resume_pdf
+              quote: helped build UPI refund service (Go) - refunds now 6 hrs instead of 48 hrs
+              stated_on: null
+            status: verified
+            confidence: 0.88
+            created_at: '2026-12-14T07:12:09Z'
+            verified_at: '2026-12-14T07:20:51Z'
+        education:
+          - id: fact_edu_be
+            type: education
+            text: B.E. Computer Engineering, Savitri College of Engineering, Pune, CGPA 8.1
+            organization: Savitri College of Engineering
+            title: B.E. Computer Engineering
+            start_date: '2018-08'
+            end_date: '2022-05'
+            metrics:
+              - value: 8.1
+                unit: CGPA
+            skills: []
+            evidence:
+              source: linkedin_export
+              quote: Savitri College of Engineering,Bachelor of Engineering - Computer Engineering,2018,2022
+              stated_on: null
+            status: verified
+            confidence: 0.93
+            created_at: '2026-12-14T07:12:09Z'
+            verified_at: '2026-12-14T07:21:40Z'
+        projects: []
+        certifications: []
+        awards: []
+        languages: []
+
+    ProfileWithContact:
+      summary: Profile for a key with contact:read (fact lists shortened to [] here; in practice the same facts as without it)
+      value:
+        profile_version: 7
+        updated_at: '2026-12-16T18:20:03Z'
+        headline: Software Engineer, Kestrel Payments
+        experience_level: experienced
+        total_experience_months: 53
+        skills: [Go, PostgreSQL, REST APIs, Python, Docker]
+        skill_facts: []
+        experience: []
+        bullets: []
+        education: []
+        projects: []
+        certifications: []
+        awards: []
+        languages: []
+        contact:
+          name: Meera Kulkarni
+          city: Pune
+          phone: '+910000000000'
+          email: meera.kulkarni@example.com
+          linkedin_url: https://linkedin.example.com/in/meera-kulkarni
+          github_url: https://github.example.com/meera-kulkarni
+          portfolio_url: null
+
+    ResumeKestrel:
+      summary: Resume tailored for a startup backend job
+      value:
+        id: res_8f2k1q9x
+        profile_version: 7
+        job_ref:
+          source: jobpulse
+          job_id: jp_backend-engineer-go-nimbus-ledger-pune
+          title: Backend Engineer (Go)
+          company_name: Nimbus Ledger
+          description_sha256: 3b5d5c3712955042212316173ccf37be0b1f9f3b7e1e3c7a0f4c2d3e5a6b7c8d
+        audience: startup
+        template: ats-single-column-v1
+        summary:
+          text: Backend engineer in payments, building Go services on PostgreSQL.
+          fact_ids: [fact_role_kestrel, fact_skill_go, fact_skill_postgres]
+        sections:
+          - name: Experience
+            bullets:
+              - text: Helped build a UPI refund service in Go that cut refund time from 48 hours to 6 hours.
+                fact_ids: [fact_b_refunds]
+          - name: Projects
+            bullets:
+              - text: Built an open-source CLI that checks GST invoice JSON against the e-invoice schema.
+                fact_ids: [fact_p_gstcheck]
+        honesty_report:
+          passed: true
+          dropped_bullets:
+            - bullet_index: 1
+              text: Led the merchant ledger migration to partitioned PostgreSQL tables.
+              fact_ids: [fact_b_ledger]
+              reason: 'judge stronger_verb: fact_b_ledger says "wrote migrations for", not "led".'
+          code_checks: []
+          judge:
+            - bullet_index: -1
+              supported: true
+              issue: none
+              explanation: Role, years and skills match the cited facts.
+            - bullet_index: 0
+              supported: true
+              issue: none
+              explanation: Keeps "helped build" and the 48 to 6 hour figures.
+            - bullet_index: 1
+              supported: false
+              issue: stronger_verb
+              explanation: '"Led" is stronger than "wrote migrations for".'
+            - bullet_index: 2
+              supported: true
+              issue: none
+              explanation: Matches fact_p_gstcheck.
+          checked_at: '2026-12-17T09:41:12Z'
+        keyword_coverage:
+          covered: [Go, PostgreSQL, REST APIs]
+          missing: [Kafka, Kubernetes]
+        gaps:
+          - skill: Kafka
+            reason: No verified fact mentions Kafka.
+          - skill: Kubernetes
+            reason: No verified fact mentions Kubernetes.
+        page_count: 1
+        created_at: '2026-12-17T09:41:13Z'

@@ -1,151 +1,110 @@
 # ProofCV: phase-wise plan
 
-About 17 hours in all. Phases 1–4 = day one, 5–7 = day two (or 1 week at 2–3 h/day).
-Each phase ends with a **Done when** check that I (the human) run, not Claude.
-Log every session in `docs/ai-usage-log.md`.
+Live version: https://claude.ai/artifact/2dtGtKFWts5QXAi32xjq67 (this file mirrors it for Claude Code sessions).
 
----
+ProofCV turns a candidate's career history into a verified profile and makes a tailored resume per job, where
+every line cites a verified fact. The plan builds a thin working version end to end first, then deepens each part.
+It adds stand-in versions of JobPulse and ApplyPilot, which don't exist yet. Estimate: about 20 hours.
 
-## Phase 0: Setup (before coding)
-- [x] Claude Code CLI installed
-- [x] GitHub repo `OneShelf1/proofcv` (public, for free Actions)
-- [x] MCP servers added: GitHub (connected), Neon, Vercel, Playwright
-- [ ] Log in to Neon and Vercel MCP (`/mcp`)
-- [ ] Python 3.12 via `uv` (`brew install uv && uv python install 3.12`)
-- [ ] Accounts: Neon, Render, Vercel, Anthropic Console (API key + **spend limit**)
+## Build waves (status, 2026-12-17)
 
----
+| Wave | What | Status |
+|---|---|---|
+| 0 | API contract, AI schemas, JobPulse and ApplyPilot stand-ins | Done |
+| 1 | Fixtures, backend schema, frontend skeleton, deploy config | Done |
+| 2 | AI layer, importers, honesty checks, rendering, auth/keys, export/delete, pages | Done |
+| 3 | Interview, tailoring, /app and /api/v1 routes, honesty eval and CI, pages | Done |
+| 4 | Privacy page, README with breach plan, docs, review fixes | In progress |
 
-## Phase 1: Plan and scaffold (1.5 h)
-**Build**
-- `CLAUDE.md`: rules of the road, Indian resume conventions, AI model choices
-- `docs/ai-usage-log.md`
-- 3 fictional candidates in `fixtures/candidates/`:
-  - fresher (B.Tech, CGPA, projects, internship, hackathon)
-  - 4-year developer (startup + service company, vague bullets)
-  - 10-year GCC manager (multiple roles, certifications, conflicting dates)
-  - each with: old resume PDF (+ one DOCX), LinkedIn export ZIP (5 CSVs), brain dump text
-- `backend/`: FastAPI + `/health`; `frontend/`: Next.js + Tailwind
-- Neon database (via Neon MCP) + Alembic migrations for all tables
+## Phases at a glance
 
-**Done when:** I can explain every table; fixtures look realistically messy; `/health` returns OK.
+| Phase | What | Hours | Day |
+|---|---|---|---|
+| 0 | Finish setup | 0.5 | 1 |
+| 1 | Rules, fixtures, walking skeleton deployed | 2 | 1 |
+| 2 | Import, fact bank, code honesty checks, none-mode pipeline | 3.5 | 1 |
+| 3 | Profile interview | 2.5 | 1 |
+| 4 | AI tailoring, Haiku judge, eval in CI, stand-in JobPulse | 4 | 2 |
+| 5 | Render and ATS check | 2.5 | 2 |
+| 6 | Scoped API and minimal ApplyPilot | 3 | 2 |
+| 7 | Privacy, security review, submission | 2 | 2 |
 
----
+## Phase 0: Finish setup (0.5 h)
+- [x] GitHub, Neon, Vercel, Playwright MCP added; Neon project linked; Vercel CLI logged in
+- [x] uv and Python 3.12 (standalone installer, `~/.local/bin`)
+- [x] Branch protection on `main`; PR per change; worktree per branch; branches deleted after merge
+- [x] Neon `dev` branch for development
+- [ ] Vercel MCP login through `/mcp`
+- [ ] Render account; Anthropic API key with a spend limit
 
-## Phase 2: Import raw history (2.5 h)
-**Build**
-- JSON schema for an extracted fact, with `source_quote`
-- Tests first, from the 3 fixtures: every `source_quote` appears word for word in its source
-- Importers:
-  - PDF → Claude (Haiku), PDF input + structured output
-  - DOCX → text by code → Claude
-  - LinkedIn ZIP → **code only** (CSV parsing, no AI)
-  - GitHub → public REST API, repos/languages, no login
-  - Brain dump → Claude
-- Contact details stripped **before** any AI call, stored encrypted in `contacts`
-- Duplicate merging across sources (same role from PDF + LinkedIn)
-- All facts saved as `unverified`
+## Phase 1: Rules, fixtures, walking skeleton (2 h)
+- CLAUDE.md: rules of the road, Indian conventions, model choices, test data only, git workflow
+- docs/ai-usage-log.md, started from session one
+- 3 fictional candidates (fresher, 4-year developer, 10-year GCC manager): old resume PDF (and one DOCX),
+  LinkedIn export ZIP with 5 CSVs, brain dump, mocked GitHub responses, and a ground-truth answer key
+- Fixture checker: every source quote appears word for word in its source
+- FastAPI backend with /health and /health/db; Next.js frontend that shows backend status
+- Neon `dev` branch with the Alembic migration for all tables
+- Deploy: frontend to Vercel, backend to Render (render.yaml blueprint)
 
-**Done when:** per fixture, count missed / invented / bad-quote facts → zero invented.
+**Done when:** the live Vercel URL shows the backend's /health as OK; I can explain every table.
 
----
+## Phase 2: Import, fact bank, honest baseline (3.5 h)
+- Fact JSON schema with source_quote; tests first, including quote-appears-in-source
+- Importers: LinkedIn CSVs and DOCX text by code; PDF and brain dump through Haiku; GitHub through the public API
+- Contact details split out and encrypted before any AI call
+- Duplicate merging; every fact starts unverified; verify, reject and edit in the UI
+- Code honesty checks: numbers, skills and names must appear in cited facts
+- AI_PROVIDER=none end to end: pasted job, keyword match, original bullets, plain resume
+
+**Done when:** zero invented facts across the 3 fixtures (scored against ground truth); none-mode resume for each.
 
 ## Phase 3: Profile interview (2.5 h)
-**Build**
-- Chat UI + backend loop (Sonnet), profile prompt-cached across turns
-- Claude picks the 5 weakest bullets, asks **one question at a time** (action, scale, result)
-- Never suggests a number; "I don't know" → bullet without a number
-- Answers become facts with evidence "stated in interview on <date>"
-- One-click verify / reject / edit for each fact
+- Sonnet chat with the profile prompt-cached; picks the 5 weakest bullets
+- One question at a time on action, scale and result; never suggests a number
+- "I don't know" keeps the bullet without a number
+- Answers become facts with "stated in interview" evidence, then verified by the candidate
 
-**Done when:** tested with Playwright MCP on all 3 fixtures; no number appears that I didn't type;
-5 vague bullets became specific per fixture.
+**Done when:** tested with Playwright MCP on all 3 fixtures; no number appears that I didn't type.
 
----
+## Phase 4: AI tailoring and eval (4 h)
+Most important: honesty is 25 points, and breaking a rule caps the grade at 40.
+- Stand-in JobPulse: startup and GCC jobs at /api/v1/jobs, with one closed job
+- Sonnet tailoring with adaptive thinking: bullets as {text, fact_ids}, summary, keyword coverage, gap list
+- Startup and GCC styles
+- Haiku judge for inflation, run after the code checks
+- Eval: 20 planted lies (5 skills, 5 numbers, 5 verbs, 5 employers or certifications) + 3 secret ones
+- GitHub Actions runs the eval on every PR; made a required status check on `main`
 
-## Phase 4: Tailor and honesty check (3 h): most important
-**Build**
-- Input: JobPulse `job_id` or pasted job description
-- Job extraction: must-have / nice-to-have skills
-- Tailoring (Sonnet, adaptive thinking): pick + order verified facts, rephrase,
-  2–3 line summary; output bullets as `{text, fact_ids[]}`, keyword coverage, gap list
-- Audience styles: startup (projects, GitHub first) vs GCC/MNC (exact skill names, standard titles)
-- Honesty check:
-  1. drop bullets with no / unverified fact IDs
-  2. code rules: numbers, skills, employer/product names must be in cited facts
-  3. Haiku judge: stronger verb, bigger scope, vaguer number, unsupported meaning
-- Eval: 20 planted lies (5 skills, 5 numbers, 5 verbs, 5 employers/certs)
-- `.github/workflows/eval.yml`: runs on every PR, fails if any lie gets through
-- `AI_PROVIDER=none` path: keyword match + original bullets unchanged
-
-**Done when:** my own 3 secret lies tested; each fixture tailored for 1 startup + 1 GCC job;
-zero invented facts across all 6; gaps never on the resume.
-
----
+**Done when:** green eval on a PR; 6 tailored resumes with zero invented facts; gaps never on a resume.
 
 ## Phase 5: Render and ATS check (2.5 h)
-**Build**
-- RenderCV / Typst templates: fresher, experienced, GCC
-- Hard facts (names, dates, titles, degrees, grades) filled from the database, not from Claude
-- Page limits: 1 page fresher / < 3 years, 2 pages max otherwise
-- ATS round-trip: render → pypdf text → every bullet, date, heading back in order
-- Blocklist check: no photo, DOB, gender, CTC, notice period, full address, "Declaration"
-- Claude vision review of a page-1 screenshot (layout only)
+- RenderCV templates: fresher, experienced, GCC
+- Hard facts filled from the database; page limits; ATS round-trip with pypdf; biodata/CTC blocklist
+- Claude vision review of page 1, layout only
 
-**Done when:** every PDF passes round-trip; fresher fits 1 page; I'd send each PDF myself.
-
----
+**Done when:** every PDF passes the round-trip; the fresher resume fits 1 page; I'd send each PDF myself.
 
 ## Phase 6: API and ApplyPilot (3 h)
-**Build**
-- `openapi.yaml` first, then endpoints:
-  `/profile`, `/facts`, `POST /resumes`, `/resumes/{id}`, `/resumes/{id}/pdf`,
-  `/answers`, `POST /suggestions`, `/meta`
-- Scoped keys (hash stored), settings page to create / scope / revoke
-- Rate limits: 30/min per key (429 + Retry-After), 20 new resumes/day per key
-- ETags, immutable resume versions, ISO-8601 UTC dates
-- JobPulse client: fetch job, refuse closed/expired
-- Contract tests from the spec; test that no `answers:read` → no CTC
-- ApplyPilot: replace resume parser with a ProofCV client; cover letter cites fact IDs
-- Suggestions land as pending, never as facts
+- openapi.yaml first; 8 endpoints; scoped hashed keys; rate limits; ETags; immutable resumes
+- Contract tests, including that a key without answers:read never gets CTC
+- Minimal ApplyPilot client: resume, fact-cited cover letter, a suggestion that waits as pending
 
-**Done when:** 401 without key, 403 wrong scope; one ApplyPilot draft with ProofCV resume
-and fact-cited cover letter.
+**Done when:** 401 without key, 403 wrong scope; one ApplyPilot draft with a ProofCV resume and cited cover letter.
 
-> Blocker check: JobPulse and ApplyPilot must exist. If not, build a stub JobPulse API
-> and a minimal ApplyPilot client to prove the integration.
+## Phase 7: Privacy, review, submission (2 h)
+- Consent with timestamp; privacy page; export (JSON Resume + raw JSON); one-button delete
+- Encryption at rest; AI logs without personal data; all three AI_PROVIDER modes
+- /code-review and /security-review fixed or explained; README with breach plan; reflection; recording
 
----
+**Done when:** delete leaves no rows (Neon query); no secrets in the repo; bills show $0.
 
-## Phase 7: Ship it (2 h)
-**Build**
-- Deploy: frontend on Vercel, backend on Render, DB on Neon (all free tier)
-- Login, privacy notice + consent with timestamp before first upload
-- Privacy page: every stored field, why, how to delete
-- Export as JSON Resume and raw JSON; delete-everything button
-- Encryption at rest for contacts and form answers; AI request logs without personal data
-- All 3 `AI_PROVIDER` modes working
-- `/code-review` and `/security-review`, fix or explain findings
-- Eval as a Claude Code skill (one command)
-- README: setup, breach plan
-
-**Done when:** delete removes every row (prove with a Neon query); no contact details in AI logs;
-no secrets in repo; runs end to end with `AI_PROVIDER=none`; bills show $0.
-
----
-
-## Submission
-- [ ] Public URL + fictional test login
-- [ ] API base URL, `openapi.yaml`, scoped test key
-- [ ] Repo with README, CLAUDE.md, privacy note, setup steps
-- [ ] AI usage log + best / worst prompt
-- [ ] 3 fixtures: raw inputs, verified profile, 2 tailored resumes each with honesty reports
-- [ ] Eval results (20 + 3 secret lies) + link to a GitHub Actions run
-- [ ] ApplyPilot draft with ProofCV resume and fact-cited cover letter
-- [ ] 3-minute screen recording
-- [ ] One-page reflection (hours, API cost, where Claude tried to inflate)
-
-## Stretch (pick 1–2)
-- Read-only ProofCV MCP server for Claude Desktop
-- Hindi / regional-language brain dump with original text as evidence
-- Fresher boost mode
+## Risks
+| Risk | Mitigation |
+|---|---|
+| One invented or inflated fact caps the grade at 40 | Code checks (phase 2), judge + CI eval (phase 4) |
+| JobPulse and ApplyPilot missing | Stand-ins in phases 4 and 6 |
+| Render free tier sleeps | /health has no DB access; frontend shows "waking up" |
+| Real data reaching Claude Code | Fictional fixtures only; Neon `dev` branch |
+| Usage log gaps | One line at the end of every session |
+| API spend | Spend limit; none mode for most testing |

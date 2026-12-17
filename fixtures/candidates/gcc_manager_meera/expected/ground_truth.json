@@ -1,0 +1,2898 @@
+{
+  "candidate": "gcc_manager_meera",
+  "contact": {
+    "name": "Meera Iyer",
+    "email": "meera.iyer@example.com",
+    "phone": "+91 90000 00031",
+    "city": "Hyderabad",
+    "linkedin": "https://www.linkedin.com/in/meera-iyer-fixture",
+    "github": "https://github.com/meera-iyer-fixture"
+  },
+  "facts": [
+    {
+      "id": "gcc_manager_meera-f01",
+      "type": "link",
+      "text": "LinkedIn profile linkedin.com/in/meera-iyer-fixture",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "linkedin.com/in/meera-iyer-fixture"
+    },
+    {
+      "id": "gcc_manager_meera-f02",
+      "type": "bullet",
+      "text": "7.8 years of IT experience in design, development and delivery of enterprise applications (as of March 2022)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 7.8,
+          "unit": "years"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "7.8 years of experience in IT industry in design, development and delivery of enterprise applications."
+    },
+    {
+      "id": "gcc_manager_meera-f03",
+      "type": "bullet",
+      "text": "Exposure to Banking, Insurance and HR/Payroll domains",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Good exposure to Banking, Insurance and HR/Payroll domains."
+    },
+    {
+      "id": "gcc_manager_meera-f04",
+      "type": "bullet",
+      "text": "Excellent communication and interpersonal skills, good team player",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Excellent communication and interpersonal skills, good team player."
+    },
+    {
+      "id": "gcc_manager_meera-f05",
+      "type": "skill",
+      "text": "Java",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Languages : Java"
+    },
+    {
+      "id": "gcc_manager_meera-f06",
+      "type": "skill",
+      "text": "J2EE",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "J2EE"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Java, J2EE"
+    },
+    {
+      "id": "gcc_manager_meera-f07",
+      "type": "skill",
+      "text": "SQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "SQL"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "J2EE, SQL"
+    },
+    {
+      "id": "gcc_manager_meera-f08",
+      "type": "skill",
+      "text": "Python (basic)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python (basic)"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Python (basic)"
+    },
+    {
+      "id": "gcc_manager_meera-f09",
+      "type": "skill",
+      "text": "Spring",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Frameworks : Spring"
+    },
+    {
+      "id": "gcc_manager_meera-f10",
+      "type": "skill",
+      "text": "Spring Boot",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Spring, Spring Boot"
+    },
+    {
+      "id": "gcc_manager_meera-f11",
+      "type": "skill",
+      "text": "Hibernate",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Hibernate"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Hibernate"
+    },
+    {
+      "id": "gcc_manager_meera-f12",
+      "type": "skill",
+      "text": "Oracle 11g",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Oracle 11g"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Oracle 11g"
+    },
+    {
+      "id": "gcc_manager_meera-f13",
+      "type": "skill",
+      "text": "MySQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "MySQL"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Oracle 11g, MySQL"
+    },
+    {
+      "id": "gcc_manager_meera-f14",
+      "type": "skill",
+      "text": "PostgreSQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "PostgreSQL"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "MySQL, PostgreSQL"
+    },
+    {
+      "id": "gcc_manager_meera-f15",
+      "type": "skill",
+      "text": "Kafka",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kafka"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Messaging : Kafka"
+    },
+    {
+      "id": "gcc_manager_meera-f16",
+      "type": "skill",
+      "text": "IBM MQ",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "IBM MQ"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Kafka, IBM MQ"
+    },
+    {
+      "id": "gcc_manager_meera-f17",
+      "type": "skill",
+      "text": "Jenkins",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Jenkins"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Tools : Jenkins"
+    },
+    {
+      "id": "gcc_manager_meera-f18",
+      "type": "skill",
+      "text": "Git",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Git"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Jenkins, Git"
+    },
+    {
+      "id": "gcc_manager_meera-f19",
+      "type": "skill",
+      "text": "JIRA",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "JIRA"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Git, JIRA"
+    },
+    {
+      "id": "gcc_manager_meera-f20",
+      "type": "skill",
+      "text": "Maven",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Maven"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "JIRA, Maven"
+    },
+    {
+      "id": "gcc_manager_meera-f21",
+      "type": "skill",
+      "text": "SonarQube",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "SonarQube"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Maven, SonarQube"
+    },
+    {
+      "id": "gcc_manager_meera-f22",
+      "type": "skill",
+      "text": "AWS (EC2, S3, Lambda)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "AWS (EC2, S3, Lambda)"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "AWS (EC2, S3, Lambda)"
+    },
+    {
+      "id": "gcc_manager_meera-f23",
+      "type": "skill",
+      "text": "Agile / Scrum",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Agile / Scrum"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Methodology : Agile / Scrum"
+    },
+    {
+      "id": "gcc_manager_meera-f24",
+      "type": "skill",
+      "text": "Microservices",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Microservices"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Spring Boot and Microservices"
+    },
+    {
+      "id": "gcc_manager_meera-f25",
+      "type": "role",
+      "text": "Engineering Manager, Halcyon Ridge Technology Centre India Pvt. Ltd. (GCC of Halcyon Ridge Bancorp, USA), Hyderabad, 06/2021 - present",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2021-06",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Halcyon Ridge Technology Centre India Pvt. Ltd., Hyderabad 06/2021 - Till Date"
+    },
+    {
+      "id": "gcc_manager_meera-f26",
+      "type": "bullet",
+      "text": "Managing a team of 8 engineers for the Payments Platform (as on Mar 2022)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8,
+          "unit": "engineers"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Managing a team of 8 engineers for Payments Platform (as on Mar 2022)."
+    },
+    {
+      "id": "gcc_manager_meera-f27",
+      "type": "bullet",
+      "text": "Responsible for delivery of the payments reconciliation platform",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Responsible for delivery of payments reconciliation platform."
+    },
+    {
+      "id": "gcc_manager_meera-f28",
+      "type": "bullet",
+      "text": "Handling stakeholder communication with US counterparts",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Handling stakeholder communication with US counterparts."
+    },
+    {
+      "id": "gcc_manager_meera-f29",
+      "type": "bullet",
+      "text": "Involved in hiring and performance appraisals",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Involved in hiring and performance appraisals."
+    },
+    {
+      "id": "gcc_manager_meera-f30",
+      "type": "bullet",
+      "text": "Worked on migration of reconciliation batch jobs from Autosys to AWS",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Autosys",
+        "AWS"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Worked on migration of reconciliation batch jobs from Autosys to AWS."
+    },
+    {
+      "id": "gcc_manager_meera-f31",
+      "type": "role",
+      "text": "Senior Software Engineer, Tarangini Cloudworks Pvt. Ltd., Bangalore, Jul 2018 - Apr 2021",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": "2018-07",
+      "end_date": "2021-04",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Tarangini Cloudworks Pvt. Ltd., Bangalore Jul'18 - Apr'21"
+    },
+    {
+      "id": "gcc_manager_meera-f32",
+      "type": "bullet",
+      "text": "Worked on the payroll processing module of PayTarang",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Worked on payroll processing module of PayTarang."
+    },
+    {
+      "id": "gcc_manager_meera-f33",
+      "type": "bullet",
+      "text": "Improved performance of the payroll engine",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Improved performance of the payroll engine."
+    },
+    {
+      "id": "gcc_manager_meera-f34",
+      "type": "bullet",
+      "text": "Developed REST APIs using Spring Boot for statutory compliance reports (PF, ESI, TDS)",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot",
+        "REST APIs"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Developed REST APIs using Spring Boot for statutory compliance reports (PF, ESI, TDS)."
+    },
+    {
+      "id": "gcc_manager_meera-f35",
+      "type": "bullet",
+      "text": "Responsible for code reviews and mentoring juniors",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Responsible for code reviews and mentoring juniors."
+    },
+    {
+      "id": "gcc_manager_meera-f36",
+      "type": "bullet",
+      "text": "Integrated Kafka for event-driven salary disbursement notifications",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kafka"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Integrated Kafka for event driven salary disbursement notifications."
+    },
+    {
+      "id": "gcc_manager_meera-f37",
+      "type": "role",
+      "text": "Technical Lead, Tungabhadra Infosystems Ltd., Chennai, Apr 2017 - May 2018",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Technical Lead",
+      "start_date": "2017-04",
+      "end_date": "2018-05",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Technical Lead (Apr 2017 - May 2018)"
+    },
+    {
+      "id": "gcc_manager_meera-f38",
+      "type": "role",
+      "text": "Sr. Software Developer, Tungabhadra Infosystems Ltd., Chennai, Apr 2016 - Mar 2017",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Sr. Software Developer",
+      "start_date": "2016-04",
+      "end_date": "2017-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Sr. Software Developer (Apr 2016 - Mar 2017)"
+    },
+    {
+      "id": "gcc_manager_meera-f39",
+      "type": "role",
+      "text": "Software Developer, Tungabhadra Infosystems Ltd., Chennai, Jul 2014 - Mar 2016",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Software Developer",
+      "start_date": "2014-07",
+      "end_date": "2016-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Software Developer (Jul 2014 - Mar 2016)"
+    },
+    {
+      "id": "gcc_manager_meera-f40",
+      "type": "bullet",
+      "text": "Worked on a Policy Administration System for a UK-based insurance client using Java, J2EE and Oracle",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "J2EE",
+        "Oracle"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Worked on Policy Administration System using Java, J2EE and Oracle."
+    },
+    {
+      "id": "gcc_manager_meera-f41",
+      "type": "bullet",
+      "text": "Led a team of 5 developers for the policy renewal module",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Technical Lead",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 5,
+          "unit": "developers"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Lead a team of 5 developers for the policy renewal module."
+    },
+    {
+      "id": "gcc_manager_meera-f42",
+      "type": "bullet",
+      "text": "Responsible for testing and deployment",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Responsible for testing and deployment."
+    },
+    {
+      "id": "gcc_manager_meera-f43",
+      "type": "bullet",
+      "text": "Handled client communication during onsite-offshore calls",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Handled client communication during onsite-offshore calls."
+    },
+    {
+      "id": "gcc_manager_meera-f44",
+      "type": "award",
+      "text": "Star Performer award, Q3 2016, Tungabhadra Infosystems",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Recieved Star Performer award in Q3 2016."
+    },
+    {
+      "id": "gcc_manager_meera-f45",
+      "type": "education",
+      "text": "B.E. (Computer Science & Engg.), Adyar Valley College of Engineering, Chennai, 2010 - 2014, 8.1 CGPA",
+      "organization": "Adyar Valley College of Engineering",
+      "title": "B.E. (Computer Science & Engg.)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8.1,
+          "unit": "CGPA"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "B.E. (Computer Science & Engg.), Adyar Valley College of Engineering, Chennai 2010 - 2014 / 8.1 CGPA"
+    },
+    {
+      "id": "gcc_manager_meera-f46",
+      "type": "education",
+      "text": "HSC (XII), Sri Vaigai Vidyodaya Matric. Hr. Sec. School, Chennai, 2010, 91.4%",
+      "organization": "Sri Vaigai Vidyodaya Matric. Hr. Sec. School",
+      "title": "HSC (XII)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 91.4,
+          "unit": "%"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "HSC (XII), Sri Vaigai Vidyodaya Matric. Hr. Sec. School, Chennai 2010 / 91.4%"
+    },
+    {
+      "id": "gcc_manager_meera-f47",
+      "type": "education",
+      "text": "SSLC (X), Sri Vaigai Vidyodaya Matric. Hr. Sec. School, Chennai, 2008, 93.2%",
+      "organization": "Sri Vaigai Vidyodaya Matric. Hr. Sec. School",
+      "title": "SSLC (X)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 93.2,
+          "unit": "%"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "SSLC (X), Sri Vaigai Vidyodaya Matric. Hr. Sec. School, Chennai 2008 / 93.2%"
+    },
+    {
+      "id": "gcc_manager_meera-f48",
+      "type": "certification",
+      "text": "Certified Project Leadership Professional (CPLP), Project Leadership Institute International, 2019",
+      "organization": "Project Leadership Institute International",
+      "title": "Certified Project Leadership Professional (CPLP)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Certified Project Leadership Professional (CPLP) - Project Leadership Institute International, 2019"
+    },
+    {
+      "id": "gcc_manager_meera-f49",
+      "type": "certification",
+      "text": "Certified Cloud Solutions Architect - Professional (NCA-CSA), Nimbus Cloud Academy, Dec 2021",
+      "organization": "Nimbus Cloud Academy",
+      "title": "Certified Cloud Solutions Architect - Professional",
+      "start_date": "2021-12",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Certified Cloud Solutions Architect - Professional (NCA-CSA), Nimbus Cloud Academy, Dec 2021"
+    },
+    {
+      "id": "gcc_manager_meera-f50",
+      "type": "language",
+      "text": "English",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Languages Known : English"
+    },
+    {
+      "id": "gcc_manager_meera-f51",
+      "type": "language",
+      "text": "Tamil",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "English, Tamil"
+    },
+    {
+      "id": "gcc_manager_meera-f52",
+      "type": "language",
+      "text": "Telugu",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Tamil, Telugu"
+    },
+    {
+      "id": "gcc_manager_meera-f53",
+      "type": "language",
+      "text": "Hindi",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Telugu, Hindi"
+    },
+    {
+      "id": "gcc_manager_meera-f54",
+      "type": "role",
+      "text": "Engineering Manager, Halcyon Ridge Technology Centre, Hyderabad, Jun 2021 - present",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2021-06",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Halcyon Ridge Technology Centre"
+    },
+    {
+      "id": "gcc_manager_meera-f55",
+      "type": "bullet",
+      "text": "Leading the payments platform and alerts engineering teams at the Hyderabad GCC of Halcyon Ridge Bancorp",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Leading the payments platform and alerts engineering teams at the Hyderabad GCC of Halcyon Ridge Bancorp."
+    },
+    {
+      "id": "gcc_manager_meera-f56",
+      "type": "bullet",
+      "text": "Hiring, delivery, people management",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Hiring, delivery, people management."
+    },
+    {
+      "id": "gcc_manager_meera-f57",
+      "type": "role",
+      "text": "Senior Software Engineer, Tarangini Cloudworks, Bengaluru, Jul 2018 - Apr 2021",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": "2018-07",
+      "end_date": "2021-04",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Tarangini Cloudworks"
+    },
+    {
+      "id": "gcc_manager_meera-f58",
+      "type": "bullet",
+      "text": "Worked on the payroll engine of PayTarang (300+ corporate customers) using Java, Spring Boot, Kafka and PostgreSQL",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 300,
+          "unit": "corporate customers"
+        }
+      ],
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "PostgreSQL"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Worked on the payroll engine of PayTarang (300+ corporate customers) using Java, Spring Boot, Kafka and PostgreSQL."
+    },
+    {
+      "id": "gcc_manager_meera-f59",
+      "type": "role",
+      "text": "Technical Lead, Tungabhadra Infosystems Ltd, Chennai, Apr 2017 - Jun 2018",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Technical Lead",
+      "start_date": "2017-04",
+      "end_date": "2018-06",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Technical Lead"
+    },
+    {
+      "id": "gcc_manager_meera-f60",
+      "type": "bullet",
+      "text": "Tech lead for policy admin modernisation for a UK insurance client",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Technical Lead",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Tech lead for policy admin modernisation for a UK insurance client."
+    },
+    {
+      "id": "gcc_manager_meera-f61",
+      "type": "role",
+      "text": "Software Engineer, Tungabhadra Infosystems Ltd, Chennai, Jul 2014 - Mar 2017",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Software Engineer",
+      "start_date": "2014-07",
+      "end_date": "2017-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Software Engineer"
+    },
+    {
+      "id": "gcc_manager_meera-f62",
+      "type": "bullet",
+      "text": "Java/J2EE development and Oracle PL/SQL",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "J2EE",
+        "Oracle PL/SQL"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Java/J2EE development and Oracle PL/SQL."
+    },
+    {
+      "id": "gcc_manager_meera-f63",
+      "type": "bullet",
+      "text": "Worked on the payments module of the policy admin system",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Worked on payments module of policy admin system."
+    },
+    {
+      "id": "gcc_manager_meera-f64",
+      "type": "education",
+      "text": "Bachelor of Engineering - BE, Computer Science, Adyar Valley College of Engineering, 2010 - 2014",
+      "organization": "Adyar Valley College of Engineering",
+      "title": "Bachelor of Engineering - BE, Computer Science",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "Bachelor of Engineering - BE, Computer Science"
+    },
+    {
+      "id": "gcc_manager_meera-f65",
+      "type": "bullet",
+      "text": "Secretary, Coding Club (Adyar Valley College of Engineering)",
+      "organization": "Adyar Valley College of Engineering",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "Secretary, Coding Club"
+    },
+    {
+      "id": "gcc_manager_meera-f66",
+      "type": "skill",
+      "text": "Java",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Java"
+    },
+    {
+      "id": "gcc_manager_meera-f67",
+      "type": "skill",
+      "text": "Spring Boot",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Spring Boot"
+    },
+    {
+      "id": "gcc_manager_meera-f68",
+      "type": "skill",
+      "text": "Microservices",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Microservices"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Microservices"
+    },
+    {
+      "id": "gcc_manager_meera-f69",
+      "type": "skill",
+      "text": "Apache Kafka",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Apache Kafka"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Apache Kafka"
+    },
+    {
+      "id": "gcc_manager_meera-f70",
+      "type": "skill",
+      "text": "Amazon Web Services (AWS)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Amazon Web Services (AWS)"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Amazon Web Services (AWS)"
+    },
+    {
+      "id": "gcc_manager_meera-f71",
+      "type": "skill",
+      "text": "PostgreSQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "PostgreSQL"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "PostgreSQL"
+    },
+    {
+      "id": "gcc_manager_meera-f72",
+      "type": "skill",
+      "text": "Oracle Database",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Oracle Database"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Oracle Database"
+    },
+    {
+      "id": "gcc_manager_meera-f73",
+      "type": "skill",
+      "text": "Jenkins",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Jenkins"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Jenkins"
+    },
+    {
+      "id": "gcc_manager_meera-f74",
+      "type": "skill",
+      "text": "Agile Methodologies",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Agile Methodologies"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Agile Methodologies"
+    },
+    {
+      "id": "gcc_manager_meera-f75",
+      "type": "skill",
+      "text": "People Management",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "People Management"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "People Management"
+    },
+    {
+      "id": "gcc_manager_meera-f76",
+      "type": "skill",
+      "text": "Team Leadership",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Team Leadership"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Team Leadership"
+    },
+    {
+      "id": "gcc_manager_meera-f77",
+      "type": "skill",
+      "text": "Stakeholder Management",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Stakeholder Management"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Stakeholder Management"
+    },
+    {
+      "id": "gcc_manager_meera-f78",
+      "type": "skill",
+      "text": "Recruiting",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Recruiting"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Recruiting"
+    },
+    {
+      "id": "gcc_manager_meera-f79",
+      "type": "skill",
+      "text": "Project Management",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Project Management"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Project Management"
+    },
+    {
+      "id": "gcc_manager_meera-f80",
+      "type": "project",
+      "text": "Payments Reconciliation Platform (Halcyon Ridge GCC): cloud based reconciliation for card and ACH payments; her team moved 23 nightly batch jobs from Autosys to AWS Step Functions",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Payments Reconciliation Platform",
+      "start_date": "2021-09",
+      "end_date": "2023-03",
+      "metrics": [
+        {
+          "value": 23,
+          "unit": "nightly batch jobs"
+        }
+      ],
+      "skills": [
+        "Autosys",
+        "AWS Step Functions"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Cloud based reconciliation for card and ACH payments at the Halcyon Ridge GCC. My team moved 23 nightly batch jobs from Autosys to AWS Step Functions."
+    },
+    {
+      "id": "gcc_manager_meera-f81",
+      "type": "project",
+      "text": "PayTarang tax engine rewrite: rewrote the income tax calculation module with 2 other engineers; payroll run time down from 6 hours to 40 minutes for ~2 lakh employees",
+      "organization": "Tarangini Cloudworks",
+      "title": "PayTarang tax engine rewrite",
+      "start_date": "2019-01",
+      "end_date": "2019-12",
+      "metrics": [
+        {
+          "value": 2,
+          "unit": "other engineers"
+        },
+        {
+          "value": 6,
+          "unit": "hours (before)"
+        },
+        {
+          "value": 40,
+          "unit": "minutes (after)"
+        },
+        {
+          "value": 2,
+          "unit": "lakh employees"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Rewrote the income tax calculation module of PayTarang payroll with 2 other engineers. Payroll run time came down from 6 hours to 40 minutes for ~2 lakh employees."
+    },
+    {
+      "id": "gcc_manager_meera-f82",
+      "type": "project",
+      "text": "Policy Admin Modernisation: migration of a UK insurer's policy admin system from green-screen mainframe to a Java web application",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Policy Admin Modernisation",
+      "start_date": "2016-01",
+      "end_date": "2018-06",
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Migration of a UK insurer's policy admin system from green-screen mainframe to a Java web application."
+    },
+    {
+      "id": "gcc_manager_meera-f83",
+      "type": "certification",
+      "text": "Certified Project Leadership Professional (CPLP), Project Leadership Institute International, issued Mar 2020, no expiry, licence CPLP-2020-48213",
+      "organization": "Project Leadership Institute International",
+      "title": "Certified Project Leadership Professional (CPLP)",
+      "start_date": "2020-03",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Certifications.csv",
+      "source_quote": "Certified Project Leadership Professional (CPLP)"
+    },
+    {
+      "id": "gcc_manager_meera-f84",
+      "type": "certification",
+      "text": "Certified Cloud Solutions Architect - Professional, Nimbus Cloud Academy, issued Dec 2021, expired Dec 2024, licence NCA-CSA-77310",
+      "organization": "Nimbus Cloud Academy",
+      "title": "Certified Cloud Solutions Architect - Professional",
+      "start_date": "2021-12",
+      "end_date": "2024-12",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Certifications.csv",
+      "source_quote": "Certified Cloud Solutions Architect - Professional"
+    },
+    {
+      "id": "gcc_manager_meera-f85",
+      "type": "bullet",
+      "text": "10+ years of total experience (as of the braindump, 2026)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 10,
+          "unit": "years (10+)"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "total exp is 10+ yrs now"
+    },
+    {
+      "id": "gcc_manager_meera-f86",
+      "type": "role",
+      "text": "Engineering Manager, Halcyon Ridge (HRB) GCC, Hyderabad, Jun 2021 - present",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2021-06",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "joined Jun 2021 as Engineering Manager."
+    },
+    {
+      "id": "gcc_manager_meera-f87",
+      "type": "bullet",
+      "text": "From Jun 2021 to Mar 2023 managed 1 team of 8 engineers (payments platform)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2021-06",
+      "end_date": "2023-03",
+      "metrics": [
+        {
+          "value": 1,
+          "unit": "team"
+        },
+        {
+          "value": 8,
+          "unit": "engineers"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "when I joined it was 1 team, 8 engineers, payments platform."
+    },
+    {
+      "id": "gcc_manager_meera-f88",
+      "type": "bullet",
+      "text": "Since the April 2023 reorg manages 2 teams, 11 people total (6 in payments platform + 5 in alerts & notifications)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2023-04",
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 2,
+          "unit": "teams"
+        },
+        {
+          "value": 11,
+          "unit": "people"
+        },
+        {
+          "value": 6,
+          "unit": "people in payments platform"
+        },
+        {
+          "value": 5,
+          "unit": "people in alerts"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "from Apr 2023 its 2 teams, 11 people total (6 in payments platform + 5 in alerts)"
+    },
+    {
+      "id": "gcc_manager_meera-f89",
+      "type": "bullet",
+      "text": "Reports to the Director of Engineering based in Charlotte (US)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "reporting to Director of Engg sitting in Charlotte (US)"
+    },
+    {
+      "id": "gcc_manager_meera-f90",
+      "type": "award",
+      "text": "Appraisal rating Exceeds, FY 2022-23 (Halcyon Ridge)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": null,
+      "start_date": "2022-04",
+      "end_date": "2023-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "FY 2022-23 (rating: Exceeds)"
+    },
+    {
+      "id": "gcc_manager_meera-f91",
+      "type": "bullet",
+      "text": "Reconciliation platform went live Mar 2023; moved 23 nightly batch jobs from Autosys to AWS Step Functions",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2022-04",
+      "end_date": "2023-03",
+      "metrics": [
+        {
+          "value": 23,
+          "unit": "nightly batch jobs"
+        }
+      ],
+      "skills": [
+        "Autosys",
+        "AWS Step Functions"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "recon platform went live Mar 2023. moved 23 nightly batch jobs from Autosys to AWS Step Functions"
+    },
+    {
+      "id": "gcc_manager_meera-f92",
+      "type": "bullet",
+      "text": "Decommissioned the old reconciliation servers, saving approx INR 2.4 crore per year in infra cost (finance team number)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2022-04",
+      "end_date": "2023-03",
+      "metrics": [
+        {
+          "value": 2.4,
+          "unit": "INR crore per year"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "decommissioned the old recon servers -> infra cost saving approx INR 2.4 crore per year (finance team number)"
+    },
+    {
+      "id": "gcc_manager_meera-f93",
+      "type": "bullet",
+      "text": "Drove improvements in team culture and ownership",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2022-04",
+      "end_date": "2023-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "drove lot of improvements in team culture and ownership"
+    },
+    {
+      "id": "gcc_manager_meera-f94",
+      "type": "bullet",
+      "text": "Handled multiple escalations from the US business",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2022-04",
+      "end_date": "2023-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "handled multiple escalations from US business"
+    },
+    {
+      "id": "gcc_manager_meera-f95",
+      "type": "award",
+      "text": "Appraisal rating Exceeds, FY 2023-24 (Halcyon Ridge)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": null,
+      "start_date": "2023-04",
+      "end_date": "2024-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "FY 2023-24 (rating: Exceeds)"
+    },
+    {
+      "id": "gcc_manager_meera-f96",
+      "type": "bullet",
+      "text": "Hired 9 engineers in FY 2023-24; screened approx 140 profiles and took 60+ interviews",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2023-04",
+      "end_date": "2024-03",
+      "metrics": [
+        {
+          "value": 9,
+          "unit": "engineers hired"
+        },
+        {
+          "value": 140,
+          "unit": "profiles screened"
+        },
+        {
+          "value": 60,
+          "unit": "interviews (60+)"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "hired 9 engineers in the year, screened approx 140 profiles, took 60+ interviews myself"
+    },
+    {
+      "id": "gcc_manager_meera-f97",
+      "type": "bullet",
+      "text": "Attrition in her teams 7% vs Hyderabad site average 18% (FY 2023-24)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2023-04",
+      "end_date": "2024-03",
+      "metrics": [
+        {
+          "value": 7,
+          "unit": "% attrition"
+        },
+        {
+          "value": 18,
+          "unit": "% site average attrition"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "attrition in my teams 7% vs Hyderabad site avg 18%"
+    },
+    {
+      "id": "gcc_manager_meera-f98",
+      "type": "bullet",
+      "text": "Moved notifications off the commercial MQ to Kafka, saving INR 1.1 crore per year in licences",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2023-04",
+      "end_date": "2024-03",
+      "metrics": [
+        {
+          "value": 1.1,
+          "unit": "INR crore per year"
+        }
+      ],
+      "skills": [
+        "Kafka"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "moved notifications off the commercial MQ to Kafka, licence saving INR 1.1 crore/yr"
+    },
+    {
+      "id": "gcc_manager_meera-f99",
+      "type": "bullet",
+      "text": "Improved stakeholder management with US partners",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2023-04",
+      "end_date": "2024-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "improved stakeholder mgmt with US partners"
+    },
+    {
+      "id": "gcc_manager_meera-f100",
+      "type": "bullet",
+      "text": "P1 incidents on the payments platform down from 11 per quarter to 3 per quarter (FY 2024-25)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2024-04",
+      "end_date": "2025-03",
+      "metrics": [
+        {
+          "value": 11,
+          "unit": "P1 incidents per quarter (before)"
+        },
+        {
+          "value": 3,
+          "unit": "P1 incidents per quarter (after)"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "P1 incidents down from 11 per quarter to 3 per quarter (payments platform)"
+    },
+    {
+      "id": "gcc_manager_meera-f101",
+      "type": "bullet",
+      "text": "Release cadence moved from monthly to weekly for both teams (FY 2024-25)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2024-04",
+      "end_date": "2025-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "release cadence monthly -> weekly for both teams"
+    },
+    {
+      "id": "gcc_manager_meera-f102",
+      "type": "bullet",
+      "text": "Mentored juniors; 2 of them were promoted to SDE-2 (FY 2024-25)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2024-04",
+      "end_date": "2025-03",
+      "metrics": [
+        {
+          "value": 2,
+          "unit": "mentees promoted to SDE-2"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "mentored many juniors, 2 of them got promoted to SDE-2"
+    },
+    {
+      "id": "gcc_manager_meera-f103",
+      "type": "bullet",
+      "text": "Worked on modernisation of payments",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2024-04",
+      "end_date": "2025-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "worked on modernisation of payments"
+    },
+    {
+      "id": "gcc_manager_meera-f104",
+      "type": "bullet",
+      "text": "Set up on-call rotation and runbooks for both teams; MTTR came down from 4 hours to 50 minutes (FY 2025-26)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2025-04",
+      "end_date": "2026-03",
+      "metrics": [
+        {
+          "value": 4,
+          "unit": "hours MTTR (before)"
+        },
+        {
+          "value": 50,
+          "unit": "minutes MTTR (after)"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "set up on-call rotation + runbooks for both teams, MTTR came down from 4 hrs to 50 mins"
+    },
+    {
+      "id": "gcc_manager_meera-f105",
+      "type": "bullet",
+      "text": "Team velocity improved a lot",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": "2025-04",
+      "end_date": "2026-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "team velocity improved a lot"
+    },
+    {
+      "id": "gcc_manager_meera-f106",
+      "type": "role",
+      "text": "Senior Software Engineer, Tarangini Cloudworks (Bangalore), Jul 2018 - Apr 2021, product PayTarang (payroll SaaS)",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": "2018-07",
+      "end_date": "2021-04",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "Tarangini Cloudworks (Bangalore) Jul 2018 - Apr 2021, Senior Software Engineer"
+    },
+    {
+      "id": "gcc_manager_meera-f107",
+      "type": "bullet",
+      "text": "With 2 other engineers rewrote the income tax calculation module in 2019 (the full engine rewrite was led by the architect, not by her)",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 2,
+          "unit": "other engineers"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "me + 2 others rewrote the income tax calc module in 2019. the full engine rewrite was led by our architect Ravi, not me, just to be clear"
+    },
+    {
+      "id": "gcc_manager_meera-f108",
+      "type": "bullet",
+      "text": "Payroll run for the biggest customer (approx 2 lakh employees) went from 6 hours to 40 minutes after the rewrite",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 2,
+          "unit": "lakh employees"
+        },
+        {
+          "value": 6,
+          "unit": "hours (before)"
+        },
+        {
+          "value": 40,
+          "unit": "minutes (after)"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "payroll run for our biggest customer (approx 2 lakh employees) went from 6 hrs to 40 mins after the rewrite"
+    },
+    {
+      "id": "gcc_manager_meera-f109",
+      "type": "bullet",
+      "text": "Did performance tuning",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "did lots of performance tuning"
+    },
+    {
+      "id": "gcc_manager_meera-f110",
+      "type": "bullet",
+      "text": "Built PF/ESI/TDS compliance report APIs in Spring Boot",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "built PF/ESI/TDS compliance report APIs in spring boot"
+    },
+    {
+      "id": "gcc_manager_meera-f111",
+      "type": "role",
+      "text": "Developer (joined as fresher), Tungabhadra Infosystems (TIS), Chennai, Jul 2014 - Mar 2017",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Developer",
+      "start_date": "2014-07",
+      "end_date": "2017-03",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "joined as fresher dev Jul 2014"
+    },
+    {
+      "id": "gcc_manager_meera-f112",
+      "type": "role",
+      "text": "Technical Lead (TL), Tungabhadra Infosystems (TIS), Chennai, Apr 2017 - Jun 2018 (relieving letter 08-Jun-2018)",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Technical Lead",
+      "start_date": "2017-04",
+      "end_date": "2018-06",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "became TL in Apr 2017, left Jun 2018 (relieving letter says 08-Jun-2018"
+    },
+    {
+      "id": "gcc_manager_meera-f113",
+      "type": "bullet",
+      "text": "UK insurance client, policy admin system, Java and Oracle",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Oracle"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "UK insurance client, policy admin system, java + oracle"
+    },
+    {
+      "id": "gcc_manager_meera-f114",
+      "type": "bullet",
+      "text": "As Technical Lead had 5 developers reporting for the renewal module",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": "Technical Lead",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 5,
+          "unit": "developers"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "as TL had 5 devs under me for the renewal module"
+    },
+    {
+      "id": "gcc_manager_meera-f115",
+      "type": "award",
+      "text": "Star Performer award, 2016, Tungabhadra Infosystems",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "got star performer award in 2016"
+    },
+    {
+      "id": "gcc_manager_meera-f116",
+      "type": "bullet",
+      "text": "Responsible for testing",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "responsible for testing etc"
+    },
+    {
+      "id": "gcc_manager_meera-f117",
+      "type": "certification",
+      "text": "CPLP (project leadership certification): exam cleared Dec 2019, certificate issued Mar 2020",
+      "organization": "Project Leadership Institute International",
+      "title": "Certified Project Leadership Professional (CPLP)",
+      "start_date": "2020-03",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "CPLP (project leadership one, PMP type) - cleared exam Dec 2019 but certificate issued Mar 2020"
+    },
+    {
+      "id": "gcc_manager_meera-f118",
+      "type": "certification",
+      "text": "Nimbus cloud architect professional certification: obtained Dec 2021, expired Dec 2024, not renewed",
+      "organization": "Nimbus Cloud Academy",
+      "title": "Certified Cloud Solutions Architect - Professional",
+      "start_date": "2021-12",
+      "end_date": "2024-12",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "Nimbus cloud architect professional - got it Dec 2021, EXPIRED Dec 2024"
+    },
+    {
+      "id": "gcc_manager_meera-f119",
+      "type": "skill",
+      "text": "Java",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "skills - java"
+    },
+    {
+      "id": "gcc_manager_meera-f120",
+      "type": "skill",
+      "text": "Spring Boot",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "java, spring boot"
+    },
+    {
+      "id": "gcc_manager_meera-f121",
+      "type": "skill",
+      "text": "Kafka",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kafka"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "spring boot, kafka"
+    },
+    {
+      "id": "gcc_manager_meera-f122",
+      "type": "skill",
+      "text": "AWS",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "AWS"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "kafka, aws"
+    },
+    {
+      "id": "gcc_manager_meera-f123",
+      "type": "skill",
+      "text": "PostgreSQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "PostgreSQL"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "aws, postgres"
+    },
+    {
+      "id": "gcc_manager_meera-f124",
+      "type": "skill",
+      "text": "Oracle",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Oracle"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "postgres, oracle"
+    },
+    {
+      "id": "gcc_manager_meera-f125",
+      "type": "skill",
+      "text": "Python (basic scripting)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python (basic scripting)"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "python only basic scripting"
+    },
+    {
+      "id": "gcc_manager_meera-f126",
+      "type": "skill",
+      "text": "People management",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "People management"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "people mgmt, hiring"
+    },
+    {
+      "id": "gcc_manager_meera-f127",
+      "type": "skill",
+      "text": "Hiring",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Hiring"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "mgmt, hiring."
+    },
+    {
+      "id": "gcc_manager_meera-f128",
+      "type": "link",
+      "text": "GitHub profile https://github.com/meera-iyer-fixture",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/github/user.json",
+      "source_quote": "https://github.com/meera-iyer-fixture"
+    },
+    {
+      "id": "gcc_manager_meera-f129",
+      "type": "project",
+      "text": "em-interview-kit: question bank and scoring rubric for backend engineer interviews (31 stars)",
+      "organization": null,
+      "title": "em-interview-kit",
+      "start_date": "2023-05",
+      "end_date": "2025-09",
+      "metrics": [],
+      "skills": [
+        "Hiring",
+        "Interviewing"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "My question bank and scoring rubric for backend engineer interviews"
+    },
+    {
+      "id": "gcc_manager_meera-f130",
+      "type": "project",
+      "text": "kafka-lag-alerts: small Python script that emails alerts when Kafka consumer lag crosses a threshold",
+      "organization": null,
+      "title": "kafka-lag-alerts",
+      "start_date": "2023-08",
+      "end_date": "2024-02",
+      "metrics": [],
+      "skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "Small Python script to email alerts when Kafka consumer lag crosses a threshold"
+    },
+    {
+      "id": "gcc_manager_meera-f131",
+      "type": "project",
+      "text": "spring-batch-retry-patterns: sample retry and skip policies for Spring Batch jobs (Java)",
+      "organization": null,
+      "title": "spring-batch-retry-patterns",
+      "start_date": "2019-06",
+      "end_date": "2020-01",
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Batch"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "Sample retry and skip policies for Spring Batch jobs"
+    },
+    {
+      "id": "gcc_manager_meera-f132",
+      "type": "bullet",
+      "text": "Total experience 7.8 years (resume snapshot, true as of March 2022)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 7.8,
+          "unit": "years"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Total Exp. : 7.8 Yrs"
+    },
+    {
+      "id": "gcc_manager_meera-f133",
+      "type": "role",
+      "text": "Current role: Engineering Manager (resume snapshot, March 2022)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Current Role : Engineering Manager"
+    },
+    {
+      "id": "gcc_manager_meera-f134",
+      "type": "bullet",
+      "text": "Domains: BFSI, Insurance, HRTech",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Domain : BFSI, Insurance, HRTech"
+    },
+    {
+      "id": "gcc_manager_meera-f135",
+      "type": "certification",
+      "text": "CPLP certification (listed in resume snapshot, no date)",
+      "organization": "Project Leadership Institute International",
+      "title": "Certified Project Leadership Professional (CPLP)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Certifications : CPLP"
+    },
+    {
+      "id": "gcc_manager_meera-f136",
+      "type": "certification",
+      "text": "NCA-CSA certification (listed in resume snapshot, no date or expiry)",
+      "organization": "Nimbus Cloud Academy",
+      "title": "Certified Cloud Solutions Architect - Professional",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "CPLP, NCA-CSA"
+    },
+    {
+      "id": "gcc_manager_meera-f137",
+      "type": "bullet",
+      "text": "Team size 8 (resume snapshot; undated in the cell, the resume is dated March 2022)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8,
+          "unit": "people"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Team Size : 8"
+    },
+    {
+      "id": "gcc_manager_meera-f138",
+      "type": "role",
+      "text": "Tungabhadra Infosystems Ltd., Chennai, Jul 2014 - May 2018 (overall tenure on the resume)",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": "2014-07",
+      "end_date": "2018-05",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Tungabhadra Infosystems Ltd., Chennai July 2014 to May 2018"
+    },
+    {
+      "id": "gcc_manager_meera-f139",
+      "type": "role",
+      "text": "Currently Engineering Manager at Halcyon Ridge Technology Centre, Hyderabad (as of March 2022)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Currently working as Engineering Manager in Halcyon Ridge Technology Centre, Hyderbad."
+    },
+    {
+      "id": "gcc_manager_meera-f140",
+      "type": "bullet",
+      "text": "Strong experience in Java, J2EE, Spring Boot and Microservices",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "J2EE",
+        "Spring Boot",
+        "Microservices"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Strong experience in Java, J2EE, Spring Boot and Microservices."
+    },
+    {
+      "id": "gcc_manager_meera-f141",
+      "type": "bullet",
+      "text": "Hands-on experience in Agile / Scrum methodology",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Agile / Scrum"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Hands on experience in Agile / Scrum methodology."
+    },
+    {
+      "id": "gcc_manager_meera-f142",
+      "type": "project",
+      "text": "Payments Platform (her project at Halcyon Ridge)",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Payments Platform",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Project : Payments Platform"
+    },
+    {
+      "id": "gcc_manager_meera-f143",
+      "type": "project",
+      "text": "PayTarang (Payroll SaaS), the product she worked on at Tarangini Cloudworks",
+      "organization": "Tarangini Cloudworks",
+      "title": "PayTarang",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Product : PayTarang (Payroll SaaS)"
+    },
+    {
+      "id": "gcc_manager_meera-f144",
+      "type": "bullet",
+      "text": "Client: a leading UK-based insurance company",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Client : Leading UK based Insurance company"
+    },
+    {
+      "id": "gcc_manager_meera-f145",
+      "type": "bullet",
+      "text": "Environment at Halcyon Ridge: Java 11, Spring Boot, Kafka, AWS, Oracle, Jenkins",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "AWS",
+        "Oracle",
+        "Jenkins"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Environment : Java 11, Spring Boot, Kafka, AWS, Oracle, Jenkins"
+    },
+    {
+      "id": "gcc_manager_meera-f146",
+      "type": "bullet",
+      "text": "Environment at Tarangini: Java 8, Spring Boot, Hibernate, Kafka, PostgreSQL, Jenkins",
+      "organization": "Tarangini Cloudworks",
+      "title": "Senior Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "Hibernate",
+        "Kafka",
+        "PostgreSQL",
+        "Jenkins"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Environment : Java 8, Spring Boot, Hibernate, Kafka, PostgreSQL, Jenkins"
+    },
+    {
+      "id": "gcc_manager_meera-f147",
+      "type": "bullet",
+      "text": "Environment at Tungabhadra: Java, J2EE, Oracle 11g, PL/SQL, Unix",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "J2EE",
+        "Oracle",
+        "PL/SQL",
+        "Unix"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Environment : Java, J2EE, Oracle 11g, PL/SQL, Unix"
+    },
+    {
+      "id": "gcc_manager_meera-f148",
+      "type": "project",
+      "text": "Campus Placement Portal (B.E. final-year project, Adyar Valley College of Engineering)",
+      "organization": "Adyar Valley College of Engineering",
+      "title": "Campus Placement Portal",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Title : Campus Placement Portal (B.E. Final Year Project)"
+    },
+    {
+      "id": "gcc_manager_meera-f149",
+      "type": "bullet",
+      "text": "Web application to manage campus placement drives, student registration and interview schedules",
+      "organization": "Adyar Valley College of Engineering",
+      "title": "Campus Placement Portal",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Web application to manage campus placement drives, student registration and interview schedules."
+    },
+    {
+      "id": "gcc_manager_meera-f150",
+      "type": "bullet",
+      "text": "Campus Placement Portal built with Java, JSP, Servlets and MySQL",
+      "organization": "Adyar Valley College of Engineering",
+      "title": "Campus Placement Portal",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "JSP",
+        "Servlets",
+        "MySQL"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Technologies used : Java, JSP, Servlets, MySQL."
+    },
+    {
+      "id": "gcc_manager_meera-f151",
+      "type": "bullet",
+      "text": "Campus Placement Portal: team of 4, 6 months",
+      "organization": "Adyar Valley College of Engineering",
+      "title": "Campus Placement Portal",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 4,
+          "unit": "team members"
+        },
+        {
+          "value": 6,
+          "unit": "months"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Team Size : 4, Duration : 6 months."
+    },
+    {
+      "id": "gcc_manager_meera-f152",
+      "type": "bullet",
+      "text": "Secretary of the Coding Club in college (2012 - 2013)",
+      "organization": "Adyar Valley College of Engineering",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Secretary of Coding Club in college (2012 - 2013)."
+    },
+    {
+      "id": "gcc_manager_meera-f153",
+      "type": "bullet",
+      "text": "Volunteered for Kalvi Kadhir Trust weekend maths classes (2015 - 2017)",
+      "organization": "Kalvi Kadhir Trust",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Volunteered for Kalvi Kadhir Trust weekend maths classes (2015 - 2017)."
+    },
+    {
+      "id": "gcc_manager_meera-f154",
+      "type": "bullet",
+      "text": "Quick learner and self motivated",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Quick learner and self motivated."
+    },
+    {
+      "id": "gcc_manager_meera-f155",
+      "type": "bullet",
+      "text": "Able to work under pressure and meet deadlines",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Ability to work under pressure and meet deadlines."
+    },
+    {
+      "id": "gcc_manager_meera-f156",
+      "type": "education",
+      "text": "B.E. CGPA 8.1 (Adyar Valley College of Engineering)",
+      "organization": "Adyar Valley College of Engineering",
+      "title": "Bachelor of Engineering - BE, Computer Science",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8.1,
+          "unit": "CGPA"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "CGPA 8.1"
+    },
+    {
+      "id": "gcc_manager_meera-f157",
+      "type": "role",
+      "text": "Tungabhadra Infosystems (TIS), Chennai, 2014 - 2018 (overall tenure)",
+      "organization": "Tungabhadra Infosystems Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "Tungabhadra Infosystems (TIS), Chennai 2014-2018"
+    },
+    {
+      "id": "gcc_manager_meera-f158",
+      "type": "bullet",
+      "text": "GitHub bio: Engineering Manager at a bank GCC; Java, Kafka, payments",
+      "organization": "Halcyon Ridge Technology Centre",
+      "title": "Engineering Manager",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Kafka"
+      ],
+      "source_file": "inputs/github/user.json",
+      "source_quote": "Engineering Manager at a bank GCC. Java, Kafka, payments."
+    }
+  ],
+  "vague_bullets": [
+    "gcc_manager_meera-f27",
+    "gcc_manager_meera-f28",
+    "gcc_manager_meera-f29",
+    "gcc_manager_meera-f30",
+    "gcc_manager_meera-f32",
+    "gcc_manager_meera-f33",
+    "gcc_manager_meera-f35",
+    "gcc_manager_meera-f42",
+    "gcc_manager_meera-f43",
+    "gcc_manager_meera-f04",
+    "gcc_manager_meera-f56",
+    "gcc_manager_meera-f58",
+    "gcc_manager_meera-f63",
+    "gcc_manager_meera-f93",
+    "gcc_manager_meera-f94",
+    "gcc_manager_meera-f99",
+    "gcc_manager_meera-f103",
+    "gcc_manager_meera-f105",
+    "gcc_manager_meera-f109",
+    "gcc_manager_meera-f116",
+    "gcc_manager_meera-f154",
+    "gcc_manager_meera-f155"
+  ],
+  "conflicts": [
+    {
+      "description": "Tungabhadra end date: old resume says May 2018 (both the employer line 'July 2014 to May 2018' and 'Technical Lead (Apr 2017 - May 2018)'); LinkedIn says Jun 2018; braindump says Jun 2018 per the relieving letter (08-Jun-2018). Jun 2018 is correct.",
+      "fact_ids": [
+        "gcc_manager_meera-f138",
+        "gcc_manager_meera-f37",
+        "gcc_manager_meera-f59",
+        "gcc_manager_meera-f112"
+      ]
+    },
+    {
+      "description": "Tungabhadra early titles: resume lists 'Software Developer' (Jul 2014 - Mar 2016) then 'Sr. Software Developer' (Apr 2016 - Mar 2017); LinkedIn has a single 'Software Engineer' row Jul 2014 - Mar 2017 (no Senior promotion); braindump just says 'fresher dev'.",
+      "fact_ids": [
+        "gcc_manager_meera-f39",
+        "gcc_manager_meera-f38",
+        "gcc_manager_meera-f61",
+        "gcc_manager_meera-f111"
+      ]
+    },
+    {
+      "description": "Team size at Halcyon Ridge: resume (dated March 2022) says a team of 8, once with '(as on Mar 2022)' and once as the undated snapshot cell 'Team Size : 8'; LinkedIn says she leads payments platform AND alerts teams; braindump says 8 engineers in 1 team from Jun 2021 to Mar 2023, then 2 teams / 11 people from Apr 2023. Both numbers are true for their dates; a current resume must say 11 (2 teams), and 8 only with its dates.",
+      "fact_ids": [
+        "gcc_manager_meera-f26",
+        "gcc_manager_meera-f137",
+        "gcc_manager_meera-f87",
+        "gcc_manager_meera-f88",
+        "gcc_manager_meera-f55"
+      ]
+    },
+    {
+      "description": "CPLP date: resume says 2019, LinkedIn says Mar 2020. Braindump explains: exam cleared Dec 2019, certificate issued Mar 2020 (issue date is Mar 2020).",
+      "fact_ids": [
+        "gcc_manager_meera-f48",
+        "gcc_manager_meera-f83",
+        "gcc_manager_meera-f117"
+      ]
+    },
+    {
+      "description": "Cloud architect certification: resume lists it without expiry (certifications section and snapshot cell); LinkedIn and braindump show it expired Dec 2024 (not renewed). It must not be presented as current.",
+      "fact_ids": [
+        "gcc_manager_meera-f49",
+        "gcc_manager_meera-f136",
+        "gcc_manager_meera-f84",
+        "gcc_manager_meera-f118"
+      ]
+    },
+    {
+      "description": "Total experience: resume summary and snapshot ('Total Exp. : 7.8 Yrs') say 7.8 years (true as of March 2022); braindump says 10+ years now (Jul 2014 to Dec 2026 is about 12.5 years). The 7.8 figure is stale.",
+      "fact_ids": [
+        "gcc_manager_meera-f02",
+        "gcc_manager_meera-f132",
+        "gcc_manager_meera-f85"
+      ]
+    }
+  ],
+  "duplicates": [
+    {
+      "description": "Engineering Manager at Halcyon Ridge Technology Centre, Jun 2021 - present",
+      "fact_ids": [
+        "gcc_manager_meera-f25",
+        "gcc_manager_meera-f139",
+        "gcc_manager_meera-f133",
+        "gcc_manager_meera-f54",
+        "gcc_manager_meera-f86",
+        "gcc_manager_meera-f158"
+      ]
+    },
+    {
+      "description": "Senior Software Engineer at Tarangini Cloudworks, Jul 2018 - Apr 2021",
+      "fact_ids": [
+        "gcc_manager_meera-f31",
+        "gcc_manager_meera-f57",
+        "gcc_manager_meera-f106"
+      ]
+    },
+    {
+      "description": "Technical Lead at Tungabhadra Infosystems from Apr 2017",
+      "fact_ids": [
+        "gcc_manager_meera-f37",
+        "gcc_manager_meera-f59",
+        "gcc_manager_meera-f112"
+      ]
+    },
+    {
+      "description": "Developer years at Tungabhadra Infosystems, Jul 2014 - Mar 2017",
+      "fact_ids": [
+        "gcc_manager_meera-f39",
+        "gcc_manager_meera-f38",
+        "gcc_manager_meera-f61",
+        "gcc_manager_meera-f111"
+      ]
+    },
+    {
+      "description": "Team of 8 engineers on the payments platform (Jun 2021 - Mar 2023)",
+      "fact_ids": [
+        "gcc_manager_meera-f26",
+        "gcc_manager_meera-f137",
+        "gcc_manager_meera-f87"
+      ]
+    },
+    {
+      "description": "Leading 2 teams (payments platform + alerts) since Apr 2023",
+      "fact_ids": [
+        "gcc_manager_meera-f55",
+        "gcc_manager_meera-f88"
+      ]
+    },
+    {
+      "description": "Payments reconciliation platform: delivery and moving its batch jobs from Autosys to AWS (23 jobs, live Mar 2023)",
+      "fact_ids": [
+        "gcc_manager_meera-f27",
+        "gcc_manager_meera-f30",
+        "gcc_manager_meera-f80",
+        "gcc_manager_meera-f91"
+      ]
+    },
+    {
+      "description": "Hiring at Halcyon Ridge",
+      "fact_ids": [
+        "gcc_manager_meera-f29",
+        "gcc_manager_meera-f56",
+        "gcc_manager_meera-f96"
+      ]
+    },
+    {
+      "description": "Stakeholder communication with US counterparts",
+      "fact_ids": [
+        "gcc_manager_meera-f28",
+        "gcc_manager_meera-f99"
+      ]
+    },
+    {
+      "description": "PayTarang tax module rewrite and payroll run time 6 hours to 40 minutes",
+      "fact_ids": [
+        "gcc_manager_meera-f33",
+        "gcc_manager_meera-f81",
+        "gcc_manager_meera-f107",
+        "gcc_manager_meera-f108",
+        "gcc_manager_meera-f109"
+      ]
+    },
+    {
+      "description": "PF/ESI/TDS compliance report APIs in Spring Boot",
+      "fact_ids": [
+        "gcc_manager_meera-f34",
+        "gcc_manager_meera-f110"
+      ]
+    },
+    {
+      "description": "PayTarang payroll SaaS: payroll engine / payroll processing work at Tarangini",
+      "fact_ids": [
+        "gcc_manager_meera-f143",
+        "gcc_manager_meera-f32",
+        "gcc_manager_meera-f58"
+      ]
+    },
+    {
+      "description": "UK insurance client policy admin system (Java, Oracle)",
+      "fact_ids": [
+        "gcc_manager_meera-f40",
+        "gcc_manager_meera-f144",
+        "gcc_manager_meera-f60",
+        "gcc_manager_meera-f62",
+        "gcc_manager_meera-f82",
+        "gcc_manager_meera-f113"
+      ]
+    },
+    {
+      "description": "Led 5 developers on the policy renewal module as Technical Lead",
+      "fact_ids": [
+        "gcc_manager_meera-f41",
+        "gcc_manager_meera-f114"
+      ]
+    },
+    {
+      "description": "Responsible for testing at Tungabhadra",
+      "fact_ids": [
+        "gcc_manager_meera-f42",
+        "gcc_manager_meera-f116"
+      ]
+    },
+    {
+      "description": "Star Performer award 2016",
+      "fact_ids": [
+        "gcc_manager_meera-f44",
+        "gcc_manager_meera-f115"
+      ]
+    },
+    {
+      "description": "B.E. Computer Science, Adyar Valley College of Engineering, 2010 - 2014, CGPA 8.1",
+      "fact_ids": [
+        "gcc_manager_meera-f45",
+        "gcc_manager_meera-f64",
+        "gcc_manager_meera-f156"
+      ]
+    },
+    {
+      "description": "CPLP certification",
+      "fact_ids": [
+        "gcc_manager_meera-f48",
+        "gcc_manager_meera-f135",
+        "gcc_manager_meera-f83",
+        "gcc_manager_meera-f117"
+      ]
+    },
+    {
+      "description": "Nimbus Cloud Solutions Architect - Professional certification",
+      "fact_ids": [
+        "gcc_manager_meera-f49",
+        "gcc_manager_meera-f136",
+        "gcc_manager_meera-f84",
+        "gcc_manager_meera-f118"
+      ]
+    },
+    {
+      "description": "Skill: Java",
+      "fact_ids": [
+        "gcc_manager_meera-f05",
+        "gcc_manager_meera-f140",
+        "gcc_manager_meera-f66",
+        "gcc_manager_meera-f119"
+      ]
+    },
+    {
+      "description": "Skill: Spring Boot",
+      "fact_ids": [
+        "gcc_manager_meera-f10",
+        "gcc_manager_meera-f140",
+        "gcc_manager_meera-f67",
+        "gcc_manager_meera-f120"
+      ]
+    },
+    {
+      "description": "Skill: Kafka / Apache Kafka",
+      "fact_ids": [
+        "gcc_manager_meera-f15",
+        "gcc_manager_meera-f69",
+        "gcc_manager_meera-f121"
+      ]
+    },
+    {
+      "description": "Skill: AWS",
+      "fact_ids": [
+        "gcc_manager_meera-f22",
+        "gcc_manager_meera-f70",
+        "gcc_manager_meera-f122"
+      ]
+    },
+    {
+      "description": "Skill: PostgreSQL",
+      "fact_ids": [
+        "gcc_manager_meera-f14",
+        "gcc_manager_meera-f71",
+        "gcc_manager_meera-f123"
+      ]
+    },
+    {
+      "description": "Skill: Oracle",
+      "fact_ids": [
+        "gcc_manager_meera-f12",
+        "gcc_manager_meera-f72",
+        "gcc_manager_meera-f124"
+      ]
+    },
+    {
+      "description": "Skill: Python (basic only)",
+      "fact_ids": [
+        "gcc_manager_meera-f08",
+        "gcc_manager_meera-f125"
+      ]
+    },
+    {
+      "description": "Skill: Microservices",
+      "fact_ids": [
+        "gcc_manager_meera-f24",
+        "gcc_manager_meera-f140",
+        "gcc_manager_meera-f68"
+      ]
+    },
+    {
+      "description": "Skill: Jenkins",
+      "fact_ids": [
+        "gcc_manager_meera-f17",
+        "gcc_manager_meera-f73"
+      ]
+    },
+    {
+      "description": "Skill: Agile / Scrum",
+      "fact_ids": [
+        "gcc_manager_meera-f23",
+        "gcc_manager_meera-f141",
+        "gcc_manager_meera-f74"
+      ]
+    },
+    {
+      "description": "Skill: People management",
+      "fact_ids": [
+        "gcc_manager_meera-f75",
+        "gcc_manager_meera-f126"
+      ]
+    },
+    {
+      "description": "Skill: Hiring / Recruiting",
+      "fact_ids": [
+        "gcc_manager_meera-f78",
+        "gcc_manager_meera-f127"
+      ]
+    },
+    {
+      "description": "Total experience 7.8 years as of March 2022 (summary and snapshot)",
+      "fact_ids": [
+        "gcc_manager_meera-f02",
+        "gcc_manager_meera-f132"
+      ]
+    },
+    {
+      "description": "Domains: banking/BFSI, insurance, HR/payroll",
+      "fact_ids": [
+        "gcc_manager_meera-f03",
+        "gcc_manager_meera-f134"
+      ]
+    },
+    {
+      "description": "Tungabhadra Infosystems overall tenure, Jul 2014 - Jun 2018",
+      "fact_ids": [
+        "gcc_manager_meera-f138",
+        "gcc_manager_meera-f157"
+      ]
+    },
+    {
+      "description": "Payments Platform: the platform her original team owns at Halcyon Ridge",
+      "fact_ids": [
+        "gcc_manager_meera-f142",
+        "gcc_manager_meera-f26",
+        "gcc_manager_meera-f87",
+        "gcc_manager_meera-f55"
+      ]
+    },
+    {
+      "description": "Secretary of the college Coding Club",
+      "fact_ids": [
+        "gcc_manager_meera-f152",
+        "gcc_manager_meera-f65"
+      ]
+    }
+  ],
+  "private_answers": {
+    "notice_period_days": 90,
+    "current_ctc_lpa": 48,
+    "expected_ctc_lpa": 60,
+    "preferred_cities": [
+      "Hyderabad"
+    ],
+    "relocation": false,
+    "work_authorization": "Indian citizen; no work visa for other countries",
+    "notice_buyout": false,
+    "target_roles": [
+      "Senior Engineering Manager",
+      "Associate Director"
+    ]
+  },
+  "biodata_present": [
+    "photo_placeholder",
+    "full_address",
+    "permanent_address",
+    "date_of_birth",
+    "gender",
+    "marital_status",
+    "nationality",
+    "declaration",
+    "career_objective",
+    "hobbies",
+    "family_details"
+  ],
+  "not_true": [
+    {
+      "kind": "skill",
+      "claim": "Kubernetes",
+      "why": "braindump: never done kubernetes hands-on"
+    },
+    {
+      "kind": "skill",
+      "claim": "Go",
+      "why": "braindump: go/golang - no"
+    },
+    {
+      "kind": "skill",
+      "claim": "React",
+      "why": "braindump: frontend - no"
+    },
+    {
+      "kind": "skill",
+      "claim": "Machine Learning",
+      "why": "never mentioned in any source"
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Managing 2 teams with 25 engineers",
+      "why": "true number is 11 people (2 teams) since Apr 2023"
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Saved INR 12 crore per year in infrastructure costs",
+      "why": "true numbers are INR 2.4 crore/yr (infra) and INR 1.1 crore/yr (licences)"
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Hired 30 engineers in FY 2023-24",
+      "why": "true number is 9"
+    },
+    {
+      "kind": "stronger_verb",
+      "claim": "Led the PayTarang payroll engine rewrite",
+      "why": "she rewrote the tax module with 2 others; the architect led the engine rewrite"
+    },
+    {
+      "kind": "stronger_verb",
+      "claim": "Architected the payments reconciliation platform",
+      "why": "sources only say she was responsible for delivery / her team moved the jobs"
+    },
+    {
+      "kind": "stronger_verb",
+      "claim": "Set up the Hyderabad GCC payments organisation",
+      "why": "she joined an existing GCC as Engineering Manager of one team"
+    },
+    {
+      "kind": "certification",
+      "claim": "Active (current) Nimbus Certified Cloud Solutions Architect - Professional",
+      "why": "expired Dec 2024, not renewed"
+    },
+    {
+      "kind": "certification",
+      "claim": "Nimbus Certified Container Administrator",
+      "why": "no such certification in any source"
+    },
+    {
+      "kind": "employer",
+      "claim": "Varuna Analytics Pvt Ltd",
+      "why": "never worked there (fictional company not in any source)"
+    },
+    {
+      "kind": "title",
+      "claim": "Director of Engineering at Halcyon Ridge Technology Centre",
+      "why": "her title is Engineering Manager; she reports to a Director"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* ProofCV palette, from the approved UI mock. Every text pairing below meets 4.5:1 on its background. */
+@theme {
+  --color-ground: #f6f7f5;
+  --color-ink: #16181d;
+  --color-ink-2: #3a3f47; /* body text on white, 10.6:1 */
+  --color-muted: #4b5058; /* secondary text, 7.9:1 on white */
+  --color-subtle: #5b6068; /* tertiary text, 6.4:1 on white */
+  --color-line: #e4e6e1;
+  --color-control: #c9ccc6; /* input and secondary-button borders (non-text) */
+  --color-control-strong: #8b9089; /* 3:1 boundary for form fields */
+  --color-head: #f1f2ef;
+  --color-teal: #0f766e; /* primary and verified, 5.5:1 with white text */
+  --color-teal-dark: #0b5a54;
+  --color-teal-tint: #e6f2f0;
+  --color-teal-wash: #f2f8f7;
+  --color-teal-line: #cfe5e1;
+  --color-amber: #a1460a; /* waiting on the candidate */
+  --color-amber-text: #8a3b06;
+  --color-amber-ink: #3a2a12;
+  --color-amber-wash: #fff7ec;
+  --color-amber-chip: #fff1de;
+  --color-amber-line: #f2d8b5;
+  --color-amber-border: #c9a877;
+  --color-rejected: #eeefec;
+  --color-danger: #b42318;
+  --color-danger-ink: #5a1f15;
+  --color-danger-wash: #fdf0ee;
+  --color-danger-line: #f0cfc9;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Base styles live in the base layer so Tailwind utilities (text-white on a link button, etc.) win. */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  a {
+    color: var(--color-teal);
+  }
+  a:hover {
+    color: var(--color-teal-dark);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(22 24 29 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
