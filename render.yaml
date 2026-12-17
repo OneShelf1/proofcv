@@ -31,8 +31,16 @@ services:
       # http://localhost:3000 in Settings, so it never silently blocks every origin.
       - key: CORS_ORIGINS
         sync: false
-      - key: ANTHROPIC_API_KEY
+      # Signs login sessions. Render generates a random value once; rotating it logs everyone out.
+      - key: JWT_SECRET
+        generateValue: true
+      # The JobPulse stand-in below: its https://…onrender.com URL and one of its JOBPULSE_API_KEYS.
+      - key: JOBPULSE_BASE_URL
         sync: false
+      - key: JOBPULSE_API_KEY
+        sync: false
+      # AI_PROVIDER is none (owner decision), so no ANTHROPIC_API_KEY is needed. To enable Claude
+      # later, set AI_PROVIDER=claude and add ANTHROPIC_API_KEY in the dashboard.
 
   # Stand-in for JobPulse (assignment 2) until the real app exists. Set JOBPULSE_API_KEYS in the
   # dashboard (comma-separated). Never set JOBPULSE_ENV=dev here: it enables a public dev key.
