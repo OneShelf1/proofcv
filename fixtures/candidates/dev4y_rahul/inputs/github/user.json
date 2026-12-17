@@ -1,0 +1,23 @@
+{
+  "login": "rahulmenon-fixture",
+  "id": 90000012,
+  "node_id": "MDQ6VXNlcjkwMDAwMDEy",
+  "avatar_url": "https://avatars.example.com/u/90000012",
+  "html_url": "https://github.com/rahulmenon-fixture",
+  "type": "User",
+  "site_admin": false,
+  "name": "Rahul Menon",
+  "company": null,
+  "blog": "",
+  "location": "Bengaluru",
+  "email": null,
+  "hireable": null,
+  "bio": "Backend dev at a fintech. Mostly Java and Spring Boot.",
+  "twitter_username": null,
+  "public_repos": 5,
+  "public_gists": 0,
+  "followers": 7,
+  "following": 12,
+  "created_at": "2019-08-02T10:15:44Z",
+  "updated_at": "2025-11-20T06:41:09Z"
+}

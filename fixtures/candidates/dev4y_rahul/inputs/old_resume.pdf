@@ -1,0 +1,194 @@
+%PDF-1.3
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 5 0 R /F5 6 0 R /F6 7 0 R 
+  /F7 8 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Times-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Times-Italic /Encoding /WinAnsiEncoding /Name /F5 /Subtype /Type1 /Type /Font
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F6 /Subtype /Type1 /Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Times-Roman /Encoding /WinAnsiEncoding /Name /F7 /Subtype /Type1 /Type /Font
+>>
+endobj
+9 0 obj
+<<
+/Contents 13 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 12 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+10 0 obj
+<<
+/PageMode /UseNone /Pages 12 0 R /Type /Catalog
+>>
+endobj
+11 0 obj
+<<
+/Author (rahul) /CreationDate (D:20250915164200+00'00') /Creator (Writer) /Keywords () /ModDate (D:20250915164200+00'00') /Producer (fixture make.py \(reportlab\)) 
+  /Subject (unspecified) /Title (Rahul_Resume_final_v3) /Trapped /False
+>>
+endobj
+12 0 obj
+<<
+/Count 1 /Kids [ 9 0 R ] /Type /Pages
+>>
+endobj
+13 0 obj
+<<
+/Length 3877
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F2 17 Tf 20.4 TL ET
+BT 1 0 0 1 232.2388 791.8898 Tm (RAHUL MENON) Tj T* ET
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 213.5865 777.8898 Tm (Backend Developer | Java | Spring Boot) Tj T* ET
+BT /F1 7.6 Tf 9.12 TL ET
+BT 1 0 0 1 81.4748 765.3898 Tm (Bangalore | +91 90000 00012 | rahul.menon@example.com | linkedin.com/in/rahulmenon-fixture | github.com/rahulmenon-fixture) Tj T* ET
+BT /F4 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 746.7898 Tm (OBJECTIVE) Tj T* ET
+.6 w
+n 40 744.2898 m 555.2756 744.2898 l S
+BT /F5 10 Tf 12 TL ET
+BT 1 0 0 1 50 732.7898 Tm (Seeking a challenging role in a reputed organisation as Java Developer where I can learn new technologies and grow along) Tj T* ET
+BT 1 0 0 1 50 720.1898 Tm (with the company.) Tj T* ET
+BT /F4 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 699.5898 Tm (EXPERIENCE) Tj T* ET
+.6 w
+n 40 697.0898 m 555.2756 697.0898 l S
+BT /F6 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 46 685.5898 Tm (Rupeeline Technologies Pvt Ltd, Bengaluru) Tj T* ET
+BT /F5 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 483.2466 685.5898 Tm (Oct 2023 - Present) Tj T* ET
+BT /F3 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 46 673.5898 Tm (Backend Engineer) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 54 661.7898 Tm (*) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 64 661.7898 Tm (Worked on payments.) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 54 649.9898 Tm (*) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 64 649.9898 Tm (Helped improve performance of payment status APIs.) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 54 638.1898 Tm (*) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 64 638.1898 Tm (Worked on payout reconcilation service.) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 54 626.3898 Tm (*) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 64 626.3898 Tm (Responsible for code reviews and on-call support.) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 54 614.5898 Tm (*) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 64 614.5898 Tm (Used Kafka, Redis, PostgreSQL and Docker in day to day work.) Tj T* ET
+BT /F6 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 46 599.7898 Tm (Nilgiri Infotech Solutions Pvt Ltd, Kochi) Tj T* ET
+BT /F5 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 475.5896 599.7898 Tm (Aug 2021 - Sep 2023) Tj T* ET
+BT /F3 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 46 587.7898 Tm (Software Engineer \(Associate Engineer till Jun 2022\)) Tj T* ET
+BT /F7 10 Tf 12 TL ET
+BT 1 0 0 1 62 575.9898 Tm (-) Tj T* ET
+BT /F7 10 Tf 12 TL ET
+BT 1 0 0 1 72 575.9898 Tm (Involved in microservices migration for a insurance client.) Tj T* ET
+BT /F7 10 Tf 12 TL ET
+BT 1 0 0 1 62 563.3898 Tm (-) Tj T* ET
+BT /F7 10 Tf 12 TL ET
+BT 1 0 0 1 72 563.3898 Tm (Developed REST APIs in Spring boot.) Tj T* ET
+BT /F7 10 Tf 12 TL ET
+BT 1 0 0 1 62 550.7898 Tm (-) Tj T* ET
+BT /F7 10 Tf 12 TL ET
+BT 1 0 0 1 72 550.7898 Tm (Responsible for testing.) Tj T* ET
+BT /F7 10 Tf 12 TL ET
+BT 1 0 0 1 62 538.1898 Tm (-) Tj T* ET
+BT /F7 10 Tf 12 TL ET
+BT 1 0 0 1 72 538.1898 Tm (Spot Award 2022.) Tj T* ET
+BT /F4 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 517.5898 Tm (SKILLS) Tj T* ET
+.6 w
+n 40 515.0898 m 555.2756 515.0898 l S
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 46 503.5898 Tm (Java, Spring Boot, Python, Kafka, Redis, PostgreSQL, MySQL, Docker, Git, Jenkins, JUnit, REST APIs, Microservices) Tj T* ET
+BT /F4 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 483.7898 Tm (EDUCATION) Tj T* ET
+.6 w
+n 40 481.2898 m 555.2756 481.2898 l S
+BT /F6 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 46 469.7898 Tm (B.Tech CSE, Vembanad Institute of Technology, Alappuzha) Tj T* ET
+BT /F5 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 518.8621 469.7898 Tm (2017 - 21) Tj T* ET
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 46 457.7898 Tm (CGPA: 7.6) Tj T* ET
+BT /F4 10.5 Tf 12.6 TL ET
+BT 1 0 0 1 40 437.9898 Tm (CERTIFICATIONS) Tj T* ET
+.6 w
+n 40 435.4898 m 555.2756 435.4898 l S
+BT /F1 9.2 Tf 11.04 TL ET
+BT 1 0 0 1 46 423.9898 Tm (Java Backend Development with Spring Boot - SkillNest Academy \(2022\)) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000061 00000 n 
+0000000155 00000 n 
+0000000262 00000 n 
+0000000370 00000 n 
+0000000485 00000 n 
+0000000595 00000 n 
+0000000705 00000 n 
+0000000817 00000 n 
+0000000926 00000 n 
+0000001131 00000 n 
+0000001201 00000 n 
+0000001460 00000 n 
+0000001520 00000 n 
+trailer
+<<
+/ID 
+[<86756df408638ca42ec331cc4d306201><86756df408638ca42ec331cc4d306201>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 11 0 R
+/Root 10 0 R
+/Size 14
+>>
+startxref
+5449
+%%EOF

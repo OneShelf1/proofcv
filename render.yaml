@@ -1,0 +1,52 @@
+# Render Blueprint for ProofCV. Frontend is on Vercel; the database is Neon.
+# Secrets use sync: false: set them in the Render dashboard, never in this file.
+# Render prompts for sync: false values only when the Blueprint is first created and ignores
+# them on later syncs, so set or change them in the dashboard.
+services:
+  - type: web
+    name: proofcv-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    # Python: backend/.python-version ("3.12") plus requires-python in pyproject.toml; uv uses a
+    # 3.12 interpreter for the venv either way. PYTHON_VERSION is not set because Render only
+    # accepts a fully qualified version (e.g. 3.12.x) there.
+    # uv: Render adds uv to the runtime because backend/uv.lock exists; UV_VERSION pins it.
+    buildCommand: uv sync --frozen --no-dev
+    # --frozen --no-dev stops `uv run` from re-resolving or installing dev tools at start-up.
+    startCommand: uv run --frozen --no-dev uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    # /health never touches the database, so it passes while Neon is suspended.
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: UV_VERSION
+        value: "0.13.17"
+      - key: AI_PROVIDER
+        value: none
+      - key: DATABASE_URL
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      # Comma-separated browser origins (the Vercel frontend URL). Empty falls back to
+      # http://localhost:3000 in Settings, so it never silently blocks every origin.
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+
+  # Stand-in for JobPulse (assignment 2) until the real app exists. Set JOBPULSE_API_KEYS in the
+  # dashboard (comma-separated). Never set JOBPULSE_ENV=dev here: it enables a public dev key.
+  - type: web
+    name: jobpulse-stub
+    runtime: python
+    plan: free
+    rootDir: jobpulse-stub
+    buildCommand: uv sync --frozen --no-dev
+    startCommand: uv run --frozen --no-dev uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: UV_VERSION
+        value: "0.13.17"
+      - key: JOBPULSE_API_KEYS
+        sync: false

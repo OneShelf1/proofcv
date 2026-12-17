@@ -1,0 +1,73 @@
+meera - braindump for new CV (pls ignore typos, typing this on phone in cab)
+==========================================================================
+
+ok so basically need to redo my cv, bahut time ho gaya. last one is from march 2022 and its 3 pages, recruiter said
+max 2 pages for GCC roles. also it still says team of 8 which is old now. total exp is 10+ yrs now.
+
+---------------------------------------------
+CURRENT: HRB (Halcyon Ridge) GCC, Hyderabad
+---------------------------------------------
+- joined Jun 2021 as Engineering Manager.
+- when I joined it was 1 team, 8 engineers, payments platform. (thats the "team of 8" in old cv, true till Mar 2023)
+- April 2023 reorg - got the alerts & notifications team also. so from Apr 2023 its 2 teams, 11 people total (6 in payments platform + 5 in alerts). still 11 as of now
+- reporting to Director of Engg sitting in Charlotte (US)
+
+appraisal notes (copy paste from my self review, roughly)
+
+FY 2022-23 (rating: Exceeds)
+- recon platform went live Mar 2023. moved 23 nightly batch jobs from Autosys to AWS Step Functions
+- decommissioned the old recon servers -> infra cost saving approx INR 2.4 crore per year (finance team number)
+- drove lot of improvements in team culture and ownership
+- handled multiple escalations from US business
+
+FY 2023-24 (rating: Exceeds)
+- hired 9 engineers in the year, screened approx 140 profiles, took 60+ interviews myself
+- attrition in my teams 7% vs Hyderabad site avg 18%
+- moved notifications off the commercial MQ to Kafka, licence saving INR 1.1 crore/yr
+- improved stakeholder mgmt with US partners
+
+FY 2024-25
+- P1 incidents down from 11 per quarter to 3 per quarter (payments platform)
+- release cadence monthly -> weekly for both teams
+- mentored many juniors, 2 of them got promoted to SDE-2
+- worked on modernisation of payments (?? need to write this better, dont know what to say)
+
+FY 2025-26
+- set up on-call rotation + runbooks for both teams, MTTR came down from 4 hrs to 50 mins
+- team velocity improved a lot
+
+---------------------------------------------
+PREVIOUS
+---------------------------------------------
+Tarangini Cloudworks (Bangalore) Jul 2018 - Apr 2021, Senior Software Engineer, product PayTarang (payroll SaaS)
+- me + 2 others rewrote the income tax calc module in 2019. the full engine rewrite was led by our architect Ravi, not me, just to be clear
+- payroll run for our biggest customer (approx 2 lakh employees) went from 6 hrs to 40 mins after the rewrite
+- did lots of performance tuning
+- built PF/ESI/TDS compliance report APIs in spring boot
+
+Tungabhadra Infosystems (TIS), Chennai 2014-2018
+- joined as fresher dev Jul 2014, became TL in Apr 2017, left Jun 2018 (relieving letter says 08-Jun-2018, old cv says May, dont know why i wrote May)
+- UK insurance client, policy admin system, java + oracle
+- as TL had 5 devs under me for the renewal module
+- got star performer award in 2016
+- responsible for testing etc
+
+---------------------------------------------
+certs
+---------------------------------------------
+- CPLP (project leadership one, PMP type) - cleared exam Dec 2019 but certificate issued Mar 2020. old cv says 2019, linkedin says Mar 2020. which one to put??
+- Nimbus cloud architect professional - got it Dec 2021, EXPIRED Dec 2024, havent renewed yet. should I still put it?
+
+skills - java, spring boot, kafka, aws, postgres, oracle. python only basic scripting.
+people mgmt, hiring. never done kubernetes hands-on, platform team handles all that.
+go/golang - no. frontend - no.
+
+---------------------------------------------
+job search stuff (for recruiter only, NOT for cv)
+---------------------------------------------
+- notice period 90 days, no buyout option
+- current CTC 48 LPA (fixed + variable)
+- expected 60 LPA
+- Hyderabad only. not relocating - kids school + in-laws here
+- indian citizen, no work visa for abroad
+- looking at Sr EM / Associate Director roles in GCCs

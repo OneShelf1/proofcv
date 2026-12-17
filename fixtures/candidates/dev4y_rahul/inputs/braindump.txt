@@ -1,0 +1,43 @@
+hi, rahul here. dumping everything i remember, sorry its messy
+
+basics - around 4 yrs exp now, backend. mostly java + spring boot. python only for scripts (settlement file parsing etc), not prod services.
+
+=== rupeeline (current, joined oct '23) ===
+title is Backend Engineer. small team, fintech startup in blr.
+
+"worked on payments" in my resume means - i work on the payment status API and the webhook consumer that takes UPI callbacks from our partner banks. dont know exact volume numbers, kaafi high but i dont have the dashboard access now so wont guess.
+
+perf thing - p95 latency of the payment status API came down from 800ms to 300ms. i added a redis cache for the status lookups and found a missing index on the txn_ref column. this was early 2024.
+
+recon - i helped build the payout reconciliation service. Arjun (my lead) led it and did the design, i wrote the bank settlement file parsers for 3 banks and the mismatch report job. pls dont write "led" anywhere, arjun will see it lol
+
+kafka - used kafka for consuming payment events, consumer side mostly. didnt set up the cluster, platform team owns that.
+
+code reviews - i review PRs for 2 juniors. on-call 1 week every month.
+
+kubernetes - linkedin has kubernetes in skills but honestly i only touched k8s once, changed some helm values for a staging deploy. familiar not expert. dont put expert.
+
+appraisal FY24 (rupeeline): rating "Exceeds" on ownership. manager comment - "good handling of on-call incidents, recon parsers shipped on time".
+
+=== nilgiri infotech (jul 2021 - sep 2023) ===
+joined as Associate Engineer right after college, became Software Engineer in jul 2022. same company, just title change, no job change.
+
+microservices migration - client was an insurance company. we were a team of 4 breaking the policy admin monolith into spring boot services. i did 2 services - policy lookup and premium calculation. full migration took around 8 months. i was "involved", not leading it, the TL was Deepa.
+
+testing - "responsible for testing" = i wrote JUnit tests for my services and did manual testing with postman before releases. no coverage number i remember tbh.
+
+spot award 2022 - got it for fixing a prod issue on a weekend, premium calc mismatch for some policies.
+
+first 6 months was mostly bug fixes and prod support tickets.
+
+=== other stuff ===
+certs - SkillNest spring boot course (2022), CodeKosh kafka fundamentals (nov 2023). both online course certs only.
+github has spring-ledger-demo (toy ledger, weekend thing) and some small scripts. the awesome-java-notes repo is just a fork, not mine.
+college - BTech CSE from Vembanad Institute of Technology, 2017-2021, CGPA 7.6. final yr project smart attendance with face recognition, team of 3.
+
+=== private stuff (for forms only, not resume!!) ===
+notice period - 60 days
+current CTC - 14 LPA
+expected - 20 LPA
+prefer Bengaluru or Kochi (hometown is Thrissur). ok to relocate only between these two.
+indian citizen, no visa needed for india roles.

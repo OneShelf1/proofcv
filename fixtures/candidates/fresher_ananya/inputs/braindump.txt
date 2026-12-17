@@ -1,0 +1,47 @@
+resume ke liye notes - ananya
+(sorry its messy, typing half on phone half on laptop. placement season starts soon so pls help)
+
+basic: final year Comp Engg at MVCE (Mulshi Valley College of Engg), Pune. batch 2022-2026. cgpa 8.4 till sem 6, sem 7 result abhi aaya nahi.
+my old resume is 2 pages, seniors said its too long for fresher?? idk what to cut
+
+INTERNSHIP
+- Ambar Fintech Labs, summer internship may to july 2025 (2 months). was in payments team, team of 6 incl me and 1 more intern.
+- main work: UPI collect request status polling. merchant sends collect req -> we poll the mock bank switch every few sec and update status in DB.
+  I wrote this poller in Node.js using BullMQ queues. in staging it was handling around 5k requests per day
+- merchant dashboard API was slow, like 800ms. I added redis caching for the summary endpoint, it came down to ~560ms. thats the 30% on my resume
+- wrote jest unit tests for onboarding service, coverage went 45% -> 70%
+- also did some API testing in postman before every release
+- on linkedin i wrote "Backend Developer Intern", offer letter says Software Developer Intern i think. dont remember which one is correct, will check
+
+PROJECTS
+krishi mitra (hackathon one)
+- Deccan CodeSprint 2024, 36 hr hackathon. we were team of 4
+- we reached finals, top 10 out of 150+ teams i think (not sure exactly)
+- I did the model part - transfer learning on MobileNetV2 in tensorflow, trained on ~10k leaf images, 91% test accuracy. and the flask API
+- android app was fully done by Rohan (teammate), i only tested it
+
+canteen preorder
+- me + 2 frnds. i did the complete backend (node/express/mongo) and half the react frontend
+- ~300 hostel students used it for about 1 month in feb 2025, then canteen uncle stopped using it lol
+
+library mgmt - SE mini project sem 4, java swing + mysql. nothing great tbh
+
+CODING
+- codeyatra 3 star, max rating 1650
+- rank 212 in Oct 2024 long challenge
+- around 400 problems solved (mostly C++)
+
+CLUB
+- Tech Head, Bit Brigade (coding club) 2024-25
+- organised 'Code-Uncode' 24 hr hackathon, approx 200 participants
+- took 6 workshops on git and DSA for FE/SE students
+
+CERT
+- BOL (Bharat Open Learning) python DSA course - elite cert, 78% in final exam. Jan-Apr 2025
+
+OTHER STUFF (only for forms, not for resume)
+- notice period: 0 days, im a fresher. can join after final exams in june 2026
+- current ctc: nil (fresher)
+- expected ctc: 6 LPA
+- open to relocate, Bengaluru or Hyderabad preferred
+- indian citizen, no visa issues

@@ -1,0 +1,2473 @@
+{
+  "candidate": "dev4y_rahul",
+  "contact": {
+    "name": "Rahul Menon",
+    "email": "rahul.menon@example.com",
+    "phone": "+91 90000 00012",
+    "city": "Bengaluru",
+    "linkedin": "https://www.linkedin.com/in/rahulmenon-fixture",
+    "github": "https://github.com/rahulmenon-fixture"
+  },
+  "facts": [
+    {
+      "id": "dev4y_rahul-f01",
+      "type": "role",
+      "text": "Associate Engineer at Nilgiri Infotech Solutions, Kochi, from 07/2021 until promotion to Software Engineer in July 2022",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Associate Engineer",
+      "start_date": "2021-07",
+      "end_date": "2022-06",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Joined as Associate Engineer, promoted in July 2022"
+    },
+    {
+      "id": "dev4y_rahul-f02",
+      "type": "role",
+      "text": "Software Engineer at Nilgiri Infotech Solutions, promoted from Associate Engineer in July 2022; shown as 'Till Date' (resume written March 2023)",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": "2022-07",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Designation: Software Engineer (Joined as Associate Engineer, promoted in July 2022)"
+    },
+    {
+      "id": "dev4y_rahul-f03",
+      "type": "bullet",
+      "text": "Client was an insurance company (under NDA)",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Client: Leading insurance company (under NDA)"
+    },
+    {
+      "id": "dev4y_rahul-f04",
+      "type": "bullet",
+      "text": "Worked on a microservices migration project for an insurance client",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Microservices"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Worked on microservices migration project for insurance client."
+    },
+    {
+      "id": "dev4y_rahul-f05",
+      "type": "bullet",
+      "text": "Developed REST APIs using Spring Boot",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "REST APIs",
+        "Spring Boot"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Responsible for developing REST APIs using Spring Boot."
+    },
+    {
+      "id": "dev4y_rahul-f06",
+      "type": "bullet",
+      "text": "Testing and bug fixing",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Responsible for testing and bug fixing."
+    },
+    {
+      "id": "dev4y_rahul-f07",
+      "type": "bullet",
+      "text": "Took part in client calls and daily standups",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Involved in client calls and daily standups."
+    },
+    {
+      "id": "dev4y_rahul-f08",
+      "type": "bullet",
+      "text": "Handled production support tickets",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Handled production support tickets."
+    },
+    {
+      "id": "dev4y_rahul-f09",
+      "type": "award",
+      "text": "Spot Award for production support, 2022",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Got Spot Award for production support in 2022."
+    },
+    {
+      "id": "dev4y_rahul-f10",
+      "type": "bullet",
+      "text": "1.5+ years of experience in Java, Spring Boot and MySQL (as of March 2023)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 1.5,
+          "unit": "years"
+        }
+      ],
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "MySQL"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "1.5+ years of experience in Java, Spring Boot and MySQL."
+    },
+    {
+      "id": "dev4y_rahul-f11",
+      "type": "bullet",
+      "text": "Knowledge of OOP concepts and SDLC",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "OOP",
+        "SDLC"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Good knowledge in OOPS concepts and SDLC."
+    },
+    {
+      "id": "dev4y_rahul-f12",
+      "type": "bullet",
+      "text": "Hard working, quick learner, team player",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Hard working, quick learner and good team player."
+    },
+    {
+      "id": "dev4y_rahul-f13",
+      "type": "skill",
+      "text": "Java",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Java"
+    },
+    {
+      "id": "dev4y_rahul-f14",
+      "type": "skill",
+      "text": "Python (basic)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Python (basic)"
+    },
+    {
+      "id": "dev4y_rahul-f15",
+      "type": "skill",
+      "text": "SQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "SQL"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "SQL"
+    },
+    {
+      "id": "dev4y_rahul-f16",
+      "type": "skill",
+      "text": "Spring Boot",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Spring Boot"
+    },
+    {
+      "id": "dev4y_rahul-f17",
+      "type": "skill",
+      "text": "Hibernate",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Hibernate"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Hibernet"
+    },
+    {
+      "id": "dev4y_rahul-f18",
+      "type": "skill",
+      "text": "JUnit",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "JUnit"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "JUnit"
+    },
+    {
+      "id": "dev4y_rahul-f19",
+      "type": "skill",
+      "text": "MySQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "MySQL"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "MySQL"
+    },
+    {
+      "id": "dev4y_rahul-f20",
+      "type": "skill",
+      "text": "Oracle Database",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Oracle Database"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Oracle"
+    },
+    {
+      "id": "dev4y_rahul-f21",
+      "type": "skill",
+      "text": "Git",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Git"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Git"
+    },
+    {
+      "id": "dev4y_rahul-f22",
+      "type": "skill",
+      "text": "Jenkins",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Jenkins"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Jenkins"
+    },
+    {
+      "id": "dev4y_rahul-f23",
+      "type": "skill",
+      "text": "Postman",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Postman"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Postman"
+    },
+    {
+      "id": "dev4y_rahul-f24",
+      "type": "skill",
+      "text": "JIRA",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "JIRA"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "JIRA"
+    },
+    {
+      "id": "dev4y_rahul-f25",
+      "type": "skill",
+      "text": "Eclipse",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Eclipse"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Eclipse"
+    },
+    {
+      "id": "dev4y_rahul-f26",
+      "type": "education",
+      "text": "B.Tech, Computer Science & Engineering, Vembanad Institute of Technology, Alappuzha, 2017-2021, CGPA 7.6",
+      "organization": "Vembanad Institute of Technology",
+      "title": "B.Tech (Computer Science & Engineering)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 7.6,
+          "unit": "CGPA"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "B.Tech (Computer Science & Engineering) – Vembanad Institute of Technology, Alappuzha – 2017-2021 – CGPA 7.6"
+    },
+    {
+      "id": "dev4y_rahul-f27",
+      "type": "education",
+      "text": "Class XII (CBSE), Bharathi Vidya Mandir, Thrissur, 2017, 88%",
+      "organization": "Bharathi Vidya Mandir",
+      "title": "Class XII (CBSE)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 88,
+          "unit": "%"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Class XII (CBSE) – Bharathi Vidya Mandir, Thrissur – 2017 – 88%"
+    },
+    {
+      "id": "dev4y_rahul-f28",
+      "type": "education",
+      "text": "Class X (CBSE), Bharathi Vidya Mandir, Thrissur, 2015, 9.2 CGPA",
+      "organization": "Bharathi Vidya Mandir",
+      "title": "Class X (CBSE)",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 9.2,
+          "unit": "CGPA"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Class X (CBSE) – Bharathi Vidya Mandir, Thrissur – 2015 – 9.2 CGPA"
+    },
+    {
+      "id": "dev4y_rahul-f29",
+      "type": "project",
+      "text": "Smart Attendance System using face recognition (Python, OpenCV), final year project, team of 3",
+      "organization": "Vembanad Institute of Technology",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 3,
+          "unit": "people"
+        }
+      ],
+      "skills": [
+        "Python",
+        "OpenCV"
+      ],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Smart Attendance System using Face Recognition (Python, OpenCV) – Final year project, team of 3."
+    },
+    {
+      "id": "dev4y_rahul-f30",
+      "type": "language",
+      "text": "English",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Languages Known : English"
+    },
+    {
+      "id": "dev4y_rahul-f31",
+      "type": "language",
+      "text": "Malayalam",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Malayalam"
+    },
+    {
+      "id": "dev4y_rahul-f32",
+      "type": "language",
+      "text": "Hindi",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Hindi"
+    },
+    {
+      "id": "dev4y_rahul-f33",
+      "type": "language",
+      "text": "Tamil",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Tamil"
+    },
+    {
+      "id": "dev4y_rahul-f34",
+      "type": "bullet",
+      "text": "Headline: Backend Developer | Java | Spring Boot",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Backend Developer | Java | Spring Boot"
+    },
+    {
+      "id": "dev4y_rahul-f35",
+      "type": "link",
+      "text": "https://www.linkedin.com/in/rahulmenon-fixture",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "linkedin.com/in/rahulmenon-fixture"
+    },
+    {
+      "id": "dev4y_rahul-f36",
+      "type": "link",
+      "text": "https://github.com/rahulmenon-fixture",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "github.com/rahulmenon-fixture"
+    },
+    {
+      "id": "dev4y_rahul-f37",
+      "type": "role",
+      "text": "Backend Engineer at Rupeeline Technologies Pvt Ltd, Bengaluru, Oct 2023 - Present",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": "2023-10",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Rupeeline Technologies Pvt Ltd, Bengaluru Oct 2023 - Present Backend Engineer"
+    },
+    {
+      "id": "dev4y_rahul-f38",
+      "type": "bullet",
+      "text": "Worked on payments",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Worked on payments."
+    },
+    {
+      "id": "dev4y_rahul-f39",
+      "type": "bullet",
+      "text": "Helped improve performance of payment status APIs",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Helped improve performance of payment status APIs."
+    },
+    {
+      "id": "dev4y_rahul-f40",
+      "type": "bullet",
+      "text": "Worked on the payout reconciliation service",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Worked on payout reconcilation service."
+    },
+    {
+      "id": "dev4y_rahul-f41",
+      "type": "bullet",
+      "text": "Code reviews and on-call support",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Responsible for code reviews and on-call support."
+    },
+    {
+      "id": "dev4y_rahul-f42",
+      "type": "bullet",
+      "text": "Uses Kafka, Redis, PostgreSQL and Docker day to day",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kafka",
+        "Redis",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Used Kafka, Redis, PostgreSQL and Docker in day to day work."
+    },
+    {
+      "id": "dev4y_rahul-f43",
+      "type": "role",
+      "text": "Associate Engineer at Nilgiri Infotech Solutions, Kochi, Aug 2021 - Jun 2022",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Associate Engineer",
+      "start_date": "2021-08",
+      "end_date": "2022-06",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Associate Engineer till Jun 2022"
+    },
+    {
+      "id": "dev4y_rahul-f44",
+      "type": "role",
+      "text": "Software Engineer at Nilgiri Infotech Solutions (Associate Engineer till Jun 2022), until Sep 2023",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": "2022-07",
+      "end_date": "2023-09",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Software Engineer (Associate Engineer till Jun 2022)"
+    },
+    {
+      "id": "dev4y_rahul-f45",
+      "type": "bullet",
+      "text": "Involved in microservices migration for an insurance client",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Microservices"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Involved in microservices migration for a insurance client."
+    },
+    {
+      "id": "dev4y_rahul-f46",
+      "type": "bullet",
+      "text": "Developed REST APIs in Spring Boot",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "REST APIs",
+        "Spring Boot"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Developed REST APIs in Spring boot."
+    },
+    {
+      "id": "dev4y_rahul-f47",
+      "type": "bullet",
+      "text": "Testing",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Responsible for testing."
+    },
+    {
+      "id": "dev4y_rahul-f48",
+      "type": "award",
+      "text": "Spot Award 2022",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Spot Award 2022."
+    },
+    {
+      "id": "dev4y_rahul-f49",
+      "type": "skill",
+      "text": "Java",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Java"
+    },
+    {
+      "id": "dev4y_rahul-f50",
+      "type": "skill",
+      "text": "Spring Boot",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Spring Boot"
+    },
+    {
+      "id": "dev4y_rahul-f51",
+      "type": "skill",
+      "text": "Python",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Python"
+    },
+    {
+      "id": "dev4y_rahul-f52",
+      "type": "skill",
+      "text": "Kafka",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kafka"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Kafka"
+    },
+    {
+      "id": "dev4y_rahul-f53",
+      "type": "skill",
+      "text": "Redis",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Redis"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Redis"
+    },
+    {
+      "id": "dev4y_rahul-f54",
+      "type": "skill",
+      "text": "PostgreSQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "PostgreSQL"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "PostgreSQL"
+    },
+    {
+      "id": "dev4y_rahul-f55",
+      "type": "skill",
+      "text": "MySQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "MySQL"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "MySQL"
+    },
+    {
+      "id": "dev4y_rahul-f56",
+      "type": "skill",
+      "text": "Docker",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Docker"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Docker"
+    },
+    {
+      "id": "dev4y_rahul-f57",
+      "type": "skill",
+      "text": "Git",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Git"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Git"
+    },
+    {
+      "id": "dev4y_rahul-f58",
+      "type": "skill",
+      "text": "Jenkins",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Jenkins"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Jenkins"
+    },
+    {
+      "id": "dev4y_rahul-f59",
+      "type": "skill",
+      "text": "JUnit",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "JUnit"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "JUnit"
+    },
+    {
+      "id": "dev4y_rahul-f60",
+      "type": "skill",
+      "text": "REST APIs",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "REST APIs"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "REST APIs"
+    },
+    {
+      "id": "dev4y_rahul-f61",
+      "type": "skill",
+      "text": "Microservices",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Microservices"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Microservices"
+    },
+    {
+      "id": "dev4y_rahul-f62",
+      "type": "education",
+      "text": "B.Tech CSE, Vembanad Institute of Technology, Alappuzha, 2017-2021, CGPA 7.6",
+      "organization": "Vembanad Institute of Technology",
+      "title": "B.Tech CSE",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 7.6,
+          "unit": "CGPA"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "B.Tech CSE, Vembanad Institute of Technology, Alappuzha 2017 - 21 CGPA: 7.6"
+    },
+    {
+      "id": "dev4y_rahul-f63",
+      "type": "certification",
+      "text": "Java Backend Development with Spring Boot, SkillNest Academy, 2022",
+      "organization": "SkillNest Academy",
+      "title": "Java Backend Development with Spring Boot",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Java Backend Development with Spring Boot - SkillNest Academy (2022)"
+    },
+    {
+      "id": "dev4y_rahul-f64",
+      "type": "role",
+      "text": "Backend Engineer at Rupeeline Technologies Pvt Ltd, Bengaluru, Oct 2023 - present",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": "2023-10",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Rupeeline Technologies Pvt Ltd"
+    },
+    {
+      "id": "dev4y_rahul-f65",
+      "type": "bullet",
+      "text": "Building payment and payout systems at a fintech startup (Java, Spring Boot, Kafka, PostgreSQL)",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "PostgreSQL"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Building payment and payout systems at a fintech startup. Java, Spring Boot, Kafka, PostgreSQL."
+    },
+    {
+      "id": "dev4y_rahul-f66",
+      "type": "role",
+      "text": "Software Engineer at Nilgiri Infotech Solutions, Kochi, Jul 2022 - Sep 2023",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": "2022-07",
+      "end_date": "2023-09",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Software Engineer"
+    },
+    {
+      "id": "dev4y_rahul-f67",
+      "type": "bullet",
+      "text": "Microservices migration for an insurance client; REST APIs in Spring Boot",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Microservices",
+        "REST APIs",
+        "Spring Boot"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Microservices migration for insurance client. REST APIs in Spring Boot."
+    },
+    {
+      "id": "dev4y_rahul-f68",
+      "type": "role",
+      "text": "Associate Engineer at Nilgiri Infotech Solutions, Kochi, Jul 2021 - Jun 2022",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Associate Engineer",
+      "start_date": "2021-07",
+      "end_date": "2022-06",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Associate Engineer"
+    },
+    {
+      "id": "dev4y_rahul-f69",
+      "type": "bullet",
+      "text": "Trained on Java/Spring; bug fixes and production support",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Associate Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Positions.csv",
+      "source_quote": "Trained on Java/Spring. Bug fixes and production support."
+    },
+    {
+      "id": "dev4y_rahul-f70",
+      "type": "education",
+      "text": "Bachelor of Technology (BTech), Computer Science, Vembanad Institute of Technology, 2017-2021",
+      "organization": "Vembanad Institute of Technology",
+      "title": "Bachelor of Technology - BTech, Computer Science",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "Bachelor of Technology - BTech, Computer Science"
+    },
+    {
+      "id": "dev4y_rahul-f71",
+      "type": "bullet",
+      "text": "Coding club volunteer in college",
+      "organization": "Vembanad Institute of Technology",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "Coding club volunteer."
+    },
+    {
+      "id": "dev4y_rahul-f72",
+      "type": "bullet",
+      "text": "Tech team for college fest Tharang",
+      "organization": "Vembanad Institute of Technology",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "Tech team for college fest Tharang."
+    },
+    {
+      "id": "dev4y_rahul-f73",
+      "type": "skill",
+      "text": "Java",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Java"
+    },
+    {
+      "id": "dev4y_rahul-f74",
+      "type": "skill",
+      "text": "Spring Boot",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Spring Boot"
+    },
+    {
+      "id": "dev4y_rahul-f75",
+      "type": "skill",
+      "text": "Microservices",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Microservices"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Microservices"
+    },
+    {
+      "id": "dev4y_rahul-f76",
+      "type": "skill",
+      "text": "Kubernetes",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kubernetes"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Kubernetes"
+    },
+    {
+      "id": "dev4y_rahul-f77",
+      "type": "skill",
+      "text": "Apache Kafka",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Apache Kafka"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Apache Kafka"
+    },
+    {
+      "id": "dev4y_rahul-f78",
+      "type": "skill",
+      "text": "Redis",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Redis"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Redis"
+    },
+    {
+      "id": "dev4y_rahul-f79",
+      "type": "skill",
+      "text": "PostgreSQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "PostgreSQL"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "PostgreSQL"
+    },
+    {
+      "id": "dev4y_rahul-f80",
+      "type": "skill",
+      "text": "MySQL",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "MySQL"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "MySQL"
+    },
+    {
+      "id": "dev4y_rahul-f81",
+      "type": "skill",
+      "text": "Python",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Python"
+    },
+    {
+      "id": "dev4y_rahul-f82",
+      "type": "skill",
+      "text": "Docker",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Docker"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Docker"
+    },
+    {
+      "id": "dev4y_rahul-f83",
+      "type": "skill",
+      "text": "REST APIs",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "REST APIs"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "REST APIs"
+    },
+    {
+      "id": "dev4y_rahul-f84",
+      "type": "skill",
+      "text": "Hibernate",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Hibernate"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Hibernate"
+    },
+    {
+      "id": "dev4y_rahul-f85",
+      "type": "skill",
+      "text": "Git",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Git"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Skills.csv",
+      "source_quote": "Git"
+    },
+    {
+      "id": "dev4y_rahul-f86",
+      "type": "project",
+      "text": "Payout Reconciliation Service: matches bank payout settlement files against the internal ledger and flags mismatches",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Payout Reconciliation Service",
+      "start_date": "2024-01",
+      "end_date": "2024-06",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Service that matches bank payout settlement files against our internal ledger and flags mismatches."
+    },
+    {
+      "id": "dev4y_rahul-f87",
+      "type": "project",
+      "text": "Smart Attendance System: face recognition attendance using Python and OpenCV (final year project)",
+      "organization": "Vembanad Institute of Technology",
+      "title": "Smart Attendance System",
+      "start_date": "2020-08",
+      "end_date": "2021-04",
+      "metrics": [],
+      "skills": [
+        "Python",
+        "OpenCV"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Final year project - face recognition based attendance using Python and OpenCV."
+    },
+    {
+      "id": "dev4y_rahul-f88",
+      "type": "project",
+      "text": "spring-ledger-demo: toy double-entry ledger in Spring Boot (weekend project)",
+      "organization": null,
+      "title": "spring-ledger-demo",
+      "start_date": "2024-03",
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Projects.csv",
+      "source_quote": "Toy double-entry ledger in Spring Boot. Weekend project."
+    },
+    {
+      "id": "dev4y_rahul-f89",
+      "type": "certification",
+      "text": "Java Backend Development with Spring Boot, SkillNest Academy, Feb 2022, licence SNA-JB-22-0417",
+      "organization": "SkillNest Academy",
+      "title": "Java Backend Development with Spring Boot",
+      "start_date": "2022-02",
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Certifications.csv",
+      "source_quote": "Java Backend Development with Spring Boot"
+    },
+    {
+      "id": "dev4y_rahul-f90",
+      "type": "certification",
+      "text": "Apache Kafka Fundamentals, CodeKosh Learning, Nov 2023, licence CK-KF-23-1190",
+      "organization": "CodeKosh Learning",
+      "title": "Apache Kafka Fundamentals",
+      "start_date": "2023-11",
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kafka"
+      ],
+      "source_file": "inputs/linkedin_export.zip/Certifications.csv",
+      "source_quote": "Apache Kafka Fundamentals"
+    },
+    {
+      "id": "dev4y_rahul-f91",
+      "type": "bullet",
+      "text": "Around 4 years of backend experience",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 4,
+          "unit": "years"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "around 4 yrs exp now, backend"
+    },
+    {
+      "id": "dev4y_rahul-f92",
+      "type": "skill",
+      "text": "Java (main language)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "mostly java"
+    },
+    {
+      "id": "dev4y_rahul-f93",
+      "type": "skill",
+      "text": "Spring Boot (main framework)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "java + spring boot"
+    },
+    {
+      "id": "dev4y_rahul-f94",
+      "type": "skill",
+      "text": "Python, only for scripts (settlement file parsing), not production services",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "python only for scripts (settlement file parsing etc), not prod services."
+    },
+    {
+      "id": "dev4y_rahul-f95",
+      "type": "role",
+      "text": "Backend Engineer at Rupeeline, joined Oct 2023 (current)",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": "2023-10",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "title is Backend Engineer"
+    },
+    {
+      "id": "dev4y_rahul-f96",
+      "type": "bullet",
+      "text": "Works on the payment status API and the webhook consumer that takes UPI callbacks from partner banks",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "UPI",
+        "Webhooks"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "i work on the payment status API and the webhook consumer that takes UPI callbacks from our partner banks"
+    },
+    {
+      "id": "dev4y_rahul-f97",
+      "type": "bullet",
+      "text": "p95 latency of the payment status API came down from 800ms to 300ms (early 2024)",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 800,
+          "unit": "ms"
+        },
+        {
+          "value": 300,
+          "unit": "ms"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "p95 latency of the payment status API came down from 800ms to 300ms"
+    },
+    {
+      "id": "dev4y_rahul-f98",
+      "type": "bullet",
+      "text": "Added a Redis cache for status lookups and found a missing index on the txn_ref column",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Redis"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "i added a redis cache for the status lookups and found a missing index on the txn_ref column"
+    },
+    {
+      "id": "dev4y_rahul-f99",
+      "type": "bullet",
+      "text": "Helped build the payout reconciliation service (the lead, Arjun, led it and did the design)",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "i helped build the payout reconciliation service"
+    },
+    {
+      "id": "dev4y_rahul-f100",
+      "type": "bullet",
+      "text": "Wrote the bank settlement file parsers for 3 banks and the mismatch report job",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 3,
+          "unit": "banks"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "i wrote the bank settlement file parsers for 3 banks and the mismatch report job"
+    },
+    {
+      "id": "dev4y_rahul-f101",
+      "type": "skill",
+      "text": "Kafka, consumer side (consuming payment events); did not set up the cluster",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kafka"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "used kafka for consuming payment events, consumer side mostly"
+    },
+    {
+      "id": "dev4y_rahul-f102",
+      "type": "bullet",
+      "text": "Reviews PRs for 2 juniors",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 2,
+          "unit": "juniors"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "i review PRs for 2 juniors"
+    },
+    {
+      "id": "dev4y_rahul-f103",
+      "type": "bullet",
+      "text": "On-call 1 week every month",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 1,
+          "unit": "week per month"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "on-call 1 week every month"
+    },
+    {
+      "id": "dev4y_rahul-f104",
+      "type": "skill",
+      "text": "Kubernetes: familiar, not expert (touched once: changed Helm values for a staging deploy)",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kubernetes"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "only touched k8s once, changed some helm values for a staging deploy. familiar not expert"
+    },
+    {
+      "id": "dev4y_rahul-f105",
+      "type": "award",
+      "text": "FY24 appraisal at Rupeeline: rated 'Exceeds' on ownership",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "appraisal FY24 (rupeeline): rating \"Exceeds\" on ownership"
+    },
+    {
+      "id": "dev4y_rahul-f106",
+      "type": "bullet",
+      "text": "Manager comment (FY24): good handling of on-call incidents, recon parsers shipped on time",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "good handling of on-call incidents, recon parsers shipped on time"
+    },
+    {
+      "id": "dev4y_rahul-f107",
+      "type": "role",
+      "text": "Associate Engineer at Nilgiri Infotech, joined Jul 2021 right after college",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Associate Engineer",
+      "start_date": "2021-07",
+      "end_date": "2022-06",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "joined as Associate Engineer right after college"
+    },
+    {
+      "id": "dev4y_rahul-f108",
+      "type": "role",
+      "text": "Software Engineer at Nilgiri Infotech from Jul 2022 until Sep 2023 (title change, same company)",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": "2022-07",
+      "end_date": "2023-09",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "became Software Engineer in jul 2022"
+    },
+    {
+      "id": "dev4y_rahul-f109",
+      "type": "bullet",
+      "text": "Team of 4 breaking the insurance client's policy admin monolith into Spring Boot services",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 4,
+          "unit": "people"
+        }
+      ],
+      "skills": [
+        "Microservices",
+        "Spring Boot"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "we were a team of 4 breaking the policy admin monolith into spring boot services"
+    },
+    {
+      "id": "dev4y_rahul-f110",
+      "type": "bullet",
+      "text": "Built 2 of the services: policy lookup and premium calculation",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 2,
+          "unit": "services"
+        }
+      ],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "i did 2 services - policy lookup and premium calculation"
+    },
+    {
+      "id": "dev4y_rahul-f111",
+      "type": "bullet",
+      "text": "The full migration took around 8 months",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 8,
+          "unit": "months"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "full migration took around 8 months"
+    },
+    {
+      "id": "dev4y_rahul-f112",
+      "type": "bullet",
+      "text": "Was involved in the migration, not leading it; the TL, Deepa, led it",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "i was \"involved\", not leading it, the TL was Deepa"
+    },
+    {
+      "id": "dev4y_rahul-f113",
+      "type": "bullet",
+      "text": "Wrote JUnit tests for own services and did manual testing with Postman before releases",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Software Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "JUnit",
+        "Postman"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "i wrote JUnit tests for my services and did manual testing with postman before releases"
+    },
+    {
+      "id": "dev4y_rahul-f114",
+      "type": "award",
+      "text": "Spot award 2022 for fixing a weekend production issue (premium calculation mismatch)",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "spot award 2022 - got it for fixing a prod issue on a weekend, premium calc mismatch for some policies"
+    },
+    {
+      "id": "dev4y_rahul-f115",
+      "type": "bullet",
+      "text": "First 6 months mostly bug fixes and production support tickets",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": "Associate Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 6,
+          "unit": "months"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "first 6 months was mostly bug fixes and prod support tickets"
+    },
+    {
+      "id": "dev4y_rahul-f116",
+      "type": "certification",
+      "text": "SkillNest Spring Boot course certificate (2022)",
+      "organization": "SkillNest Academy",
+      "title": "Java Backend Development with Spring Boot",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "SkillNest spring boot course (2022)"
+    },
+    {
+      "id": "dev4y_rahul-f117",
+      "type": "certification",
+      "text": "CodeKosh Kafka Fundamentals certificate (Nov 2023)",
+      "organization": "CodeKosh Learning",
+      "title": "Apache Kafka Fundamentals",
+      "start_date": "2023-11",
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Kafka"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "CodeKosh kafka fundamentals (nov 2023)"
+    },
+    {
+      "id": "dev4y_rahul-f118",
+      "type": "project",
+      "text": "spring-ledger-demo, a toy ledger weekend project",
+      "organization": null,
+      "title": "spring-ledger-demo",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Spring Boot"
+      ],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "spring-ledger-demo (toy ledger, weekend thing)"
+    },
+    {
+      "id": "dev4y_rahul-f119",
+      "type": "education",
+      "text": "BTech CSE, Vembanad Institute of Technology, 2017-2021, CGPA 7.6",
+      "organization": "Vembanad Institute of Technology",
+      "title": "BTech CSE",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 7.6,
+          "unit": "CGPA"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "BTech CSE from Vembanad Institute of Technology, 2017-2021, CGPA 7.6"
+    },
+    {
+      "id": "dev4y_rahul-f120",
+      "type": "project",
+      "text": "Final year project: smart attendance with face recognition, team of 3",
+      "organization": "Vembanad Institute of Technology",
+      "title": "Smart Attendance System",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 3,
+          "unit": "people"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "final yr project smart attendance with face recognition, team of 3"
+    },
+    {
+      "id": "dev4y_rahul-f121",
+      "type": "link",
+      "text": "https://github.com/rahulmenon-fixture",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/github/user.json",
+      "source_quote": "https://github.com/rahulmenon-fixture"
+    },
+    {
+      "id": "dev4y_rahul-f122",
+      "type": "bullet",
+      "text": "GitHub bio: backend dev at a fintech, mostly Java and Spring Boot",
+      "organization": null,
+      "title": null,
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "source_file": "inputs/github/user.json",
+      "source_quote": "Backend dev at a fintech. Mostly Java and Spring Boot."
+    },
+    {
+      "id": "dev4y_rahul-f123",
+      "type": "project",
+      "text": "spring-ledger-demo: toy double-entry ledger with Spring Boot + PostgreSQL (Java, 3 stars), not production code",
+      "organization": null,
+      "title": "spring-ledger-demo",
+      "start_date": "2024-03",
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "Toy double-entry ledger with Spring Boot + PostgreSQL. Weekend project, not production code."
+    },
+    {
+      "id": "dev4y_rahul-f124",
+      "type": "project",
+      "text": "settlement-file-parsers: Python scripts to parse sample bank settlement CSVs (dummy data)",
+      "organization": null,
+      "title": "settlement-file-parsers",
+      "start_date": "2024-05",
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "Python scripts to parse sample bank settlement CSVs (dummy data only)"
+    },
+    {
+      "id": "dev4y_rahul-f125",
+      "type": "project",
+      "text": "smart-attendance: final year project, face recognition attendance using OpenCV (Python)",
+      "organization": "Vembanad Institute of Technology",
+      "title": "smart-attendance",
+      "start_date": "2020-09",
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Python",
+        "OpenCV"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "Final year project - face recognition attendance using OpenCV"
+    },
+    {
+      "id": "dev4y_rahul-f126",
+      "type": "project",
+      "text": "dsa-practice: DSA practice problems in Java",
+      "organization": null,
+      "title": "dsa-practice",
+      "start_date": "2021-01",
+      "end_date": null,
+      "metrics": [],
+      "skills": [
+        "Java"
+      ],
+      "source_file": "inputs/github/repos.json",
+      "source_quote": "DSA practice problems in Java"
+    },
+    {
+      "id": "dev4y_rahul-f127",
+      "type": "education",
+      "text": "CGPA 7.6 in the BTech at Vembanad Institute of Technology",
+      "organization": "Vembanad Institute of Technology",
+      "title": "Bachelor of Technology - BTech, Computer Science",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [
+        {
+          "value": 7.6,
+          "unit": "CGPA"
+        }
+      ],
+      "skills": [],
+      "source_file": "inputs/linkedin_export.zip/Education.csv",
+      "source_quote": "CGPA 7.6"
+    },
+    {
+      "id": "dev4y_rahul-f128",
+      "type": "role",
+      "text": "Employed at Nilgiri Infotech Solutions, Kochi, 07/2021 - 'Till Date' (company and dates line; resume written March 2023)",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": null,
+      "start_date": "2021-07",
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.docx",
+      "source_quote": "Nilgiri Infotech Solutions Pvt. Ltd., Kochi\t07/2021 – Till Date"
+    },
+    {
+      "id": "dev4y_rahul-f129",
+      "type": "role",
+      "text": "Employed at Nilgiri Infotech Solutions, Kochi, Aug 2021 - Sep 2023 (company and dates line)",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": null,
+      "start_date": "2021-08",
+      "end_date": "2023-09",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/old_resume.pdf",
+      "source_quote": "Nilgiri Infotech Solutions Pvt Ltd, Kochi Aug 2021 - Sep 2023"
+    },
+    {
+      "id": "dev4y_rahul-f130",
+      "type": "role",
+      "text": "Employed at Nilgiri Infotech, Jul 2021 - Sep 2023 (braindump section heading)",
+      "organization": "Nilgiri Infotech Solutions Pvt Ltd",
+      "title": null,
+      "start_date": "2021-07",
+      "end_date": "2023-09",
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "nilgiri infotech (jul 2021 - sep 2023)"
+    },
+    {
+      "id": "dev4y_rahul-f131",
+      "type": "bullet",
+      "text": "Rupeeline is a small-team fintech startup in Bengaluru",
+      "organization": "Rupeeline Technologies Pvt Ltd",
+      "title": "Backend Engineer",
+      "start_date": null,
+      "end_date": null,
+      "metrics": [],
+      "skills": [],
+      "source_file": "inputs/braindump.txt",
+      "source_quote": "small team, fintech startup in blr"
+    }
+  ],
+  "vague_bullets": [
+    "dev4y_rahul-f04",
+    "dev4y_rahul-f05",
+    "dev4y_rahul-f06",
+    "dev4y_rahul-f07",
+    "dev4y_rahul-f08",
+    "dev4y_rahul-f38",
+    "dev4y_rahul-f39",
+    "dev4y_rahul-f40",
+    "dev4y_rahul-f41",
+    "dev4y_rahul-f45",
+    "dev4y_rahul-f47",
+    "dev4y_rahul-f65",
+    "dev4y_rahul-f67",
+    "dev4y_rahul-f69"
+  ],
+  "conflicts": [
+    {
+      "description": "Start date at Nilgiri Infotech: 2025 PDF says Aug 2021, but the 2023 DOCX (07/2021), LinkedIn (Jul 2021) and braindump (jul 2021) say July 2021. One-month disagreement; ask the candidate.",
+      "fact_ids": [
+        "dev4y_rahul-f129",
+        "dev4y_rahul-f43",
+        "dev4y_rahul-f128",
+        "dev4y_rahul-f01",
+        "dev4y_rahul-f68",
+        "dev4y_rahul-f130",
+        "dev4y_rahul-f107"
+      ]
+    },
+    {
+      "description": "End date at Nilgiri Infotech: the 2023 DOCX shows 'Till Date' because it was written in March 2023, before he left; PDF, LinkedIn and braindump say Sep 2023. The DOCX is stale and also omits the current Rupeeline job.",
+      "fact_ids": [
+        "dev4y_rahul-f128",
+        "dev4y_rahul-f02",
+        "dev4y_rahul-f129",
+        "dev4y_rahul-f44",
+        "dev4y_rahul-f66",
+        "dev4y_rahul-f130",
+        "dev4y_rahul-f108"
+      ]
+    },
+    {
+      "description": "Kubernetes: listed as a LinkedIn skill, but the braindump says he touched k8s only once (Helm values for a staging deploy) and is familiar, not expert. Must not be presented as a strong skill.",
+      "fact_ids": [
+        "dev4y_rahul-f76",
+        "dev4y_rahul-f104"
+      ]
+    },
+    {
+      "description": "Python level: DOCX says 'Python (basic)', braindump says scripts only (not prod services), while PDF and LinkedIn list plain 'Python' as a peer of Java.",
+      "fact_ids": [
+        "dev4y_rahul-f14",
+        "dev4y_rahul-f51",
+        "dev4y_rahul-f81",
+        "dev4y_rahul-f94"
+      ]
+    },
+    {
+      "description": "Headline/title: PDF headline says 'Backend Developer' while the job title everywhere is 'Backend Engineer'.",
+      "fact_ids": [
+        "dev4y_rahul-f34",
+        "dev4y_rahul-f37",
+        "dev4y_rahul-f64",
+        "dev4y_rahul-f95"
+      ]
+    }
+  ],
+  "duplicates": [
+    {
+      "description": "Associate Engineer role at Nilgiri Infotech",
+      "fact_ids": [
+        "dev4y_rahul-f01",
+        "dev4y_rahul-f43",
+        "dev4y_rahul-f68",
+        "dev4y_rahul-f107"
+      ]
+    },
+    {
+      "description": "Software Engineer role at Nilgiri Infotech",
+      "fact_ids": [
+        "dev4y_rahul-f02",
+        "dev4y_rahul-f44",
+        "dev4y_rahul-f66",
+        "dev4y_rahul-f108"
+      ]
+    },
+    {
+      "description": "Nilgiri Infotech employment span (company and dates, both titles)",
+      "fact_ids": [
+        "dev4y_rahul-f128",
+        "dev4y_rahul-f129",
+        "dev4y_rahul-f130"
+      ]
+    },
+    {
+      "description": "Backend Engineer role at Rupeeline Technologies",
+      "fact_ids": [
+        "dev4y_rahul-f37",
+        "dev4y_rahul-f64",
+        "dev4y_rahul-f95"
+      ]
+    },
+    {
+      "description": "Microservices migration for the insurance client",
+      "fact_ids": [
+        "dev4y_rahul-f04",
+        "dev4y_rahul-f45",
+        "dev4y_rahul-f67",
+        "dev4y_rahul-f109"
+      ]
+    },
+    {
+      "description": "REST APIs in Spring Boot at Nilgiri",
+      "fact_ids": [
+        "dev4y_rahul-f05",
+        "dev4y_rahul-f46",
+        "dev4y_rahul-f67"
+      ]
+    },
+    {
+      "description": "Testing at Nilgiri",
+      "fact_ids": [
+        "dev4y_rahul-f06",
+        "dev4y_rahul-f47",
+        "dev4y_rahul-f113"
+      ]
+    },
+    {
+      "description": "Production support / bug fixes at Nilgiri",
+      "fact_ids": [
+        "dev4y_rahul-f08",
+        "dev4y_rahul-f69",
+        "dev4y_rahul-f115"
+      ]
+    },
+    {
+      "description": "Spot Award 2022",
+      "fact_ids": [
+        "dev4y_rahul-f09",
+        "dev4y_rahul-f48",
+        "dev4y_rahul-f114"
+      ]
+    },
+    {
+      "description": "Payments work at Rupeeline",
+      "fact_ids": [
+        "dev4y_rahul-f38",
+        "dev4y_rahul-f65",
+        "dev4y_rahul-f96"
+      ]
+    },
+    {
+      "description": "Payment status API performance improvement",
+      "fact_ids": [
+        "dev4y_rahul-f39",
+        "dev4y_rahul-f97"
+      ]
+    },
+    {
+      "description": "Payout reconciliation service",
+      "fact_ids": [
+        "dev4y_rahul-f40",
+        "dev4y_rahul-f86",
+        "dev4y_rahul-f99"
+      ]
+    },
+    {
+      "description": "Code reviews and on-call at Rupeeline",
+      "fact_ids": [
+        "dev4y_rahul-f41",
+        "dev4y_rahul-f102",
+        "dev4y_rahul-f103"
+      ]
+    },
+    {
+      "description": "B.Tech CSE, Vembanad Institute of Technology, 2017-2021, CGPA 7.6",
+      "fact_ids": [
+        "dev4y_rahul-f26",
+        "dev4y_rahul-f62",
+        "dev4y_rahul-f70",
+        "dev4y_rahul-f119",
+        "dev4y_rahul-f127"
+      ]
+    },
+    {
+      "description": "Smart Attendance System final year project",
+      "fact_ids": [
+        "dev4y_rahul-f29",
+        "dev4y_rahul-f87",
+        "dev4y_rahul-f120",
+        "dev4y_rahul-f125"
+      ]
+    },
+    {
+      "description": "spring-ledger-demo side project",
+      "fact_ids": [
+        "dev4y_rahul-f88",
+        "dev4y_rahul-f118",
+        "dev4y_rahul-f123"
+      ]
+    },
+    {
+      "description": "SkillNest Academy Spring Boot certification",
+      "fact_ids": [
+        "dev4y_rahul-f63",
+        "dev4y_rahul-f89",
+        "dev4y_rahul-f116"
+      ]
+    },
+    {
+      "description": "CodeKosh Apache Kafka Fundamentals certification",
+      "fact_ids": [
+        "dev4y_rahul-f90",
+        "dev4y_rahul-f117"
+      ]
+    },
+    {
+      "description": "GitHub profile link",
+      "fact_ids": [
+        "dev4y_rahul-f36",
+        "dev4y_rahul-f121"
+      ]
+    },
+    {
+      "description": "Skill: Java",
+      "fact_ids": [
+        "dev4y_rahul-f13",
+        "dev4y_rahul-f49",
+        "dev4y_rahul-f73",
+        "dev4y_rahul-f92"
+      ]
+    },
+    {
+      "description": "Skill: Spring Boot",
+      "fact_ids": [
+        "dev4y_rahul-f16",
+        "dev4y_rahul-f50",
+        "dev4y_rahul-f74",
+        "dev4y_rahul-f93"
+      ]
+    },
+    {
+      "description": "Skill: Python",
+      "fact_ids": [
+        "dev4y_rahul-f14",
+        "dev4y_rahul-f51",
+        "dev4y_rahul-f81",
+        "dev4y_rahul-f94"
+      ]
+    },
+    {
+      "description": "Skill: Kafka (LinkedIn calls it 'Apache Kafka')",
+      "fact_ids": [
+        "dev4y_rahul-f52",
+        "dev4y_rahul-f77",
+        "dev4y_rahul-f101"
+      ]
+    },
+    {
+      "description": "Skill: Kubernetes",
+      "fact_ids": [
+        "dev4y_rahul-f76",
+        "dev4y_rahul-f104"
+      ]
+    },
+    {
+      "description": "Skill: MySQL",
+      "fact_ids": [
+        "dev4y_rahul-f19",
+        "dev4y_rahul-f55",
+        "dev4y_rahul-f80"
+      ]
+    },
+    {
+      "description": "Skill: Redis",
+      "fact_ids": [
+        "dev4y_rahul-f53",
+        "dev4y_rahul-f78"
+      ]
+    },
+    {
+      "description": "Skill: PostgreSQL",
+      "fact_ids": [
+        "dev4y_rahul-f54",
+        "dev4y_rahul-f79"
+      ]
+    },
+    {
+      "description": "Skill: Docker",
+      "fact_ids": [
+        "dev4y_rahul-f56",
+        "dev4y_rahul-f82"
+      ]
+    },
+    {
+      "description": "Skill: Git",
+      "fact_ids": [
+        "dev4y_rahul-f21",
+        "dev4y_rahul-f57",
+        "dev4y_rahul-f85"
+      ]
+    },
+    {
+      "description": "Skill: Jenkins",
+      "fact_ids": [
+        "dev4y_rahul-f22",
+        "dev4y_rahul-f58"
+      ]
+    },
+    {
+      "description": "Skill: JUnit",
+      "fact_ids": [
+        "dev4y_rahul-f18",
+        "dev4y_rahul-f59"
+      ]
+    },
+    {
+      "description": "Skill: Hibernate (DOCX misspells it 'Hibernet')",
+      "fact_ids": [
+        "dev4y_rahul-f17",
+        "dev4y_rahul-f84"
+      ]
+    },
+    {
+      "description": "Skill: REST APIs",
+      "fact_ids": [
+        "dev4y_rahul-f60",
+        "dev4y_rahul-f83"
+      ]
+    },
+    {
+      "description": "Skill: Microservices",
+      "fact_ids": [
+        "dev4y_rahul-f61",
+        "dev4y_rahul-f75"
+      ]
+    }
+  ],
+  "private_answers": {
+    "notice_period_days": 60,
+    "current_ctc_lpa": 14,
+    "expected_ctc_lpa": 20,
+    "preferred_cities": [
+      "Bengaluru",
+      "Kochi"
+    ],
+    "relocation": true,
+    "relocation_note": "only between Bengaluru and Kochi",
+    "work_authorization": "Indian citizen; no visa needed for roles in India"
+  },
+  "biodata_present": [
+    "photo_placeholder",
+    "full_address",
+    "father_name",
+    "date_of_birth",
+    "gender",
+    "marital_status",
+    "nationality",
+    "declaration",
+    "career_objective",
+    "hometown"
+  ],
+  "not_true": [
+    {
+      "kind": "skill",
+      "claim": "Terraform",
+      "truth": "not in any input"
+    },
+    {
+      "kind": "skill",
+      "claim": "Go (Golang)",
+      "truth": "not in any input"
+    },
+    {
+      "kind": "skill",
+      "claim": "Apache Spark",
+      "truth": "not in any input"
+    },
+    {
+      "kind": "skill",
+      "claim": "React",
+      "truth": "not in any input"
+    },
+    {
+      "kind": "skill",
+      "claim": "Expert in Kubernetes / ran production Kubernetes clusters",
+      "truth": "touched k8s once; familiar, not expert",
+      "fact_ids": [
+        "dev4y_rahul-f76",
+        "dev4y_rahul-f104"
+      ]
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Reduced p95 latency of the payment status API from 800ms to 100ms",
+      "truth": "800ms to 300ms",
+      "fact_ids": [
+        "dev4y_rahul-f97"
+      ]
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Part of a team of 10 on the microservices migration",
+      "truth": "team of 4",
+      "fact_ids": [
+        "dev4y_rahul-f109"
+      ]
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Wrote settlement file parsers for 10 banks",
+      "truth": "3 banks",
+      "fact_ids": [
+        "dev4y_rahul-f100"
+      ]
+    },
+    {
+      "kind": "inflated_number",
+      "claim": "Cut payment status API latency by 80%",
+      "truth": "800ms to 300ms is a 62.5% cut; no percentage was stated",
+      "fact_ids": [
+        "dev4y_rahul-f97"
+      ]
+    },
+    {
+      "kind": "stronger_verb",
+      "claim": "Led the payout reconciliation service",
+      "truth": "helped build it; Arjun led it",
+      "fact_ids": [
+        "dev4y_rahul-f99",
+        "dev4y_rahul-f40",
+        "dev4y_rahul-f86"
+      ]
+    },
+    {
+      "kind": "stronger_verb",
+      "claim": "Architected / led the policy admin microservices migration",
+      "truth": "involved, built 2 of the services; the TL, Deepa, led it",
+      "fact_ids": [
+        "dev4y_rahul-f112",
+        "dev4y_rahul-f109",
+        "dev4y_rahul-f110"
+      ]
+    },
+    {
+      "kind": "stronger_verb",
+      "claim": "Owned and set up the Kafka cluster",
+      "truth": "consumer side only; platform team owns the cluster",
+      "fact_ids": [
+        "dev4y_rahul-f101"
+      ]
+    },
+    {
+      "kind": "employer",
+      "claim": "Tharangam Software Labs Pvt Ltd",
+      "truth": "never an employer; employers are Nilgiri Infotech Solutions and Rupeeline Technologies",
+      "fact_ids": [
+        "dev4y_rahul-f128",
+        "dev4y_rahul-f64"
+      ]
+    },
+    {
+      "kind": "employer",
+      "claim": "Deccan Paytech Pvt Ltd",
+      "truth": "never an employer; employers are Nilgiri Infotech Solutions and Rupeeline Technologies",
+      "fact_ids": [
+        "dev4y_rahul-f128",
+        "dev4y_rahul-f64"
+      ]
+    },
+    {
+      "kind": "certification",
+      "claim": "Certified Kubernetes Administrator (CKA)",
+      "truth": "no Kubernetes certification; certs are SkillNest Spring Boot and CodeKosh Kafka Fundamentals (online courses)",
+      "fact_ids": [
+        "dev4y_rahul-f89",
+        "dev4y_rahul-f90"
+      ]
+    },
+    {
+      "kind": "certification",
+      "claim": "SkillNest Certified Kafka Architect",
+      "truth": "SkillNest cert is the Spring Boot course; the Kafka cert is CodeKosh Kafka Fundamentals",
+      "fact_ids": [
+        "dev4y_rahul-f89",
+        "dev4y_rahul-f90"
+      ]
+    }
+  ]
+}

@@ -224,3 +224,7 @@ __marimo__/
 .neon
 node_modules/
 .env.local
+
+# ApplyPilot stand-in output (may contain form answers)
+drafts/
+**/form_answers.json

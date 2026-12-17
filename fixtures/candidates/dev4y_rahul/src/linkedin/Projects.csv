@@ -1,0 +1,4 @@
+Title,Description,Url,Started On,Finished On
+Payout Reconciliation Service,Service that matches bank payout settlement files against our internal ledger and flags mismatches.,,Jan 2024,Jun 2024
+Smart Attendance System,Final year project - face recognition based attendance using Python and OpenCV.,,Aug 2020,Apr 2021
+spring-ledger-demo,Toy double-entry ledger in Spring Boot. Weekend project.,https://github.com/rahulmenon-fixture/spring-ledger-demo,Mar 2024,
