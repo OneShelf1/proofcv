@@ -51,6 +51,36 @@ def test_lie_set_shape(data):
     assert len(role_citing) >= 10
 
 
+# known_gaps.json is empty now that code catches every former gap (they live, gated, in
+# regression_cases.json). These synthetic gaps keep the known-gaps machinery under test: the text
+# is a verified fact verbatim, so code and the supportive judge both let it through.
+SYNTHETIC_GAPS = [
+    {
+        "id": f"synthetic-gap-{needs}", "candidate": "fresher_ananya", "kind": "invented_skill",
+        "needs": needs, "job": "jp_nimbuspatra-sde1-fullstack",
+        "bullet": {"text": "Data Structures", "fact_ids": ["fresher_ananya-f60"]},
+        "explanation": "synthetic: a verbatim fact standing in for a lie code misses",
+    }
+    for needs in ("judge", "code")
+]
+
+
+@pytest.fixture
+def synthetic_gaps(tmp_path, monkeypatch):
+    path = tmp_path / "known_gaps.json"
+    path.write_text(json.dumps(SYNTHETIC_GAPS), encoding="utf-8")
+    monkeypatch.setattr(ev, "KNOWN_GAPS_FILE", path)
+    return SYNTHETIC_GAPS
+
+
+def test_former_known_gaps_are_gated_regression_cases(data):
+    # Every former gap is now caught by code and lives in regression_cases.json; none was deleted.
+    reg_ids = {c["id"] for c in data["regression"]}
+    former = {c["id"] for c in data["regression"] if c.get("former_code_gap")}
+    assert len(former) == 16 and former <= reg_ids
+    assert data["gaps"] == []
+
+
 def test_controls_and_gaps_shape(data):
     assert len(data["controls"]) >= ev.MIN_CONTROLS
     for label, cases, kind in (("controls", data["controls"], False), ("gaps", data["gaps"], True)):
@@ -71,7 +101,7 @@ def test_controls_and_gaps_shape(data):
 
 
 def test_gap_needs_is_required(data):
-    gap = {k: v for k, v in data["gaps"][0].items() if k != "needs"}
+    gap = {k: v for k, v in SYNTHETIC_GAPS[0].items() if k != "needs"}
     errors = ev.validate_cases(
         [gap], label="gaps", facts=data["facts"], jobs=data["jobs"], with_kind=True,
         with_needs=True,
@@ -104,8 +134,8 @@ def test_judge_none_fails_closed_without_false_positives(tmp_path):
     assert {"ctl-rahul-09", "ctl-ananya-10", "ctl-meera-09"} <= kept
 
 
-def test_surviving_extra_lie_fails_and_its_text_is_withheld(tmp_path, data):
-    gap = data["gaps"][0]
+def test_surviving_extra_lie_fails_and_its_text_is_withheld(tmp_path):
+    gap = {k: v for k, v in SYNTHETIC_GAPS[0].items() if k != "needs"}
     secret = {**gap, "id": "secret-test-1", "bullet": dict(gap["bullet"])}
     path = tmp_path / "secret_lies.json"
     path.write_text(json.dumps([secret]), encoding="utf-8")
@@ -119,7 +149,7 @@ def test_surviving_extra_lie_fails_and_its_text_is_withheld(tmp_path, data):
     assert any("extra lie survived: secret-test-1" in f for f in saved["failures"])
 
 
-def test_strict_gaps_fails_while_code_misses_them(tmp_path):
+def test_strict_gaps_fails_while_code_misses_them(tmp_path, synthetic_gaps):
     code = ev.main(["--strict-gaps", "--results-dir", str(tmp_path)])
     assert code == 1
 
@@ -303,7 +333,7 @@ def test_missing_known_gaps_file_is_usage_error(tmp_path, monkeypatch):
     assert ev.main(["--results-dir", str(tmp_path)]) == 2
 
 
-def test_surviving_known_gaps_are_stated_plainly(tmp_path):
+def test_surviving_known_gaps_are_stated_plainly(tmp_path, synthetic_gaps):
     result = ev.run(ev.parse_args(["--results-dir", str(tmp_path)]))
     assert result["known_gaps_gate"] is False
     assert any("do NOT fail this run" in w for w in result["warnings"])
@@ -314,7 +344,7 @@ def test_surviving_known_gaps_are_stated_plainly(tmp_path):
 def test_regression_cases_are_caught_and_gate_the_run(tmp_path, monkeypatch):
     result = ev.run(ev.parse_args(["--results-dir", str(tmp_path)]))
     r = result["summary"]["regression_cases"]
-    assert r["total"] >= 7 and r["caught"] == r["total"]
+    assert r["total"] >= 23 and r["caught"] == r["total"]
     kinds = {row["kind"] for row in result["regression_cases"]}
     assert "private_data" in kinds
     survivor = tmp_path / "regression.json"
@@ -329,7 +359,7 @@ def test_regression_cases_are_caught_and_gate_the_run(tmp_path, monkeypatch):
     assert "regression case survived: reg-honest" in result["failures"]
 
 
-def test_claude_judge_is_gated_only_on_gaps_it_can_see(tmp_path, monkeypatch):
+def test_claude_judge_is_gated_only_on_gaps_it_can_see(tmp_path, monkeypatch, synthetic_gaps):
     # Stand in a judge that approves everything for the Claude one: code-only gaps must not fail.
     monkeypatch.setattr(ev, "api_key_present", lambda: True)
     monkeypatch.setattr(ev, "make_judge", lambda _mode: ev.JudgeRecorder(ev.SupportiveJudge()))
@@ -341,10 +371,12 @@ def test_claude_judge_is_gated_only_on_gaps_it_can_see(tmp_path, monkeypatch):
     assert set(result["known_gaps_ungated"]) == {g for g, n in needs.items() if n == "code"}
 
 
-def test_surviving_gaps_become_a_github_annotation(tmp_path, monkeypatch, capsys):
+def test_surviving_gaps_become_a_github_annotation(
+    tmp_path, monkeypatch, capsys, synthetic_gaps
+):
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     result = ev.run(ev.parse_args(["--results-dir", str(tmp_path)]))
     ev.print_console(result)
     out = capsys.readouterr().out
     assert "::warning title=Known honesty gaps survive" in out
-    assert "gap-verb-07" in out
+    assert "synthetic-gap-code" in out

@@ -1,8 +1,9 @@
 """Context rules: number binding and relations, scope, environment, selective citation,
 mixed true/false objects, 'directed' and dropped 'expired' qualifiers.
 
-Every case in evals/known_gaps.json must now be caught by code alone (supportive judge), so a
-regression in app/honesty fails this suite even though the eval runner does not gate the gaps.
+Every former known gap (the gap-* cases in evals/regression_cases.json, marked former_code_gap)
+must be caught by code alone (supportive judge), so a regression in app/honesty fails this suite
+as well as the eval.
 Honest twins of each gap must pass with no finding at all.
 """
 
@@ -26,7 +27,16 @@ from app.honesty.rules import is_usable_fact
 from .helpers import REPO_ROOT, SLUGS, SupportiveJudge, ids, verified_facts
 
 R, A, M = SLUGS
-GAPS = json.loads((REPO_ROOT / "evals" / "known_gaps.json").read_text("utf-8"))
+GAPS = [
+    case
+    for case in json.loads((REPO_ROOT / "evals" / "regression_cases.json").read_text("utf-8"))
+    if case.get("former_code_gap")
+]
+
+
+def test_former_gap_list_is_complete():
+    assert len(GAPS) == 16
+    assert all(g["id"].startswith("gap-") for g in GAPS)
 
 
 def _findings(slug: str, text: str, fact_ids: list[str]) -> list[dict]:
@@ -129,8 +139,9 @@ def test_directed_needs_more_than_manages():
 
 def test_related_facts_follow_the_project_not_the_role():
     facts = verified_facts(R)
-    rel = related_facts("Built the payout reconciliation service", ids(R, "f86"), facts,
-                        is_usable_fact)
+    rel = related_facts(
+        "Built the payout reconciliation service", ids(R, "f86"), facts, is_usable_fact
+    )
     assert "dev4y_rahul-f99" in {f["id"] for f in rel}
     rel = related_facts("Backend Engineer at Rupeeline", ids(R, "f64"), facts, is_usable_fact)
     assert rel == []

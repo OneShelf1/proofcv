@@ -78,12 +78,14 @@ def _validation_fields(exc: RequestValidationError) -> list[dict[str, str]]:
     return fields or [{"field": "body", "message": "Invalid request."}]
 
 
-def _body_from_detail(status: int, detail: Any) -> dict[str, Any]:
+def _body_from_detail(status: int, detail: Any, path: str = "") -> dict[str, Any]:
     if isinstance(detail, dict) and "error" in detail:
         body = dict(detail)
+        if body["error"] == "insufficient_scope":
+            if path.startswith("/app"):  # /app has no scopes: keep its contract's error codes
+                return {"error": "unauthorized", "message": "Not allowed."}
+            body.setdefault("message", f"This key lacks the {body.get('required')} scope.")
         body.setdefault("message", body["error"].replace("_", " ").capitalize() + ".")
-        if body["error"] == "insufficient_scope":  # never on /app; keep the contract shape
-            body = {"error": "unauthorized", "message": "Not allowed."}
         return body
     code = _STATUS_CODES.get(status, "internal_error" if status >= 500 else "validation_error")
     message = detail if isinstance(detail, str) and status < 500 else None
@@ -120,7 +122,7 @@ def install_error_handlers(app: FastAPI) -> None:
             headers["WWW-Authenticate"] = APP_REALM
         return JSONResponse(
             status_code=exc.status_code,
-            content=_body_from_detail(exc.status_code, exc.detail),
+            content=_body_from_detail(exc.status_code, exc.detail, request.url.path),
             headers=headers or None,
         )
 

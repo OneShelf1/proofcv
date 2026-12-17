@@ -6,8 +6,16 @@ Shapes follow contracts/schemas (tailor_output, honesty_report, job); test_contr
 from __future__ import annotations
 
 import copy
+import sys
+from pathlib import Path
 
 import pytest
+
+# Import the package from src/ even when the editable install's .pth file is skipped (macOS can
+# mark it hidden, and Python 3.12+ ignores hidden .pth files).
+_SRC = str(Path(__file__).resolve().parents[1] / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
 
 BASE_URL = "https://proofcv.test"
 API = f"{BASE_URL}/api/v1"

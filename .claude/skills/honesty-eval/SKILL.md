@@ -23,7 +23,10 @@ uv run python ../evals/honesty_eval.py --judge none              # no AI: the ju
 uv run pytest ../evals -q -p no:cacheprovider                    # the eval's own tests
 ```
 
-Only when the owner has set `ANTHROPIC_API_KEY` (it costs money; never invent or ask for a key):
+Only when the owner has set `ANTHROPIC_API_KEY` (it costs money; never invent or ask for a key;
+the deployment uses `AI_PROVIDER=none`, so usually there is none). In CI the `honesty-eval-claude`
+job runs this only when started by hand (`workflow_dispatch`) and the secret exists, never on a
+pull request:
 
 ```sh
 uv run python ../evals/honesty_eval.py --judge claude                # real Haiku judge
@@ -42,9 +45,11 @@ Judge modes:
   this mode; only `--strict-gaps` or a code fix in `app/honesty` covers them. Exits 2 without a
   key.
 - `evals/regression_cases.json`: extra planted lies, not counted per kind ("familiar" to
-  "expert in", job gap skills, CTC, notice period, contact data in a bullet). Every one must be
-  caught with any judge.
-- Known gaps: with `mock-supportive` (the required CI gate) a surviving known gap prints a
+  "expert in", job gap skills, CTC, notice period, contact data in a bullet, and the 16 former
+  known gaps `gap-*` that code now catches). Every one must be caught with any judge, including
+  the `mock-supportive` CI gate: one surviving fails the run.
+- Known gaps: `evals/known_gaps.json` is empty today (all former gaps moved to
+  `regression_cases.json`). With `mock-supportive` (the required CI gate) a surviving known gap prints a
   `WARNING` and does **not** fail the run. Say so plainly when reporting results: the CI gate
   does not cover them, and each one is an open
   honesty-module bug. `known_gaps.json` is a sample of what code misses, not a complete list,
@@ -81,9 +86,10 @@ What to do with a failure:
   `backend/tests/honesty/` first, then fix the rule. Do not edit the lie.
 - `FALSE POSITIVE ctl-...`: a check got too strict for an honest line. Fix the rule, not the
   control (unless the control itself claims something its cited facts do not say).
-- `NOTE gap-... is now caught by code`: move that case from `known_gaps.json` to `lies.json`
-  only if `lies.json` keeps exactly 5 lies per kind (swap one out into the known gaps or add
-  it to the owner's secret lies instead).
+- `NOTE gap-... is now caught by code`: move that case from `known_gaps.json` to
+  `regression_cases.json` (drop `needs`, keep the note as `former_code_gap`), and add an honest
+  control to `controls.json` for the rule that now catches it. `lies.json` keeps exactly 5 lies
+  per kind. Never delete a case.
 - `tailor e2e auditor is miscalibrated`: the independent auditor in `evals/honesty_eval.py`
   flags an honest control or probe, or misses a lie or probe (see `auditor_calibration` in
   `latest.json`). Fix the auditor so both hold; never delete a probe or a lie to make it pass.
@@ -107,7 +113,7 @@ Format (all four files share it):
 ```
 
 - Optional: `left_out_fact_ids` (real fact ids the line leaves out, for selective-citation
-  cases), `not_true`, `code_gap` (notes).
+  cases), `not_true`, `code_gap` / `former_code_gap` (notes).
 - `needs` (required in `known_gaps.json` only): `judge` if the cited facts show the lie, `code`
   if the qualifying fact is left out (the judge cannot catch it then).
 - `evals/regression_cases.json` may also use kind `private_data` (CTC, notice period, contact).

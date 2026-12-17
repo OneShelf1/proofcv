@@ -21,6 +21,7 @@ from app.importers import (
     parse_evidence,
 )
 from app.importers.documents import NO_NAME_NOTES_WARNING, NO_NAME_WARNING
+from app.importers.resume_parser import CODE_PARSER_WARNING
 from app.importers.scoring import score_source
 from app.importers.text import collapse
 from tests.importers.conftest import (
@@ -500,10 +501,11 @@ def test_pdf_errors_inside_pypdf_become_import_failed(monkeypatch):
 
 
 @pytest.mark.parametrize("slug,kind", CASES)
-def test_ai_unavailable_keeps_text_and_returns_zero_facts(slug, kind):
+def test_ai_unavailable_keeps_text_and_returns_code_drafts(slug, kind):
     result = run_import(slug, kind, FakeProvider(unavailable=True))
-    assert result.facts == []
-    assert NO_AI_WARNING in result.warnings
+    assert result.facts  # the code-only parser's word-for-word drafts
+    assert all(f["status"] == "unverified" and f["confidence"] <= 0.5 for f in result.facts)
+    assert CODE_PARSER_WARNING in result.warnings
     assert "add facts by form" in NO_AI_WARNING
     assert result.source_text.strip()
     if kind != "braindump":
@@ -522,7 +524,7 @@ def test_none_provider_from_ai_layer_if_present():
 
     provider = get_provider(Settings(ai_provider="none"))
     result = run_import("dev4y_rahul", "pdf", provider)
-    assert result.facts == [] and NO_AI_WARNING in result.warnings
+    assert result.facts and CODE_PARSER_WARNING in result.warnings
 
 
 def test_corrupt_files_raise_import_failed():

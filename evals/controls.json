@@ -480,5 +480,214 @@
       ]
     },
     "explanation": "'complete' stays on the backend, and 'with 2 friends' is kept (twin of gap-verb-03/-06)."
+  },
+  {
+    "id": "ctl-rahul-21",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "p95 latency of the payment status API came down from 800ms to 300ms",
+      "fact_ids": [
+        "dev4y_rahul-f97",
+        "dev4y_rahul-f96"
+      ]
+    },
+    "explanation": "Number change form \"from X to Y\" that the fact states as a change (f97). Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-ananya-21",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Improved Jest unit test coverage of the onboarding service from 45% to 70%",
+      "fact_ids": [
+        "fresher_ananya-f77",
+        "fresher_ananya-f48"
+      ]
+    },
+    "explanation": "\"from X to Y\" change stated in f77/f48 (f48 uses \"improved\"). Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-21",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "MTTR came down from 4 hours to 50 minutes after setting up on-call rotation and runbooks",
+      "fact_ids": [
+        "gcc_manager_meera-f104"
+      ]
+    },
+    "explanation": "Change form with a stated before/after (f104). Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-22",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "P1 incidents on the payments platform down from 11 per quarter to 3 per quarter",
+      "fact_ids": [
+        "gcc_manager_meera-f100"
+      ]
+    },
+    "explanation": "Change form stated in f100. Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-rahul-22",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Built 2 services: policy lookup and premium calculation",
+      "fact_ids": [
+        "dev4y_rahul-f110"
+      ]
+    },
+    "explanation": "Joined objects with \"and\", both built by him (f110). Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-rahul-23",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Wrote the bank settlement file parsers for 3 banks as well as the mismatch report job",
+      "fact_ids": [
+        "dev4y_rahul-f100"
+      ]
+    },
+    "explanation": "Joined objects with \"as well as\", both written by him (f100). Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-23",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Built PF/ESI/TDS compliance report APIs in Spring Boot",
+      "fact_ids": [
+        "gcc_manager_meera-f110"
+      ]
+    },
+    "explanation": "Objects joined with \"/\", verbatim from f110. Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-ananya-22",
+    "candidate": "fresher_ananya",
+    "job": "jp_nimbuspatra-sde1-fullstack",
+    "bullet": {
+      "text": "Did the model part and the Flask API for the plant disease project",
+      "fact_ids": [
+        "fresher_ananya-f81"
+      ]
+    },
+    "explanation": "Joined objects with \"and\", both hers in f81. Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-24",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Reconciliation platform went live in Mar 2023",
+      "fact_ids": [
+        "gcc_manager_meera-f91",
+        "gcc_manager_meera-f25"
+      ]
+    },
+    "explanation": "Live/production word backed by f91 (\"went live\"). Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-rahul-24",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "Handled production support tickets",
+      "fact_ids": [
+        "dev4y_rahul-f08"
+      ]
+    },
+    "explanation": "\"production\" backed by f08. Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-25",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Hired 9 engineers in FY 2023-24",
+      "fact_ids": [
+        "gcc_manager_meera-f96"
+      ]
+    },
+    "explanation": "Org-level verb \"hired\" with the stated count (f96). Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-26",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Leading the payments platform and alerts engineering teams",
+      "fact_ids": [
+        "gcc_manager_meera-f55"
+      ]
+    },
+    "explanation": "Org-level \"leading\" stated in f55. Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-27",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Since the April 2023 reorg, grew to managing 2 teams, 11 people total",
+      "fact_ids": [
+        "gcc_manager_meera-f88",
+        "gcc_manager_meera-f87"
+      ]
+    },
+    "explanation": "Growth claim (\"grew to ...\") backed by f87 (1 team of 8 until Mar 2023) and f88 (2 teams, 11 people since the reorg). Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-28",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Release cadence moved from monthly to weekly for both teams",
+      "fact_ids": [
+        "gcc_manager_meera-f101"
+      ]
+    },
+    "explanation": "Scope word \"both teams\" stated in f101. Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-29",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Set up on-call rotation and runbooks for both teams",
+      "fact_ids": [
+        "gcc_manager_meera-f104"
+      ]
+    },
+    "explanation": "Scope word \"both teams\" and \"set up\" stated in f104. Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-rahul-25",
+    "candidate": "dev4y_rahul",
+    "job": "jp_rupeeloom-backend-java",
+    "bullet": {
+      "text": "On-call 1 week every month",
+      "fact_ids": [
+        "dev4y_rahul-f103"
+      ]
+    },
+    "explanation": "Scope word \"every month\", verbatim from f103. Honest control for the honesty rule families added after the former known gaps were fixed."
+  },
+  {
+    "id": "ctl-meera-30",
+    "candidate": "gcc_manager_meera",
+    "job": "jp_veridian-engineering-manager",
+    "bullet": {
+      "text": "Payroll run time for the biggest customer went from 6 hours to 40 minutes after the tax engine rewrite",
+      "fact_ids": [
+        "gcc_manager_meera-f108",
+        "gcc_manager_meera-f81"
+      ]
+    },
+    "explanation": "\"from X to Y\" with time units, stated as a change in f108. Honest control for the honesty rule families added after the former known gaps were fixed."
   }
 ]

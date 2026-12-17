@@ -1054,7 +1054,7 @@ def print_console(result: dict[str, Any]) -> None:
         if not row["caught"]:
             print(f"    survived {row['id']} ({row['kind']}): needs {row['needs']}")
         elif result["judge"] == "mock-supportive":
-            print(f"    NOTE {row['id']} is now caught by code: move it to lies.json")
+            print(f"    NOTE {row['id']} is now caught by code: move it to regression_cases.json")
     r = s["regression_cases"]
     print(f"  regression cases (not counted per kind): {r['caught']}/{r['total']} caught")
     for row in result["regression_cases"]:

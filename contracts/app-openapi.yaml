@@ -488,6 +488,7 @@ paths:
                 warnings: []
                 private_answers_suggested:
                   notice_period_days: 60
+                contact_suggested: null
         '401':
           $ref: '#/components/responses/Unauthorized'
         '422':
@@ -626,13 +627,13 @@ paths:
               $ref: '#/components/schemas/FactCreate'
             example:
               type: certification
-              text: AWS Certified Developer - Associate
-              organization: Amazon Web Services
-              title: AWS Certified Developer - Associate
+              text: Nimbus Cloud Certified Developer - Associate
+              organization: Nimbus Cloud Institute
+              title: Nimbus Cloud Certified Developer - Associate
               start_date: '2024-03'
               end_date: null
               metrics: []
-              skills: [AWS]
+              skills: []
               evidence_quote: Passed the exam in March 2024; the certificate is in my email.
       responses:
         '201':
@@ -642,15 +643,15 @@ paths:
               schema:
                 $ref: '#/components/schemas/Fact'
               example:
-                id: fact_cert_aws_dev
+                id: fact_cert_nimbus_dev
                 type: certification
-                text: AWS Certified Developer - Associate
-                organization: Amazon Web Services
-                title: AWS Certified Developer - Associate
+                text: Nimbus Cloud Certified Developer - Associate
+                organization: Nimbus Cloud Institute
+                title: Nimbus Cloud Certified Developer - Associate
                 start_date: '2024-03'
                 end_date: null
                 metrics: []
-                skills: [AWS]
+                skills: []
                 evidence:
                   source: manual
                   quote: Passed the exam in March 2024; the certificate is in my email.
@@ -2327,7 +2328,10 @@ components:
             merged: 1
             warnings:
               - One extracted fact was dropped because its quote was not found word for word in the file.
+              - Contact details were found in this source but not saved, because your contact record already has them. Check them on the Contact page.
             private_answers_suggested: {}
+            contact_suggested:
+              phone: '**********00'
 
   schemas:
     # ------------------------------------------------------------------ app-only schemas
@@ -2693,7 +2697,9 @@ components:
         whose `source_quote` is not an exact span of the text). Of those, `merged` matched an existing fact
         and were merged into it instead of being added; `facts` holds the newly created ones, all
         `unverified` (so `len(facts) == facts_found - merged`). Contact details found in the source are not
-        in any fact: they were saved to the encrypted contact record.
+        in any fact: they were saved to the encrypted contact record when the candidate had none yet.
+        An import never overwrites a saved contact record: details that differ from it come back masked
+        in `contact_suggested` for the candidate to confirm with `PUT /app/contact`.
       required: [source_id, facts_found, facts, merged, warnings, private_answers_suggested]
       properties:
         source_id:
@@ -2715,6 +2721,28 @@ components:
             type: string
         private_answers_suggested:
           $ref: '#/components/schemas/AnswersSuggestion'
+        contact_suggested:
+          oneOf:
+            - $ref: '#/components/schemas/ContactSuggestion'
+            - type: 'null'
+
+    ContactSuggestion:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      description: |
+        Contact details found in an import that differ from the saved contact record, which an import never
+        overwrites. **Not saved**, and every value is **masked** (for example `P***`, `p***@example.com`,
+        `**********00`, `github.com/***`): the UI asks the candidate to check the Contact page and confirm
+        or type the new values with `PUT /app/contact`. Only fields that differ are present.
+      properties:
+        name: {type: string}
+        city: {type: string}
+        phone: {type: string}
+        email: {type: string}
+        linkedin_url: {type: string}
+        github_url: {type: string}
+        portfolio_url: {type: string}
 
     AnswersSuggestion:
       type: object

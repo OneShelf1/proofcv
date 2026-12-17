@@ -1,10 +1,12 @@
 # CI for every pull request and every push to main.
 #
-# Branch protection on main should require: backend, frontend, fixtures, contracts and
+# Branch protection on main should require: backend, frontend, fixtures, contracts, stubs and
 # honesty-eval. honesty-eval is layer 5 of "Making invention hard" (CLAUDE.md): one planted
 # lie getting through fails the build. honesty-eval-claude runs the same eval with the real
-# Claude judge plus real tailoring; it needs the ANTHROPIC_API_KEY secret, so it never runs for
-# pull requests from forks and is skipped (green, with a notice) when the secret is not set.
+# Claude judge plus real tailoring. It is paid and optional (the deployment uses AI_PROVIDER=none),
+# so it runs ONLY when started by hand (workflow_dispatch, "Run workflow" in the Actions tab),
+# never on a pull request or a push, and only when the ANTHROPIC_API_KEY secret is set (it is
+# skipped, green with a notice, otherwise).
 
 name: CI
 
@@ -12,6 +14,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,16 +29,62 @@ env:
   UV_PYTHON: "3.12"
 
 jobs:
+  # Decides which jobs this run needs. On a pull request a job runs only when files it covers
+  # changed (or this workflow file did). Pushes to main and manual runs always run everything.
+  # A job skipped this way counts as passed for branch protection.
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      backend: ${{ steps.f.outputs.backend }}
+      frontend: ${{ steps.f.outputs.frontend }}
+      fixtures: ${{ steps.f.outputs.fixtures }}
+      contracts: ${{ steps.f.outputs.contracts }}
+      eval: ${{ steps.f.outputs.eval }}
+      stubs: ${{ steps.f.outputs.stubs }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: f
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          declare -A pat=(
+            [backend]='^(backend/|fixtures/|contracts/|openapi\.yaml$)'
+            [frontend]='^(frontend/|contracts/app-openapi\.yaml$)'
+            [fixtures]='^fixtures/'
+            [contracts]='^(contracts/|openapi\.yaml$)'
+            [eval]='^(backend/|evals/|fixtures/|jobpulse-stub/data/)'
+            [stubs]='^(jobpulse-stub/|applypilot-stub/|openapi\.yaml$|contracts/)'
+          )
+          if [ "$EVENT" != "pull_request" ]; then
+            for k in "${!pat[@]}"; do echo "$k=true" >> "$GITHUB_OUTPUT"; done
+            exit 0
+          fi
+          files=$(git diff --name-only "$BASE...$HEAD")
+          all=false
+          if grep -q '^\.github/workflows/' <<< "$files"; then all=true; fi
+          for k in "${!pat[@]}"; do
+            if $all || grep -Eq "${pat[$k]}" <<< "$files"; then v=true; else v=false; fi
+            echo "$k=$v" >> "$GITHUB_OUTPUT"; echo "$k: $v"
+          done
   backend:
     name: backend
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
@@ -48,14 +97,16 @@ jobs:
 
   frontend:
     name: frontend
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "26"
           cache: npm
@@ -71,11 +122,13 @@ jobs:
 
   fixtures:
     name: fixtures
+    needs: changes
+    if: needs.changes.outputs.fixtures == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
           cache-dependency-glob: fixtures/check_fixtures.py
@@ -84,11 +137,13 @@ jobs:
 
   contracts:
     name: contracts
+    needs: changes
+    if: needs.changes.outputs.contracts == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
           cache-dependency-glob: contracts/check_contracts.py
@@ -100,14 +155,16 @@ jobs:
 
   honesty-eval:
     name: honesty-eval
+    needs: changes
+    if: needs.changes.outputs.eval == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
@@ -121,19 +178,35 @@ jobs:
         run: uv run pytest ../evals -q -p no:cacheprovider
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: honesty-eval-results
           path: evals/results/
           if-no-files-found: ignore
           retention-days: 14
 
+  stubs:
+    name: stubs
+    needs: changes
+    if: needs.changes.outputs.stubs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - name: JobPulse stand-in tests
+        working-directory: jobpulse-stub
+        run: uv run pytest -q
+      - name: ApplyPilot stand-in tests (checks the public API contract)
+        working-directory: applypilot-stub
+        run: uv run pytest -q
+
   honesty-eval-claude:
     name: honesty-eval-claude
-    # Pushes to main, and pull requests opened from a branch of this repository (never a fork).
-    if: >-
-      github.event_name == 'push' ||
-      github.event.pull_request.head.repo.full_name == github.repository
+    # Manual runs only: never on a pull request or a push (see the note at the top).
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -152,9 +225,9 @@ jobs:
             echo "present=false" >> "$GITHUB_OUTPUT"
             echo "::notice::ANTHROPIC_API_KEY is not set; skipping the Claude honesty eval."
           fi
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: steps.key.outputs.present == 'true'
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10
         if: steps.key.outputs.present == 'true'
         with:
           enable-cache: true
@@ -167,7 +240,7 @@ jobs:
         run: uv run python ../evals/honesty_eval.py --judge claude --tailor-e2e
       - name: Upload results
         if: always() && steps.key.outputs.present == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: honesty-eval-claude-results
           path: evals/results/

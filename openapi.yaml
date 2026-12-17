@@ -43,7 +43,7 @@ info:
     as `+05:30` are never sent. Fact dates are months (`YYYY-MM`).
 
     **Caching:** responses with personal data carry `Cache-Control: private` (`no-store` where they hold
-    contact details or form answers). Bodies that vary by key scope carry `Vary: Authorization`.
+    contact details or form answers). Bodies that vary by key scope carry a `Vary` header listing `Authorization` (it may also list `Origin`).
 
     **Honesty:** a resume line may only reorder, shorten or rephrase verified facts. Each line carries the ids
     of the facts it rests on; lines that fail the citation check, the code checks or the judge are dropped and
@@ -104,7 +104,7 @@ paths:
 
         **Caching.** The `ETag` is derived from `profile_version`, whether `contact` is included and (when it
         is) the contact record's version, so the two variants never share a tag. Send it back in `If-None-Match` to get `304`. Responses carry
-        `Vary: Authorization` and `Cache-Control: private, no-cache`, or `no-store` when `contact` is present.
+        a `Vary` header that lists `Authorization` (and may list `Origin`) and `Cache-Control: private, no-cache`, or `no-store` when `contact` is present.
       x-required-scopes: [profile:read]
       x-optional-scopes: [contact:read]
       security:
@@ -426,15 +426,18 @@ paths:
       operationId: getResumePdf
       summary: Get a resume as PDF
       description: |
-        Renders the resume to PDF on request (PDFs are not stored). The contact header is filled in from the
-        candidate's encrypted contact store at render time. The PDF is single-column, ATS-readable text and
+        Renders the resume to PDF on request (PDFs are not stored). For a key with `contact:read`, the contact
+        header (name, city, phone, email, links) is filled in from the candidate's encrypted contact store at
+        render time. For a key without `contact:read`, the header holds the candidate's name only: no phone,
+        email, city or links appear anywhere in the PDF. The PDF is single-column, ATS-readable text and
         within the resume's page limit. An id that is malformed or belongs to another candidate returns `404`.
 
         **Caching.** The PDF has its own `ETag`, separate from the JSON one: a hash of the resume id, the
         contact record's version and the template/renderer version. Changing a phone number or email, or a
         renderer upgrade, changes the tag, so a client sending an old tag in `If-None-Match` gets a fresh
-        PDF rather than `304`. Responses carry `Cache-Control: private, no-cache` because the PDF holds
-        contact details.
+        PDF rather than `304`. The name-only variant has its own tag (ending `-nocontact"`), so the two
+        variants never share one. Responses carry `Cache-Control: private, no-cache` because the PDF holds
+        personal data.
       x-required-scopes: [resumes:read]
       security:
         - bearerAuth: [resumes:read]
@@ -678,10 +681,13 @@ components:
         type: string
       example: '"prof-v7-nocontact"'
     VaryAuthorization:
-      description: Always `Authorization`, because the body depends on the key's scopes.
+      description: |
+        A comma-separated list that always includes `Authorization`, because the body depends on the key's
+        scopes. It may also include `Origin` (added by the CORS layer), so caches must treat it as a list.
       schema:
         type: string
-        const: Authorization
+        pattern: '(^|,\s*)Authorization(\s*,|$)'
+      example: Authorization, Origin
     CacheControlPrivate:
       description: Always `private, no-cache`, because the body holds personal data.
       schema:

@@ -242,3 +242,28 @@ def test_inline_biodata_in_notes_is_redacted():
     )
     assert "24" not in prepared.text and "unmarried" not in prepared.text
     assert "worked on payments" in prepared.text
+
+
+def _bomb_docx(pad_bytes: int) -> bytes:
+    import io
+    import zipfile
+
+    src = (cdir("dev4y_rahul") / "inputs" / "old_resume.docx").read_bytes()
+    out = io.BytesIO()
+    with (
+        zipfile.ZipFile(io.BytesIO(src)) as zin,
+        zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout,
+    ):
+        for item in zin.infolist():
+            zout.writestr(item, zin.read(item.filename))
+        zout.writestr("word/media/pad.bin", b"\0" * pad_bytes)
+    return out.getvalue()
+
+
+def test_docx_decompression_bomb_is_rejected():
+    from app.importers.base import ImportFailed
+
+    data = _bomb_docx(30 * 1024 * 1024)
+    assert len(data) < 1024 * 1024  # small upload, huge inflation
+    with pytest.raises(ImportFailed, match="expands"):
+        docx_text(data)

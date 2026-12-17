@@ -25,9 +25,9 @@ from app.importers import (
     import_resume_docx,
     import_resume_pdf,
 )
-from app.privacy.export import iso
+from app.privacy.export import contact_view, iso
 from app.security.contacts import load_contact
-from app.services.imports import persist_import
+from app.services.imports import CONTACT_NOT_SAVED_WARNING, persist_import
 from app.web.deps import (
     BRAINDUMP_MAX_CHARS,
     CACHE_PRIVATE,
@@ -81,8 +81,45 @@ def _bound(provider: Any, contact: ContactInfo | None, session: Session, user: U
     return bind(contact=contact, session=session, user_id=user.id)
 
 
+def _mask(value: str) -> str:
+    """Enough to recognise a value, not enough to read it back (the response is cacheable)."""
+    value = value.strip()
+    if "@" in value:  # email: first letter and domain
+        local, _, domain = value.partition("@")
+        return f"{local[:1]}***@{domain}"
+    digits = [c for c in value if c.isdigit()]
+    if len(digits) >= 7 and len(digits) >= len(value.replace(" ", "")) - 2:  # phone
+        return "*" * (len(digits) - 2) + "".join(digits[-2:])
+    if "/" in value or "." in value:  # link: host only
+        host = value.split("://", 1)[-1].split("/", 1)[0]
+        return f"{host}/***"
+    return " ".join(f"{w[:1]}***" for w in value.split())
+
+
+def contact_suggestion(
+    found: ContactInfo | None, stored: ContactInfo | None
+) -> dict[str, str] | None:
+    """The contract's masked ``ContactSuggestion``: found values that differ from the stored
+    record, masked. None when nothing new was found."""
+    new = contact_view(found) or {}
+    old = contact_view(stored) or {}
+    out: dict[str, str] = {}
+    for key, value in new.items():
+        if not isinstance(value, str) or not value.strip():
+            continue
+        if str(old.get(key) or "").strip().casefold() == value.strip().casefold():
+            continue
+        out[key] = _mask(value)
+    return out or None
+
+
 def _finish(session: Session, user: User, result: Any) -> Any:
+    stored = load_contact(session, user.id)
     body = persist_import(session, user.id, result)
+    if CONTACT_NOT_SAVED_WARNING in body.get("warnings", []):
+        result.contact_suggested = result.contact
+    suggestion = contact_suggestion(getattr(result, "contact_suggested", None), stored)
+    body["contact_suggested"] = suggestion
     session.commit()
     return respond(body, 201, CACHE_PRIVATE)
 

@@ -12,19 +12,22 @@
    dates must be backed by it (see :mod:`app.importers.support`); private answers are rerouted
    and biodata and contact data are dropped. Facts start ``unverified``.
 
-With ``AI_PROVIDER=none`` (the provider raises ``AIUnavailable``) the text is still returned so
-it can be stored, with zero facts and a warning to add facts by form.
+With ``AI_PROVIDER=none`` (the provider raises ``AIUnavailable``) or invalid AI output, the
+code-only parser (:mod:`app.importers.resume_parser`) proposes draft facts copied word for word
+from the same cleaned text; they pass the same FactChecker and start ``unverified``.
 """
 
 from __future__ import annotations
 
 import io
 import logging
+import zipfile
 
 from app.ai.redact import ContactDataLeak
 from app.domain import AIOutputInvalid, AIUnavailable, ContactInfo
 from app.importers.base import NO_AI_WARNING, FactChecker, ImportFailed, ImportResult
 from app.importers.contact import prepare_for_ai
+from app.importers.resume_parser import CODE_PARSER_WARNING, parse_text
 
 logger = logging.getLogger("proofcv.importers")
 
@@ -45,6 +48,36 @@ LEAK_MESSAGE = (
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_TEXT_CHARS = 60_000
+MAX_PDF_PAGES = 50
+# Limits on the DOCX zip package, checked before python-docx inflates it (decompression bomb).
+DOCX_MAX_MEMBER_BYTES = 20 * 1024 * 1024
+DOCX_MAX_TOTAL_BYTES = 50 * 1024 * 1024
+DOCX_MAX_ENTRIES = 1000
+DOCX_MAX_RATIO = 200
+_DOCX_TOO_BIG = "This Word file expands to too much data to read safely. Save a smaller copy."
+
+
+def _check_docx_package(data: bytes) -> None:
+    """Reject zip packages whose uncompressed size, entry count or ratio is unsafe."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as zf:
+            infos = zf.infolist()
+    except (zipfile.BadZipFile, OSError, ValueError) as exc:
+        raise ImportFailed("This file could not be read as a Word (.docx) document.") from exc
+    if len(infos) > DOCX_MAX_ENTRIES:
+        raise ImportFailed(_DOCX_TOO_BIG)
+    total = 0
+    for info in infos:
+        if info.file_size > DOCX_MAX_MEMBER_BYTES:
+            raise ImportFailed(_DOCX_TOO_BIG)
+        if info.file_size > 1024 * 1024 and info.file_size > DOCX_MAX_RATIO * max(
+            info.compress_size, 1
+        ):
+            raise ImportFailed(_DOCX_TOO_BIG)
+        total += info.file_size
+    if total > DOCX_MAX_TOTAL_BYTES:
+        raise ImportFailed(_DOCX_TOO_BIG)
+
 
 _BIODATA_NAMES = {
     "date_of_birth": "date of birth",
@@ -81,6 +114,8 @@ def pdf_text(data: bytes) -> str:
         reader = PdfReader(io.BytesIO(data))
         if reader.is_encrypted and not reader.decrypt(""):
             raise ImportFailed("The PDF is password-protected. Upload an unlocked copy.")
+        if len(reader.pages) > MAX_PDF_PAGES:
+            raise ImportFailed(f"The PDF has too many pages ({MAX_PDF_PAGES} max).")
         return "\n".join((page.extract_text() or "") for page in reader.pages)
     except ImportFailed:
         raise
@@ -99,6 +134,7 @@ def docx_text(data: bytes) -> tuple[str, int]:
 
     if len(data) > MAX_FILE_BYTES:
         raise ImportFailed("The DOCX is too large (10 MB max).")
+    _check_docx_package(data)
     try:
         doc = docx.Document(io.BytesIO(data))
     except (PackageNotFoundError, ValueError, KeyError, OSError) as exc:
@@ -150,13 +186,13 @@ def _import_with_ai(
             kind, label, text, [], prepared.contact, private_answers or None, warnings
         )
 
+    code_only = False
     try:
         proposals = provider.extract_facts(text, kind)
     except (AIUnavailable, AIOutputInvalid):
-        warnings.append(NO_AI_WARNING)
-        return ImportResult(
-            kind, label, text, [], prepared.contact, private_answers or None, warnings
-        )
+        # No AI (or unusable output): a code-only parser copies draft facts word for word.
+        proposals = parse_text(text, kind)
+        code_only = True
 
     # Contact checks on each fact use everything known: the stored contact and this file's.
     guard = contact or prepared.contact
@@ -169,7 +205,9 @@ def _import_with_ai(
             links=tuple(dict.fromkeys((*contact.links, *prepared.contact.links))),
         )
     checker = FactChecker(kind, text, guard)
-    facts = checker.check_all(list(proposals or []))
+    facts = checker.check_all(list(proposals or []), code=code_only)
+    if code_only:
+        warnings.append(CODE_PARSER_WARNING if facts else NO_AI_WARNING)
     for key, value in checker.private_answers.items():
         if key == "notes":
             private_answers.setdefault("notes", [])

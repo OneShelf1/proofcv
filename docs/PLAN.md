@@ -6,6 +6,16 @@ ProofCV turns a candidate's career history into a verified profile and makes a t
 every line cites a verified fact. The plan builds a thin working version end to end first, then deepens each part.
 It adds stand-in versions of JobPulse and ApplyPilot, which don't exist yet. Estimate: about 20 hours.
 
+## Build waves (status, 2026-12-17)
+
+| Wave | What | Status |
+|---|---|---|
+| 0 | API contract, AI schemas, JobPulse and ApplyPilot stand-ins | Done |
+| 1 | Fixtures, backend schema, frontend skeleton, deploy config | Done |
+| 2 | AI layer, importers, honesty checks, rendering, auth/keys, export/delete, pages | Done |
+| 3 | Interview, tailoring, /app and /api/v1 routes, honesty eval and CI, pages | Done |
+| 4 | Privacy page, README with breach plan, docs, review fixes | In progress |
+
 ## Phases at a glance
 
 | Phase | What | Hours | Day |

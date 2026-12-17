@@ -95,6 +95,10 @@ class ImportResult:
     contact: ContactInfo | None = None
     private_answers: dict | None = None
     warnings: list[str] = field(default_factory=list)
+    # Contact details found in the source when the candidate already has a contact record: not
+    # saved (an import never overwrites it); the app shows them masked so the candidate can
+    # confirm them with PUT /app/contact. Set by the web layer after persisting.
+    contact_suggested: ContactInfo | None = None
 
 
 def make_evidence(kind: str, quote: str, where: str | None = None) -> str:

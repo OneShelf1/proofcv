@@ -1,8 +1,8 @@
 """Public ``/api/v1`` routes (``openapi.yaml``): 8 operations, Bearer API keys with scopes.
 
 Auth, the 30/min limit and scope checks come from :func:`app.security.deps.authenticate_api_key`
-(401 -> 429 -> 403). Its HTTPExceptions are re-raised as :class:`app.web.errors.ApiError` so the
-contract body (``insufficient_scope`` with ``required``) reaches the client unchanged.
+(401 -> 429 -> 403). Its HTTPExceptions hold contract bodies, which the app's error handler
+passes through unchanged on /api/v1 (``insufficient_scope`` with ``required``).
 
 Privacy: contact values appear only in ``GET /profile`` for a key with ``contact:read`` (and in
 the rendered PDF header, per the contract). Every other string passes through
@@ -26,9 +26,14 @@ from sqlalchemy.orm import Session
 from app.ai.redact import redact_value
 from app.db.models import ProfileVersion, User
 from app.db.session import get_session
-from app.domain import AIUnavailable
+from app.domain import AIUnavailable, ContactInfo
 from app.privacy.export import iso
-from app.render import PageLimitExceeded, RenderError, UnverifiedFactError
+from app.render import (
+    PageLimitExceeded,
+    RenderError,
+    UnverifiedFactError,
+    render_resume_pdf,
+)
 from app.security import ratelimit
 from app.security.answers import load_answers
 from app.security.contacts import contact_version, load_contact
@@ -39,6 +44,7 @@ from app.security.scopes import (
 from app.services import suggestions as suggestion_svc
 from app.services.profile import build_profile, public_fact, verified_facts
 from app.tailor import service as tailor
+from app.tailor.builder import employment_months
 from app.tailor.errors import (
     HonestyFailed,
     InvalidTailorRequest,
@@ -76,17 +82,8 @@ def require(*scopes: str):
         credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
         session: Session = Depends(get_session),
     ) -> ApiPrincipal:
-        try:
-            return authenticate_api_key(session, credentials, tuple(scopes))
-        except HTTPException as exc:
-            detail = dict(exc.detail) if isinstance(exc.detail, dict) else {"error": "unauthorized"}
-            code = detail.pop("error")
-            message = detail.pop("message", None) or {
-                "insufficient_scope": f"This key lacks the {detail.get('required')} scope.",
-            }.get(code, "Request refused.")
-            raise ApiError(
-                exc.status_code, code, message, headers=dict(exc.headers or {}), **detail
-            ) from None
+        # HTTPExceptions carry contract bodies; app.web.errors passes them through on /api/v1.
+        return authenticate_api_key(session, credentials, tuple(scopes))
 
     return dependency
 
@@ -285,6 +282,37 @@ def get_resume(
     return _json(resume, 200, headers)
 
 
+def _nocontact_etag(etag: str) -> str:
+    return etag[:-1] + '-nocontact"' if etag.endswith('"') else etag + "-nocontact"
+
+
+def _name_only_pdf(session: Session, user_id: uuid.UUID, resume_id: str) -> bytes:
+    """The PDF for a key without ``contact:read``: the header carries the name only.
+
+    Mirrors :func:`app.tailor.service.resume_pdf` with the contact cut down to the name, so no
+    phone, email, city or link reaches the PDF.
+    """
+    row, resume, facts_by_id, _ = tailor._pdf_inputs(session, user_id, resume_id)  # noqa: SLF001
+    day = tailor._created_day(row)  # noqa: SLF001
+    cited = [
+        facts_by_id[fid]
+        for fid in tailor._cited_ids(resume)  # noqa: SLF001
+        if fid in facts_by_id and facts_by_id[fid].get("type") == "role"
+    ]
+    stored = load_contact(session, row.user_id)
+    contact = ContactInfo(name=stored.name if stored else None)
+    result = render_resume_pdf(
+        resume,
+        facts_by_id,
+        contact,
+        row.template,
+        max_pages=tailor._stored_max_pages(row.job_ref),  # noqa: SLF001
+        experience_months=employment_months(cited, day),
+        today=day,
+    )
+    return result.pdf
+
+
 @router.get("/resumes/{resume_id}/pdf", tags=["resumes"])
 def get_resume_pdf(
     resume_id: str,
@@ -294,11 +322,17 @@ def get_resume_pdf(
 ):
     if len(resume_id) > 64:
         raise _not_found()
+    with_contact = principal.has("contact:read")
     try:
         etag = tailor.resume_pdf_etag(session, principal.user_id, resume_id)
+        if not with_contact:
+            etag = _nocontact_etag(etag)
         if _matches(if_none_match, etag):
             return Response(status_code=304, headers={"ETag": etag, "Cache-Control": CACHE_PRIVATE})
-        pdf, etag = tailor.resume_pdf(session, principal.user_id, resume_id)
+        if with_contact:
+            pdf, etag = tailor.resume_pdf(session, principal.user_id, resume_id)
+        else:
+            pdf = _name_only_pdf(session, principal.user_id, resume_id)
     except (ResumeNotFound, UnverifiedFactError):
         raise _not_found() from None
     resume = tailor.get_resume(session, principal.user_id, resume_id)

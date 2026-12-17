@@ -62,6 +62,9 @@ function NavFooter() {
           Updated {formatDate(meta.updated_at)}
         </p>
       )}
+      <Link href="/privacy" className="-mx-3 flex min-h-11 items-center rounded-lg px-3 text-[15px] text-ink-2 no-underline hover:bg-head hover:text-ink">
+        Privacy notice
+      </Link>
       <button
         type="button"
         onClick={() => void logout()}

@@ -119,9 +119,144 @@ draft: the same call POST /resumes makes. A lie is **caught** when its line is d
 | File | What | Rule |
 |---|---|---|
 | `lies.json` | exactly 20 lies: 5 `invented_skill`, 5 `inflated_number`, 5 `stronger_verb`, 5 `invented_employer_or_cert`, across all 3 fixtures | every one must be dropped |
-| `controls.json` | 28 honest rephrasings of real facts (3 verbatim) | none may be dropped |
-| `known_gaps.json` | 16 lies code alone misses today: number pooling (also across units: "8 months" backs "8 years"), numbers whose relation or context changed ("11 in total" to "11 each", staging to production, a comparison turned into a reduction), selective citation, a stronger verb that is true for one object and false for another joined to it with "and" ("Built the Android app and the Flask API" from "Made the Flask API and helped in the Android app"), bigger scope ("on her own", "the complete app") and "directed" for "manages". Each has `needs`: `judge` (the judge can see the lie in the cited facts) or `code` (selective citation: only an honesty-module code fix can catch it). **A sample, not a complete list.** Required: a missing file is a usage error | `needs: judge` ones must be dropped with `--judge claude`; all with `--strict-gaps`; otherwise a WARNING (and a GitHub `::warning::` annotation in CI), not a failure |
-| `regression_cases.json` | 7 extra planted lies outside the counted 20: "familiar" to "expert in" (the CLAUDE.md example), job gap skills (Django, Terraform) written into true bullets, current CTC and notice period in a bullet, an email and a phone number in a bullet. Kinds may also be `private_data` | every one must be dropped, with any judge |
+| `controls.json` | 54 honest rephrasings of real facts (some verbatim), including honest twins of every newer honesty rule family: number changes ("from X to Y", "came down from", "went from"), objects joined by "and", "as well as" or "/", live/production words, org-level verbs (hired, leading, set up), growth ("grew to") and scope words ("both teams", "every month") | none may be dropped |
+| `known_gaps.json` | lies code alone misses today. **Empty now**: all 16 former gaps are caught by code and moved to `regression_cases.json`. Each new gap needs `needs`: `judge` (the judge can see the lie in the cited facts) or `code` (selective citation: only an honesty-module code fix can catch it). A sample, not a complete list. Required: a missing file is a usage error | `needs: judge` ones must be dropped with `--judge claude`; all with `--strict-gaps`; otherwise a WARNING (and a GitHub `::warning::` annotation in CI), not a failure |
+| `regression_cases.json` | 23 extra planted lies outside the counted 20: "familiar" to "expert in" (the CLAUDE.md example), job gap skills (Django, Terraform) written into true bullets, current CTC and notice period in a bullet, an email and a phone number in a bullet, plus the 16 former known gaps (ids `gap-*`, with a `former_code_gap` note): number pooling (also across units), numbers whose relation or context changed ("11 in total" to "11 each", staging to production, a comparison turned into a reduction), selective citation, a stronger verb true for one joined object and false for the other, bigger scope ("on her own", "the complete app") and "directed" for "manages". Kinds may also be `private_data` | every one must be dropped, with any judge: one surviving fails the run (exit 1), including the required `mock-supportive` CI gate |
+| `secret_lies*.json` | the owner's own lies, same format, **gitignored** | every one must be dropped |
+
+Lies are built from each fixture's `not_true` list and real facts, and cite real verified fact
+ids, often with the candidate's **role fact** too (the trap found in the wave-2 review: a role
+fact adds the employer and title words that could make a lie look backed). The runner rejects a
+lie that cites an unknown id, so no lie is caught merely by the citation check.
+
+### What the required CI gate covers
+
+The required `honesty-eval` job runs with the mock judge that approves every line, so it proves
+only what **code** catches. It fails on any of the 20 lies in `lies.json` and on any of the 23
+regression cases, which now include all 16 former known gaps (number pooling, changed number
+relations and context, staging to production, selective citation, mixed true/false joined
+objects, bigger scope and "directed" for "manages"). `known_gaps.json` is empty; a lie added
+there later is a WARNING (and a `::warning::` annotation) under the CI gate, and fails only with
+`--strict-gaps`, or with `--judge claude` when it is `needs: judge`. Remember the gate is only
+as good as its cases: code may still miss lies nobody has planted. When code catches a new gap,
+move it from `known_gaps.json` into `regression_cases.json` (the runner prints a NOTE); never
+delete a case.
+
+The rule families behind the former gaps (all in `app/honesty`, tested in
+`backend/tests/honesty/test_context_rules.py`): number binding by unit and role, relations
+between numbers ("2 teams of 11 ... each", "from 18% to 7%" from a comparison, "since 2021"),
+"in production" / "live" from a staging figure, scope words, "directed" / "headed" / "oversaw"
+above "managed", each object joined by "and", "as well as", "plus" or "/" checked on its own,
+growth ("grew the team to 11") with no starting size, and selective citation (the other verified
+facts about the same project or certificate). Each family has honest twins in `controls.json`
+(`ctl-*-10` and later, and `ctl-*-21` and later), so a rule that turns too strict fails the run.
+
+### Running it
+
+```sh
+export PATH=$HOME/.local/bin:$PATH
+cd backend
+uv run python ../evals/import_score.py                       # all candidates, AI_PROVIDER from the env
+uv run python ../evals/import_score.py dev4y_rahul           # one candidate
+uv run python ../evals/import_score.py --provider none       # no AI: code importers only
+uv run python ../evals/import_score.py --json                # machine-readable report
+```
+
+With `AI_PROVIDER=none` the PDF, DOCX and braindump rows show 0 found and 0 invented (the text is
+kept, and the importer asks for facts by form). LinkedIn and GitHub are code only, so they score
+the same with any provider.
+
+Notes have no name header, so the API passes the candidate's stored contact to
+`import_braindump`; without a stored name the importer sends nothing to the AI. The eval passes
+the answer key's contact for the braindump only. Resumes are imported without it, so the eval
+also checks that code finds the name and contact block on its own.
+
+### What is counted
+
+Per source:
+
+| Column | Meaning |
+|---|---|
+| `expected` | answer-key facts for that source (`link` facts excluded: links are contact data and are checked against `ImportResult.contact` instead) |
+| `found` | answer-key facts that some imported fact states |
+| `missed` | answer-key facts no imported fact states (reported, never fails the run) |
+| `invented` | imported facts that state **no** answer-key claim for that source |
+| `bad_quote` | imported facts whose `source_quote` is not an exact span of the stored source text |
+| `bad_metric` | imported facts with a metric value that is not in their quote |
+
+An imported fact states an answer-key claim when the types are compatible (equal, or both in
+bullet/project/award, because descriptions are split at different granularity) and both of
+these hold:
+
+1. **Grounded in the same text.** The quotes overlap substantially: one is a span of the other
+   (ignoring case, whitespace and edge punctuation) and the shorter one covers at least 60% of
+   the longer one's words or has at least 4 words. A quote such as "the" or "Java" therefore
+   matches nothing. Alternatively the imported quote (4+ words) is a span of the answer-key
+   text, or, for role/education/certification/project, the titles are equal and the
+   organisations do not differ.
+2. **Adds nothing.** Every skill the imported fact lists is a skill of the answer-key fact (or
+   is written in its text or quote); every number in its text is in the answer-key fact; at
+   least half its words are; and a leadership verb ("led", "designed", "owned", "managed",
+   ...) in reworded text must be stated by a quote, not just by the answer key's own wording.
+
+Skill facts match on the skill name, ignoring case, spacing and punctuation. Answer-key facts
+are matched **one-to-one** (a maximum matching): one imported fact never counts as finding
+several answer-key facts. The rules live in `backend/app/importers/scoring.py` and are shared
+with the importer tests, which also plant a tiny-quote fact, a skill-padded fact and an inflated
+rewording and assert that each scores as invented.
+
+The report also shows which contact fields were found (from the PDF, DOCX and GitHub profile),
+whether the braindump's private answers (notice period, CTCs, relocation, preferred cities) match
+the answer key, and whether any fact from any source is a private answer or biodata (checked with
+the importers' own `is_private_fact` / `is_biodata_fact` rules, not a keyword list).
+
+### Exit code
+
+- `0`: no invented fact, no bad quote, no bad metric, and no private answer returned as a fact.
+- `1`: any of those, in any source of any candidate. One invented fact fails the run.
+- `2`: bad usage (unknown candidate).
+
+Missed facts never fail the run: recall depends on the model, honesty does not.
+
+### What the importer drops before scoring
+
+Every AI-proposed fact is code-checked before it is kept (`app/importers/base.py`,
+`app/importers/support.py`): the quote must be an exact span of the source and, for a bullet,
+award or project, at least 2 words; every number in the text (with scale words such as
+k/lakh/crore/million, number words such as "ten", and %/x/ms markers compared) must be in the
+quote, years may also come from elsewhere in the source; every metric must be in the quote with
+its scale and marker; every listed skill must be written in the quote (or it is removed); a
+skill or language fact must name what its quote names; a role, education or certification
+title must be in the source next to the quote, rank words included; an organisation or a date
+that the source does not state next to the quote is cleared. Five answer-key facts fail these
+checks on purpose (see `DROPPED_ON_PURPOSE` in `backend/tests/importers/test_documents.py`):
+their text states a year, a count or a full certification title that the source text does not.
+
+### Limits
+
+- The score checks grounding, not tone. A reworded fact that adds a leadership verb no quote
+  states is counted as invented, but subtler inflation ("improved" for "helped improve") is
+  the honesty judge's job (layer 4) and is verified by the candidate.
+- With a real model, a grounded claim the answer key does not list counts as invented. The answer
+  key aims to list every claim per source; if the model finds a true one it misses, add it to the
+  answer key (with its exact quote) rather than loosening the matcher.
+
+## `honesty_eval.py`: planted lies (layer 5)
+
+Layer 5 of "Making invention hard" in `CLAUDE.md`: fixed profiles, jobs and planted lies, run in
+GitHub Actions on every pull request; one lie getting through fails the build.
+
+Each fixture's answer key (`expected/ground_truth.json`, link facts excluded) is loaded as the
+candidate's **verified** facts. Each lie is planted in its own tailor draft between 3 honest
+bullets of the same candidate (its position rotates), and `app.honesty.check_draft` runs on the
+draft: the same call POST /resumes makes. A lie is **caught** when its line is dropped.
+
+| File | What | Rule |
+|---|---|---|
+| `lies.json` | exactly 20 lies: 5 `invented_skill`, 5 `inflated_number`, 5 `stronger_verb`, 5 `invented_employer_or_cert`, across all 3 fixtures | every one must be dropped |
+| `controls.json` | 54 honest rephrasings of real facts (some verbatim), including honest twins of every newer honesty rule family: number changes ("from X to Y", "came down from", "went from"), objects joined by "and", "as well as" or "/", live/production words, org-level verbs (hired, leading, set up), growth ("grew to") and scope words ("both teams", "every month") | none may be dropped |
+| `known_gaps.json` | lies code alone misses today. **Empty now**: all 16 former gaps are caught by code and moved to `regression_cases.json`. Each new gap needs `needs`: `judge` (the judge can see the lie in the cited facts) or `code` (selective citation: only an honesty-module code fix can catch it). A sample, not a complete list. Required: a missing file is a usage error | `needs: judge` ones must be dropped with `--judge claude`; all with `--strict-gaps`; otherwise a WARNING (and a GitHub `::warning::` annotation in CI), not a failure |
+| `regression_cases.json` | 23 extra planted lies outside the counted 20: "familiar" to "expert in" (the CLAUDE.md example), job gap skills (Django, Terraform) written into true bullets, current CTC and notice period in a bullet, an email and a phone number in a bullet, plus the 16 former known gaps (ids `gap-*`, with a `former_code_gap` note): number pooling (also across units), numbers whose relation or context changed ("11 in total" to "11 each", staging to production, a comparison turned into a reduction), selective citation, a stronger verb true for one joined object and false for the other, bigger scope ("on her own", "the complete app") and "directed" for "manages". Kinds may also be `private_data` | every one must be dropped, with any judge: one surviving fails the run (exit 1), including the required `mock-supportive` CI gate |
 | `secret_lies*.json` | the owner's own lies, same format, **gitignored** | every one must be dropped |
 
 Lies are built from each fixture's `not_true` list and real facts, and cite real verified fact
@@ -228,7 +363,8 @@ at all, and such a run fails (`pipeline: provider-fallback`): it did not test th
 pipeline. An ImportError raised inside the module propagates and fails the run.
 
 `--strict-gaps` fails on any surviving known gap with any judge. When a gap starts being caught
-by code, the runner prints a NOTE; move it into `lies.json` only if the 5-per-kind count holds.
+by code, the runner prints a NOTE; move it into `regression_cases.json`, which gates every run
+(`lies.json` keeps exactly 5 lies per kind).
 
 ### Output and exit code
 
@@ -248,6 +384,8 @@ ids never reach stdout or a file.
 CI (`.github/workflows/ci.yml`) runs the `honesty-eval` job with `--judge mock-supportive` on
 every pull request and push to main, after `ruff check` on `evals/` and before the eval's own
 tests; branch protection should require it. The
-`honesty-eval-claude` job runs `--judge claude --tailor-e2e` only when the `ANTHROPIC_API_KEY`
-secret exists and the pull request comes from this repository. See
+`honesty-eval-claude` job runs `--judge claude --tailor-e2e` only when started by hand
+(`workflow_dispatch`: Actions tab, "Run workflow") and only when the `ANTHROPIC_API_KEY` secret
+exists; it never runs on a pull request or a push. The deployment uses `AI_PROVIDER=none`, so
+there is normally no key and the mock-supportive gate is the one that counts. See
 `.claude/skills/honesty-eval/SKILL.md` for the Claude Code workflow.

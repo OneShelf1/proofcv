@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from typing import Any
 
@@ -88,8 +89,10 @@ def check(response, method: str, path: str, covered: set | None = None) -> Any:
         value = response.headers.get(name)
         assert value is not None, f"{method} {path} {status}: missing header {name}"
         hs = header.get("schema", {})
-        if name == "Vary":  # CORS middleware appends Origin; Authorization must be listed
-            assert hs["const"] in [v.strip() for v in value.split(",")], value
+        if "pattern" in hs:
+            assert re.search(hs["pattern"], value), (name, value)
+        if name == "Vary":  # the contract: a list that includes Authorization (maybe Origin)
+            assert "Authorization" in [v.strip() for v in value.split(",")], value
         elif "const" in hs:
             assert value == hs["const"], (name, value)
         if "enum" in hs:

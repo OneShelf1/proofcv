@@ -2,9 +2,9 @@
 
 The key is sent only as a Bearer header and is never logged or included in error messages.
 
-Response shapes are not yet pinned to ``backend/openapi.yaml`` (it did not exist when this stub was
-written). Where the shape is a guess (``/facts`` envelope and pagination, where a 422 puts its
-honesty report), the guess is noted next to the code.
+Shapes follow the repo's ``openapi.yaml`` (``tests/test_openapi.py`` checks the paths and the
+fields read here). The client stays lenient where older servers differed (``/facts`` envelope,
+a 422's honesty report under FastAPI's ``detail``).
 """
 
 from __future__ import annotations

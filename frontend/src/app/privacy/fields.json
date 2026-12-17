@@ -1,0 +1,1042 @@
+[
+  {
+    "table": "users",
+    "column": "id",
+    "sql_type": "UUID",
+    "why": "Internal account id.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "users",
+    "column": "email_hash",
+    "sql_type": "String",
+    "why": "Keyed hash of the login email, to find the account at login.",
+    "encrypted": false,
+    "hashed": true,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "users",
+    "column": "password_hash",
+    "sql_type": "String",
+    "why": "argon2id hash of the password, to check logins.",
+    "encrypted": false,
+    "hashed": true,
+    "sent_to_ai": false,
+    "export": "never"
+  },
+  {
+    "table": "users",
+    "column": "email_enc",
+    "sql_type": "LargeBinary",
+    "why": "Login email, encrypted, so the account email is never lost.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "users",
+    "column": "session_version",
+    "sql_type": "Integer",
+    "why": "Bumped on password change or log-out-everywhere.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "users",
+    "column": "created_at",
+    "sql_type": "DateTime",
+    "why": "When the account was created.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "users",
+    "column": "consent_at",
+    "sql_type": "DateTime",
+    "why": "When the candidate accepted the privacy notice.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "users",
+    "column": "consent_version",
+    "sql_type": "String",
+    "why": "Which version of the notice was accepted.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "contacts",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the record.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "contacts",
+    "column": "name_enc",
+    "sql_type": "LargeBinary",
+    "why": "Name for the resume header, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "contacts",
+    "column": "email_enc",
+    "sql_type": "LargeBinary",
+    "why": "Email for the resume header, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "contacts",
+    "column": "phone_enc",
+    "sql_type": "LargeBinary",
+    "why": "Phone for the resume header, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "contacts",
+    "column": "city_enc",
+    "sql_type": "LargeBinary",
+    "why": "City (never a full address) for the resume header, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "contacts",
+    "column": "links_enc",
+    "sql_type": "LargeBinary",
+    "why": "LinkedIn, GitHub and portfolio links, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "contacts",
+    "column": "contact_version",
+    "sql_type": "Integer",
+    "why": "Changes when the contact record changes (cache keys).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "contacts",
+    "column": "updated_at",
+    "sql_type": "DateTime",
+    "why": "When the contact record last changed.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "sources",
+    "column": "id",
+    "sql_type": "UUID",
+    "why": "Internal id of an import.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "sources",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the import.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "sources",
+    "column": "kind",
+    "sql_type": "Enum",
+    "why": "What was imported (resume PDF, LinkedIn export, GitHub...).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "sources",
+    "column": "label",
+    "sql_type": "String",
+    "why": "File name or short description, shown in the import list.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "sources",
+    "column": "extracted_text",
+    "sql_type": "Text",
+    "why": "Text read from the import, contact details removed; the uploaded file itself is never kept.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "sources",
+    "column": "created_at",
+    "sql_type": "DateTime",
+    "why": "When the import happened.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "id",
+    "sql_type": "UUID",
+    "why": "Fact id that every resume line cites.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the fact.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "type",
+    "sql_type": "Enum",
+    "why": "Kind of fact (role, bullet, skill, education...).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "text",
+    "sql_type": "Text",
+    "why": "The fact in the candidate's words.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "organization",
+    "sql_type": "String",
+    "why": "Employer, college or issuer.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "title",
+    "sql_type": "String",
+    "why": "Job title, degree or certificate name.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "start_date",
+    "sql_type": "String",
+    "why": "Start date.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "end_date",
+    "sql_type": "String",
+    "why": "End date (empty means present).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "metrics",
+    "sql_type": "JSONB",
+    "why": "Numbers exactly as the evidence states them.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "skills",
+    "sql_type": "ARRAY",
+    "why": "Skills and tools the fact shows.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "source_id",
+    "sql_type": "UUID",
+    "why": "Import the fact came from.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "source_quote",
+    "sql_type": "Text",
+    "why": "Exact text the fact was read from.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "evidence",
+    "sql_type": "Text",
+    "why": "Where the fact came from, for the candidate to check.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "status",
+    "sql_type": "Enum",
+    "why": "unverified, verified or rejected; only verified facts reach a resume.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "confidence",
+    "sql_type": "Float",
+    "why": "How sure the extractor was.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "visibility",
+    "sql_type": "Enum",
+    "why": "resume or private (private facts never reach a resume).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "created_at",
+    "sql_type": "DateTime",
+    "why": "When the fact was added.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "facts",
+    "column": "verified_at",
+    "sql_type": "DateTime",
+    "why": "When the candidate verified the fact.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "profile_versions",
+    "column": "id",
+    "sql_type": "UUID",
+    "why": "Internal id.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "profile_versions",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the profile version.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "profile_versions",
+    "column": "version",
+    "sql_type": "Integer",
+    "why": "Profile version number resumes are built from.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "profile_versions",
+    "column": "fact_ids",
+    "sql_type": "ARRAY",
+    "why": "The verified facts frozen in this version.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "profile_versions",
+    "column": "created_at",
+    "sql_type": "DateTime",
+    "why": "When the version was made.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "id",
+    "sql_type": "UUID",
+    "why": "Resume id.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the resume.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "profile_version",
+    "sql_type": "Integer",
+    "why": "Profile version the resume was built from.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "job_ref",
+    "sql_type": "String",
+    "why": "The job the resume was tailored for.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "audience",
+    "sql_type": "Enum",
+    "why": "Employer type (startup, GCC, MNC, government).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "template",
+    "sql_type": "String",
+    "why": "Template used to render the PDF.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "sections",
+    "sql_type": "JSONB",
+    "why": "Resume lines, each citing verified facts.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "summary",
+    "sql_type": "JSONB",
+    "why": "Summary line citing verified facts, if any.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "honesty_report",
+    "sql_type": "JSONB",
+    "why": "Result of the honesty checks.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "keyword_coverage",
+    "sql_type": "JSONB",
+    "why": "Job keywords covered and missing, computed by code.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "gaps",
+    "sql_type": "JSONB",
+    "why": "Job requirements the profile lacks (never on the resume).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "page_count",
+    "sql_type": "Integer",
+    "why": "Pages in the rendered PDF.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "pdf_template_version",
+    "sql_type": "String",
+    "why": "Renderer version, so the PDF can be re-rendered.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "api_key_id",
+    "sql_type": "UUID",
+    "why": "API key that created the resume, if any.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resumes",
+    "column": "created_at",
+    "sql_type": "DateTime",
+    "why": "When the resume was made.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "form_answers",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the answers.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "form_answers",
+    "column": "notice_period_enc",
+    "sql_type": "LargeBinary",
+    "why": "Notice period for application forms, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "form_answers",
+    "column": "current_ctc_lpa_enc",
+    "sql_type": "LargeBinary",
+    "why": "Current CTC for application forms, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "form_answers",
+    "column": "expected_ctc_lpa_enc",
+    "sql_type": "LargeBinary",
+    "why": "Expected CTC for application forms, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "form_answers",
+    "column": "preferred_cities_enc",
+    "sql_type": "LargeBinary",
+    "why": "Preferred cities for forms, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "form_answers",
+    "column": "relocation_enc",
+    "sql_type": "LargeBinary",
+    "why": "Willingness to relocate, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "form_answers",
+    "column": "work_authorization_enc",
+    "sql_type": "LargeBinary",
+    "why": "Work authorization for forms, encrypted.",
+    "encrypted": true,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "form_answers",
+    "column": "updated_at",
+    "sql_type": "DateTime",
+    "why": "When the answers last changed.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "api_keys",
+    "column": "id",
+    "sql_type": "UUID",
+    "why": "API key id.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "api_keys",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the key.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "api_keys",
+    "column": "name",
+    "sql_type": "String",
+    "why": "Name the candidate gave the key.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "api_keys",
+    "column": "key_hash",
+    "sql_type": "String",
+    "why": "SHA-256 of the key, to check requests; the key is never stored.",
+    "encrypted": false,
+    "hashed": true,
+    "sent_to_ai": false,
+    "export": "never"
+  },
+  {
+    "table": "api_keys",
+    "column": "prefix",
+    "sql_type": "String",
+    "why": "First characters of the key, to tell keys apart.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "api_keys",
+    "column": "scopes",
+    "sql_type": "ARRAY",
+    "why": "What the key may do.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "api_keys",
+    "column": "created_at",
+    "sql_type": "DateTime",
+    "why": "When the key was created.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "api_keys",
+    "column": "last_used_at",
+    "sql_type": "DateTime",
+    "why": "When the key was last used.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "api_keys",
+    "column": "revoked_at",
+    "sql_type": "DateTime",
+    "why": "When the key was revoked.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "suggestions",
+    "column": "id",
+    "sql_type": "UUID",
+    "why": "Suggestion id.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "suggestions",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the suggestion.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "suggestions",
+    "column": "from_app",
+    "sql_type": "String",
+    "why": "App that sent the suggestion (self-declared).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "suggestions",
+    "column": "proposed_fact",
+    "sql_type": "JSONB",
+    "why": "The proposed fact, pending until the candidate decides.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "suggestions",
+    "column": "status",
+    "sql_type": "Enum",
+    "why": "pending, accepted or rejected.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "suggestions",
+    "column": "created_at",
+    "sql_type": "DateTime",
+    "why": "When the suggestion arrived.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "suggestions",
+    "column": "decided_at",
+    "sql_type": "DateTime",
+    "why": "When the candidate decided.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "ai_requests",
+    "column": "id",
+    "sql_type": "UUID",
+    "why": "Usage row id.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "count_only"
+  },
+  {
+    "table": "ai_requests",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Account the AI call was for.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "count_only"
+  },
+  {
+    "table": "ai_requests",
+    "column": "purpose",
+    "sql_type": "String",
+    "why": "Which feature made the call (import, judge...).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "count_only"
+  },
+  {
+    "table": "ai_requests",
+    "column": "provider",
+    "sql_type": "String",
+    "why": "AI provider used.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "count_only"
+  },
+  {
+    "table": "ai_requests",
+    "column": "model",
+    "sql_type": "String",
+    "why": "Model used.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "count_only"
+  },
+  {
+    "table": "ai_requests",
+    "column": "tokens_in",
+    "sql_type": "Integer",
+    "why": "Input token count, for cost control.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "count_only"
+  },
+  {
+    "table": "ai_requests",
+    "column": "tokens_out",
+    "sql_type": "Integer",
+    "why": "Output token count, for cost control.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "count_only"
+  },
+  {
+    "table": "ai_requests",
+    "column": "cost_usd",
+    "sql_type": "Numeric",
+    "why": "Estimated cost.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "count_only"
+  },
+  {
+    "table": "ai_requests",
+    "column": "created_at",
+    "sql_type": "DateTime",
+    "why": "When the call was made.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "count_only"
+  },
+  {
+    "table": "interview_sessions",
+    "column": "id",
+    "sql_type": "UUID",
+    "why": "Interview id.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "interview_sessions",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the interview.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "interview_sessions",
+    "column": "target_fact_ids",
+    "sql_type": "ARRAY",
+    "why": "Facts the interview is about.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "interview_sessions",
+    "column": "state",
+    "sql_type": "JSONB",
+    "why": "Questions, answers and proposals (no contact details).",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": true,
+    "export": "full"
+  },
+  {
+    "table": "interview_sessions",
+    "column": "status",
+    "sql_type": "Enum",
+    "why": "active, done or abandoned.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "interview_sessions",
+    "column": "created_at",
+    "sql_type": "DateTime",
+    "why": "When the interview started.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "interview_sessions",
+    "column": "updated_at",
+    "sql_type": "DateTime",
+    "why": "When the interview last changed.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resume_quota",
+    "column": "api_key_id",
+    "sql_type": "UUID",
+    "why": "API key the daily resume quota is counted for.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resume_quota",
+    "column": "day",
+    "sql_type": "Date",
+    "why": "UTC day of the count.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resume_quota",
+    "column": "user_id",
+    "sql_type": "UUID",
+    "why": "Owner of the key.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  },
+  {
+    "table": "resume_quota",
+    "column": "attempts",
+    "sql_type": "Integer",
+    "why": "Resume requests made with the key that day.",
+    "encrypted": false,
+    "hashed": false,
+    "sent_to_ai": false,
+    "export": "full"
+  }
+]

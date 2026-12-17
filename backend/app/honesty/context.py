@@ -116,9 +116,7 @@ _CANON: dict[str, str] = {
 
 
 def _classify(words: list[str]) -> tuple[str | None, frozenset[str]]:
-    nouns = frozenset(
-        _CANON.get(stem(w), stem(w)) for w in words if stem(w) not in STOPWORDS
-    )
+    nouns = frozenset(_CANON.get(stem(w), stem(w)) for w in words if stem(w) not in STOPWORDS)
     if words:
         unit = _is_time(words[0])
         if unit:
@@ -139,8 +137,13 @@ def _skip_number(number: Number) -> bool:
         return True
     if 1950 <= number.value <= 2100 and float(number.value).is_integer():
         return True
-    return bool(re.fullmatch(r"(?i)first|second|third|fourth|fifth|sixth|seventh|eighth|"
-                             r"ninth|tenth", raw))
+    return bool(
+        re.fullmatch(
+            r"(?i)first|second|third|fourth|fifth|sixth|seventh|eighth|"
+            r"ninth|tenth",
+            raw,
+        )
+    )
 
 
 def _context_at(text: str, number: Number) -> NumberContext:
@@ -311,8 +314,7 @@ def distributive_findings(text: str, facts: list[dict[str, Any]]) -> list[str]:
     if any(_distributive(str(f.get("text") or "")) for f in facts):
         return []
     return [
-        f"'{claim}' gives a number per group; no cited fact does, so it multiplies the facts' "
-        "total"
+        f"'{claim}' gives a number per group; no cited fact does, so it multiplies the facts' total"
     ]
 
 
@@ -442,18 +444,20 @@ def since_findings(text: str, facts: list[dict[str, Any]]) -> list[str]:
     for m in _SINCE_RE.finditer(text):
         year = int(m.group("year"))
         clause = re.split(r"[;.]", text[: m.start()])[-1]
-        values = {
-            n.value for n in extract_numbers(clause) if not _skip_number(n) and not n.percent
-        }
-        backing = [
-            f for f in facts if values & {c.value for c in fact_number_contexts(f)}
-        ] if values else []
+        values = {n.value for n in extract_numbers(clause) if not _skip_number(n) and not n.percent}
+        backing = (
+            [f for f in facts if values & {c.value for c in fact_number_contexts(f)}]
+            if values
+            else []
+        )
         pool = backing or facts
         if not any(year in _start_years(f) for f in pool):
             out.append(
                 f"'since {year}' is not when the cited claim started (the facts backing it start "
-                f"in {', '.join(str(y) for y in sorted(set().union(*map(_start_years, pool))))
-                    or 'an unstated year'})"
+                f"in {
+                    ', '.join(str(y) for y in sorted(set().union(*map(_start_years, pool))))
+                    or 'an unstated year'
+                })"
             )
     return out
 
@@ -718,8 +722,10 @@ def expired_qualifier_findings(
         if fact in cited and not _cert_named(text, fact):
             continue
         end = fact.get("end_date")
-        if isinstance(end, str) and end[:4] in (text or "") and re.search(
-            rf"[-–]\s*(?:[A-Za-z]{{3,9}}\.?\s+)?{end[:4]}", text or ""
+        if (
+            isinstance(end, str)
+            and end[:4] in (text or "")
+            and re.search(rf"[-–]\s*(?:[A-Za-z]{{3,9}}\.?\s+)?{end[:4]}", text or "")
         ):
             continue  # "Dec 2021 - Dec 2024": the end date is stated
         where = "cited" if fact in cited else "uncited but verified"
