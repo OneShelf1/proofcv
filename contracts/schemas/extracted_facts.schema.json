@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:proofcv:contracts:extracted_facts:v1",
+  "title": "ExtractedFacts",
+  "description": "What the import call (claude-haiku-5-5) returns for one source document. Contact details were stripped before the call, so no fact may hold a name, phone, email, address or link. The model returns candidate facts only: it never sets an id or a status. Code adds id, status ('unverified'), evidence.source, visibility and created_at, and rejects any fact whose source_quote is not an exact span of the source text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["facts"],
+  "properties": {
+    "facts": {
+      "type": "array",
+      "description": "Every fact found in the source, in source order. An empty array is valid.",
+      "items": { "$ref": "#/$defs/ExtractedFact" }
+    }
+  },
+  "$defs": {
+    "YearMonth": {
+      "description": "A month as YYYY-MM, or null when the source gives no date.",
+      "anyOf": [
+        { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
+        { "type": "null" }
+      ]
+    },
+    "Metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": {
+          "type": "number",
+          "description": "The number exactly as stated in the source. Never rounded up, estimated or converted."
+        },
+        "unit": {
+          "type": "string",
+          "description": "What the number counts, in the source's words, e.g. 'percent', 'ms', 'users', 'team members', 'INR lakh'."
+        }
+      }
+    },
+    "ExtractedFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text",
+        "organization",
+        "title",
+        "start_date",
+        "end_date",
+        "metrics",
+        "skills",
+        "source_quote",
+        "confidence"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Fact type. 'link' is deliberately absent: links are contact details, stored apart by code and never sent to an AI provider.",
+          "enum": [
+            "role",
+            "bullet",
+            "skill",
+            "education",
+            "project",
+            "certification",
+            "award",
+            "language"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "description": "The fact in plain words, as close to the source as possible. No stronger verb, bigger scope or extra skill than the source states."
+        },
+        "organization": {
+          "anyOf": [{ "type": "string" }, { "type": "null" }],
+          "description": "Employer, college, issuer or project owner named in the source, or null."
+        },
+        "title": {
+          "anyOf": [{ "type": "string" }, { "type": "null" }],
+          "description": "Job title, degree or certification name as written in the source, or null."
+        },
+        "start_date": { "$ref": "#/$defs/YearMonth" },
+        "end_date": {
+          "$ref": "#/$defs/YearMonth",
+          "description": "YYYY-MM, or null when ongoing ('present') or not stated."
+        },
+        "metrics": {
+          "type": "array",
+          "description": "Numbers stated in the source for this fact. Empty when the source gives none; never invent one.",
+          "items": { "$ref": "#/$defs/Metric" }
+        },
+        "skills": {
+          "type": "array",
+          "description": "Skills and tools the source explicitly ties to this fact, spelled as in the source.",
+          "items": { "type": "string" }
+        },
+        "source_quote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Required. An exact, contiguous span copied from the source text that supports the fact. Code checks it appears verbatim in the source; a fact whose quote is not found is discarded."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How sure the extractor is that the fact is stated by the source (0 to 1). Low-confidence facts are shown first for review."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "facts": [
+        {
+          "type": "role",
+          "text": "Software Engineer at Kestrel Payments",
+          "organization": "Kestrel Payments",
+          "title": "Software Engineer",
+          "start_date": "2022-07",
+          "end_date": null,
+          "metrics": [],
+          "skills": [],
+          "source_quote": "Software Engineer, Kestrel Payments (Jul 2022 - Present)",
+          "confidence": 0.97
+        },
+        {
+          "type": "bullet",
+          "text": "Helped build a UPI refund service in Go that cut refund time from 48 hours to 6 hours",
+          "organization": "Kestrel Payments",
+          "title": "Software Engineer",
+          "start_date": null,
+          "end_date": null,
+          "metrics": [
+            { "value": 48, "unit": "hours" },
+            { "value": 6, "unit": "hours" }
+          ],
+          "skills": ["Go"],
+          "source_quote": "helped build UPI refund service (Go) - refunds now 6 hrs instead of 48 hrs",
+          "confidence": 0.88
+        },
+        {
+          "type": "education",
+          "text": "B.E. Computer Engineering, Savitri College of Engineering, Pune, CGPA 8.1",
+          "organization": "Savitri College of Engineering",
+          "title": "B.E. Computer Engineering",
+          "start_date": "2018-08",
+          "end_date": "2022-05",
+          "metrics": [{ "value": 8.1, "unit": "CGPA" }],
+          "skills": [],
+          "source_quote": "B.E. (Computer Engg.), Savitri College of Engineering, Pune - 2018-2022 - CGPA 8.1",
+          "confidence": 0.93
+        }
+      ]
+    }
+  ]
+}

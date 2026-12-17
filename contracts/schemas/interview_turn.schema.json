@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:proofcv:contracts:interview_turn:v1",
+  "title": "InterviewTurn",
+  "description": "What the interview call (claude-sonnet-5-5) returns on each turn. It asks one question at a time about action, scale and result, and never suggests a number. Rules code enforces (not expressible in the structured-output subset): kind=question needs question and target_fact_id and no proposals; kind=proposal needs a non-empty proposals list and no question; kind=done has neither; a proposal with replaces_fact_id null (a new fact) is allowed only when the turn has a target_fact_id. Proposals become new unverified facts with evidence 'stated in interview on <date>' and wait for the candidate to verify them. Code, not the model, fills the new fact's type, organization, title, start_date and end_date: a replacement copies them from replaces_fact_id; a new fact copies them from the turn's target_fact_id (so a new achievement lands under the same role). Code rejects a proposal whose evidence_quote is not an exact span of the candidate's answers or whose numbers are not in that quote.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "question",
+        "proposal",
+        "done"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "description": "One open question. No suggested numbers, no leading wording such as 'did you lead...'."
+    },
+    "target_fact_id": {
+      "type": "string",
+      "description": "Id of the existing fact the question is about. On a proposal turn, required when any proposal has replaces_fact_id null: new facts inherit type, organization, title and dates from it."
+    },
+    "proposals": {
+      "type": "array",
+      "description": "Rewritten facts built only from what the candidate said.",
+      "items": {
+        "$ref": "#/$defs/Proposal"
+      }
+    }
+  },
+  "$defs": {
+    "Metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "Proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replaces_fact_id",
+        "text",
+        "metrics",
+        "skills",
+        "evidence_quote"
+      ],
+      "properties": {
+        "replaces_fact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The fact this proposal would replace once verified, or null for a new fact. A new fact inherits type, organization, title and dates from the turn's target_fact_id, which must then be set."
+        },
+        "text": {
+          "type": "string"
+        },
+        "metrics": {
+          "type": "array",
+          "description": "Only numbers the candidate stated in the interview.",
+          "items": {
+            "$ref": "#/$defs/Metric"
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_quote": {
+          "type": "string",
+          "description": "Exact words from the candidate's interview answer that support the proposal."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "kind": "question",
+      "question": "When you helped build the UPI refund service, what part of it did you work on yourself?",
+      "target_fact_id": "fact_b_refunds"
+    },
+    {
+      "kind": "proposal",
+      "proposals": [
+        {
+          "replaces_fact_id": "fact_b_refunds",
+          "text": "Helped build a UPI refund service in Go; wrote the reconciliation job that matches about 20,000 refunds a day against bank files.",
+          "metrics": [
+            {
+              "value": 20000,
+              "unit": "refunds per day"
+            }
+          ],
+          "skills": [
+            "Go"
+          ],
+          "evidence_quote": "I wrote the reconciliation job, it matches roughly 20,000 refunds a day against the bank files"
+        }
+      ]
+    },
+    {
+      "kind": "proposal",
+      "target_fact_id": "fact_b_refunds",
+      "proposals": [
+        {
+          "replaces_fact_id": null,
+          "text": "Added alerts for refunds stuck longer than 2 hours.",
+          "metrics": [
+            {
+              "value": 2,
+              "unit": "hours"
+            }
+          ],
+          "skills": [],
+          "evidence_quote": "I also added alerts for any refund stuck longer than 2 hours"
+        }
+      ]
+    },
+    {
+      "kind": "done"
+    }
+  ]
+}

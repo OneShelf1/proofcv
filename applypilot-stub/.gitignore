@@ -1,0 +1,6 @@
+# Generated application drafts (resume PDFs, cover letters, private form answers)
+drafts/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

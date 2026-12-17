@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:proofcv:contracts:job_requirements:v1",
+  "title": "JobRequirements",
+  "description": "What the job-parsing call returns for one job description (a JobPulse job or a pasted ad). Skill names keep the job's exact spelling so GCC and MNC resumes can reuse them where the candidate truly holds the skill. In AI_PROVIDER=none mode code fills the same shape by keyword matching.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["must_have", "nice_to_have", "seniority", "audience_hint"],
+  "properties": {
+    "must_have": {
+      "type": "array",
+      "description": "Skills, tools, degrees or certifications the job states as required, in the job's own words.",
+      "items": { "type": "string" }
+    },
+    "nice_to_have": {
+      "type": "array",
+      "description": "Items the job lists as preferred, a plus, or good to have.",
+      "items": { "type": "string" }
+    },
+    "seniority": {
+      "type": "string",
+      "description": "Level the job asks for, read from the title and the experience range. 'unknown' when the job does not say.",
+      "enum": ["intern", "fresher", "junior", "mid", "senior", "lead", "manager", "director", "unknown"]
+    },
+    "audience_hint": {
+      "type": "string",
+      "description": "Employer type suggested by the ad. A JobPulse job's company.type, when present, wins over this hint.",
+      "enum": ["startup", "gcc", "mnc", "government", "unknown"]
+    }
+  },
+  "examples": [
+    {
+      "must_have": ["Go", "PostgreSQL", "REST APIs", "2+ years backend experience"],
+      "nice_to_have": ["Kafka", "UPI integrations", "Kubernetes"],
+      "seniority": "mid",
+      "audience_hint": "startup"
+    }
+  ]
+}

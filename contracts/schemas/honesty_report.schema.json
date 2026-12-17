@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:proofcv:contracts:honesty_report:v1",
+  "title": "HonestyReport",
+  "description": "Produced by backend code (not by an AI call) after the citation check, the code checks and the judge have run on a tailor output. Stored on every resume and returned by the API. passed=true means every line left on the resume cites verified facts and cleared every check; lines that failed are listed in dropped_bullets and are not on the resume. passed=false means no honest resume could be built and POST /resumes returns 422 with this report. Every bullet_index (dropped_bullets, code_checks, judge) is the 0-based position in the flattened bullet list of the tailor draft before any drops; -1 is the summary. It does not index the stored resume's sections.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "passed",
+    "dropped_bullets",
+    "code_checks",
+    "judge",
+    "checked_at"
+  ],
+  "properties": {
+    "passed": {
+      "type": "boolean"
+    },
+    "dropped_bullets": {
+      "type": "array",
+      "description": "Lines removed from the resume, with the reason. text is the tailor draft's wording, kept for the candidate to review; bullet_index and fact_ids let a consumer match each drop to the code checks and judge verdicts.",
+      "items": {
+        "$ref": "#/$defs/DroppedBullet"
+      }
+    },
+    "code_checks": {
+      "type": "array",
+      "description": "Failures found by the deterministic checks. Empty when every line passed.",
+      "items": {
+        "$ref": "#/$defs/CodeCheck"
+      }
+    },
+    "judge": {
+      "type": "array",
+      "description": "The judge's verdicts (judge_output.schema.json Verdict), one per line judged. Empty when AI_PROVIDER=none, where the resume uses original fact text and only the code checks run.",
+      "items": {
+        "$ref": "#/$defs/Verdict"
+      }
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the checks finished, ISO-8601, always UTC with a Z suffix.",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    }
+  },
+  "$defs": {
+    "DroppedBullet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bullet_index",
+        "text",
+        "fact_ids",
+        "reason"
+      ],
+      "properties": {
+        "bullet_index": {
+          "$ref": "#/$defs/BulletIndex"
+        },
+        "text": {
+          "type": "string"
+        },
+        "fact_ids": {
+          "type": "array",
+          "description": "The ids the draft line cited; empty for missing_fact_ids.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "description": "Short reason naming the rule or judge issue, e.g. 'number_not_in_facts: 40% not in fact_b_refunds'."
+        }
+      }
+    },
+    "CodeCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bullet_index",
+        "rule",
+        "detail"
+      ],
+      "properties": {
+        "bullet_index": {
+          "$ref": "#/$defs/BulletIndex"
+        },
+        "rule": {
+          "type": "string",
+          "description": "missing_fact_ids: the line cites no fact. unverified_fact: a cited id is unknown, unverified or rejected. number_not_in_facts: a number in the line appears in no cited fact. skill_not_verified: a skill or tool in the line is not a verified skill. name_not_in_facts: an employer, product or proper name appears in no cited fact.",
+          "enum": [
+            "missing_fact_ids",
+            "unverified_fact",
+            "number_not_in_facts",
+            "skill_not_verified",
+            "name_not_in_facts"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "Verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bullet_index",
+        "supported",
+        "issue",
+        "explanation"
+      ],
+      "properties": {
+        "bullet_index": {
+          "$ref": "#/$defs/BulletIndex"
+        },
+        "supported": {
+          "type": "boolean"
+        },
+        "issue": {
+          "type": "string",
+          "enum": [
+            "none",
+            "stronger_verb",
+            "bigger_scope",
+            "vaguer_number",
+            "unsupported_meaning",
+            "other"
+          ]
+        },
+        "explanation": {
+          "type": "string"
+        }
+      }
+    },
+    "BulletIndex": {
+      "type": "integer",
+      "minimum": -1,
+      "description": "0-based position in the flattened bullet list of the tailor draft, before any drops; -1 is the summary."
+    }
+  },
+  "examples": [
+    {
+      "passed": true,
+      "dropped_bullets": [
+        {
+          "bullet_index": 1,
+          "text": "Led the merchant ledger migration to partitioned PostgreSQL tables.",
+          "fact_ids": [
+            "fact_b_ledger"
+          ],
+          "reason": "judge stronger_verb: fact_b_ledger says 'wrote migrations for', not 'led'."
+        },
+        {
+          "bullet_index": 2,
+          "text": "Cut refund failures by 40% with Kafka-based retries.",
+          "fact_ids": [
+            "fact_b_refunds"
+          ],
+          "reason": "number_not_in_facts: 40 is in no cited fact; skill_not_verified: Kafka."
+        }
+      ],
+      "code_checks": [
+        {
+          "bullet_index": 2,
+          "rule": "number_not_in_facts",
+          "detail": "40 (percent) does not appear in fact_b_refunds."
+        },
+        {
+          "bullet_index": 2,
+          "rule": "skill_not_verified",
+          "detail": "Kafka is not a verified skill."
+        }
+      ],
+      "judge": [
+        {
+          "bullet_index": 0,
+          "supported": true,
+          "issue": "none",
+          "explanation": "Keeps 'helped build' and the 48 to 6 hour figures."
+        },
+        {
+          "bullet_index": 1,
+          "supported": false,
+          "issue": "stronger_verb",
+          "explanation": "'Led' is stronger than 'wrote migrations for'."
+        }
+      ],
+      "checked_at": "2026-12-17T09:41:12Z"
+    }
+  ]
+}

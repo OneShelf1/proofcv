@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:proofcv:contracts:tailor_output:v1",
+  "title": "TailorOutput",
+  "description": "What the tailoring call (claude-sonnet-5-5) returns. It sees only verified, contact-free facts and the job requirements. It may reorder, shorten or rephrase those facts, never add to them. Every line cites at least one fact id; code drops any line whose ids are missing, unknown or unverified, then runs the code checks and the judge. Names, employers, titles, dates, degrees and grades are not written here: the template fills them from the database. A job requirement the profile lacks goes in gaps, never in a bullet. summary is null when no verified fact supports one; code may also drop a summary that fails the checks, and the stored resume then has summary null. keyword_coverage and gaps here are the model's draft only: after the honesty checks, code recomputes both from job_requirements and the verified skills, and the stored resume carries the code's values. With AI_PROVIDER=none no model runs: code builds this same shape itself, with summary null and the original verified fact text as bullets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "sections",
+    "selected_fact_ids",
+    "keyword_coverage",
+    "gaps"
+  ],
+  "properties": {
+    "summary": {
+      "description": "One-line summary citing verified facts, or null when no verified fact supports one. Code may drop it if it fails the checks.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Line"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sections": {
+      "type": "array",
+      "description": "Resume sections in display order. Bullet positions across all sections, flattened in this order and counted from 0, are the bullet_index used by the judge and the honesty report; the summary is bullet_index -1. These indexes refer to this draft, before any line is dropped.",
+      "items": {
+        "$ref": "#/$defs/Section"
+      }
+    },
+    "selected_fact_ids": {
+      "type": "array",
+      "description": "Every fact id chosen for this resume, including facts the template renders directly (roles, education, certifications).",
+      "items": {
+        "type": "string"
+      }
+    },
+    "keyword_coverage": {
+      "$ref": "#/$defs/KeywordCoverage",
+      "description": "The model's draft coverage. Code recomputes it from job_requirements and the verified skills after the honesty checks and stores its own values."
+    },
+    "gaps": {
+      "type": "array",
+      "description": "Job requirements with no verified fact behind them. Shown to the candidate; never placed on the resume. The model's draft: code recomputes gaps from job_requirements and the verified skills and stores its own list.",
+      "items": {
+        "$ref": "#/$defs/Gap"
+      }
+    }
+  },
+  "$defs": {
+    "FactIds": {
+      "type": "array",
+      "description": "Ids of the verified facts that support this line. At least one.",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "Line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "fact_ids"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "fact_ids": {
+          "$ref": "#/$defs/FactIds"
+        }
+      }
+    },
+    "Section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "bullets"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Standard heading, e.g. 'Experience', 'Projects', 'Internships', 'Achievements'."
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Line"
+          }
+        }
+      }
+    },
+    "KeywordCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "covered",
+        "missing"
+      ],
+      "properties": {
+        "covered": {
+          "type": "array",
+          "description": "Job keywords backed by a verified fact and used on the resume, in the job's spelling.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "description": "Job keywords not backed by any verified fact.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill",
+        "reason"
+      ],
+      "properties": {
+        "skill": {
+          "type": "string",
+          "description": "The requirement as the job states it."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why it is a gap, e.g. 'no verified fact mentions Kafka'."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "summary": {
+        "text": "Backend engineer in payments, building Go services on PostgreSQL.",
+        "fact_ids": [
+          "fact_role_kestrel",
+          "fact_skill_go",
+          "fact_skill_postgres"
+        ]
+      },
+      "sections": [
+        {
+          "name": "Experience",
+          "bullets": [
+            {
+              "text": "Helped build a UPI refund service in Go that cut refund time from 48 hours to 6 hours.",
+              "fact_ids": [
+                "fact_b_refunds"
+              ]
+            },
+            {
+              "text": "Wrote PostgreSQL migrations for the merchant ledger, moving 3 tables to partitioned storage.",
+              "fact_ids": [
+                "fact_b_ledger",
+                "fact_skill_postgres"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Projects",
+          "bullets": [
+            {
+              "text": "Built an open-source CLI that checks GST invoice JSON against the e-invoice schema.",
+              "fact_ids": [
+                "fact_p_gstcheck"
+              ]
+            }
+          ]
+        }
+      ],
+      "selected_fact_ids": [
+        "fact_role_kestrel",
+        "fact_b_refunds",
+        "fact_b_ledger",
+        "fact_p_gstcheck",
+        "fact_skill_go",
+        "fact_skill_postgres",
+        "fact_edu_be"
+      ],
+      "keyword_coverage": {
+        "covered": [
+          "Go",
+          "PostgreSQL",
+          "REST APIs"
+        ],
+        "missing": [
+          "Kafka",
+          "Kubernetes"
+        ]
+      },
+      "gaps": [
+        {
+          "skill": "Kafka",
+          "reason": "No verified fact mentions Kafka."
+        },
+        {
+          "skill": "Kubernetes",
+          "reason": "No verified fact mentions Kubernetes."
+        }
+      ]
+    },
+    {
+      "summary": null,
+      "sections": [
+        {
+          "name": "Experience",
+          "bullets": [
+            {
+              "text": "Helped build a UPI refund service in Go that cut refund time from 48 hours to 6 hours.",
+              "fact_ids": [
+                "fact_b_refunds"
+              ]
+            }
+          ]
+        }
+      ],
+      "selected_fact_ids": [
+        "fact_role_kestrel",
+        "fact_b_refunds",
+        "fact_edu_be"
+      ],
+      "keyword_coverage": {
+        "covered": [
+          "Go"
+        ],
+        "missing": [
+          "Kafka"
+        ]
+      },
+      "gaps": [
+        {
+          "skill": "Kafka",
+          "reason": "No verified fact mentions Kafka."
+        }
+      ]
+    }
+  ]
+}
